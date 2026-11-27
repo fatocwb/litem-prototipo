@@ -1,0 +1,539 @@
+---
+// Tela 2 · Detalhe do edital (/editais/[id]/), PEDIDO de 27/11 (blocos 1 a 7) e DECISÃO de 27/11.
+// Uma página para CADA edital da lista (nenhuma linha leva a "página não encontrada"):
+//   - os que têm itens (arquivo de itens na v1) mostram os itens e a conferência;
+//   - os outros (só a capa do PNCP) mostram os dados da disputa e "Itens não baixados neste protótipo";
+//   - o edital com análise profunda (Barra do Garças) ganha as partes da análise, em abas.
+//
+// A página faz o papel do controller do Laravel: lê as tabelas, junta edital + triagem + itens +
+// conferências + requisitos, formata os textos e entrega tudo pronto; os componentes só mostram.
+// No Laravel: EditalController@show + resources/views/editais/show.blade.php.
+import App from "@layouts/App.astro";
+import TituloDetalhe from "@components/comum/TituloDetalhe.astro";
+import AvisoPrototipo from "@components/comum/AvisoPrototipo.astro";
+import AvisoMudanca from "@components/edital/AvisoMudanca.astro";
+import ResultadoEdital from "@components/edital/ResultadoEdital.astro";
+import ListaDados from "@components/comum/ListaDados.astro";
+import TabelaItens, { type ItemLinha, type BlocoItens } from "@components/edital/TabelaItens.astro";
+import Gaveta from "@components/comum/Gaveta.astro";
+import ConferenciaRequisitos, { type LinhaConferencia } from "@components/edital/ConferenciaRequisitos.astro";
+import Modal from "@components/comum/Modal.astro";
+import Vazio from "@components/comum/Vazio.astro";
+import AbasPagina from "@components/comum/AbasPagina.astro";
+import ListaResumo from "@components/edital/ListaResumo.astro";
+import PedidosCotacao, { type DadosCotacao } from "@components/edital/PedidosCotacao.astro";
+import ControleRespostas from "@components/edital/ControleRespostas.astro";
+import { SELO, ICONE } from "@components/comum/tons";
+import empresas from "@data/tabelas/empresas.json";
+import editais from "@data/tabelas/editais.json";
+import triagens from "@data/tabelas/triagens.json";
+import itens from "@data/tabelas/itens.json";
+import conferencias from "@data/tabelas/conferencias.json";
+import requisitos from "@data/tabelas/requisitos.json";
+import produtos from "@data/tabelas/produtos.json";
+import analisesProfundas from "@data/tabelas/analises_profundas.json";
+import resumos from "@data/tabelas/resumos.json";
+import achados from "@data/tabelas/achados.json";
+import pedidosCotacao from "@data/tabelas/pedidos_cotacao.json";
+import { reais, inteiro, dataBR, dataHoraBR, textoAbre, textoFaltam, HOJE_PROTOTIPO as HOJE } from "@scripts/formatar";
+import { RESULTADO_ABA, RESULTADO_ITEM, legendaDaTriagem, textoPodeDisputar } from "@scripts/resultado";
+
+// Uma página por edital (no Laravel: Route::get('/editais/{edital}', ...))
+export function getStaticPaths() {
+	return editais.map((e) => ({ params: { id: String(e.id) } }));
+}
+
+// ---------- As linhas que esta página usa ----------
+const edital = editais.find((e) => String(e.id) === Astro.params.id)!;
+const empresa = empresas[0]; // no Laravel: auth()->user()->empresa
+const triagem = triagens.find((t) => t.edital_id === edital.id && t.empresa_id === empresa.id)!;
+const itensDoEdital = itens.filter((i) => i.edital_id === edital.id).sort((a, b) => a.numero - b.numero);
+const conferenciaDoItem = new Map(conferencias.filter((c) => c.empresa_id === empresa.id).map((c) => [c.item_id, c]));
+const produtoPorId = new Map(produtos.map((p) => [p.id, p]));
+const analise = analisesProfundas.find((a) => a.edital_id === edital.id) ?? null;
+// No protótipo, só o exemplo fictício não tem número de controle do PNCP
+const ficticio = edital.numero_controle_pncp === null;
+
+// ---------- Ajudantes de texto ----------
+/** Texto TODO EM MAIÚSCULAS → "Só a primeira maiúscula" */
+function frase(t: string) {
+	const letras = t.replace(/[^A-Za-zÀ-ú]/g, "");
+	const maiusculas = letras.replace(/[^A-ZÀ-Ý]/g, "");
+	if (letras.length && maiusculas.length / letras.length > 0.6) t = t.toLowerCase();
+	return t.charAt(0).toUpperCase() + t.slice(1);
+}
+const cortar = (t: string, n: number) => (t.length > n ? t.slice(0, n).replace(/[\s,;:.–-]+\S*$/, "") + "…" : t);
+/** [3, 4, 5] → "3 a 5" · [1, 2] → "1 e 2" · [1, 4, 7] → "1, 4 e 7" */
+function faixa(nums: number[]) {
+	const n = [...nums].sort((a, b) => a - b);
+	if (n.length > 2 && n.every((v, i) => i === 0 || v === n[i - 1] + 1)) return `${n[0]} a ${n.at(-1)}`;
+	return n.length > 1 ? `${n.slice(0, -1).join(", ")} e ${n.at(-1)}` : String(n[0]);
+}
+const plural = (n: number, um: string, varios: string) => `${inteiro(n)} ${n === 1 ? um : varios}`;
+/** "Unidade" → "un." · "metro" → "m" */
+const unidade = (u: string) => (/^un/i.test(u) ? "un." : /^metro/i.test(u) ? "m" : u.toLowerCase());
+const DISPONIBILIDADE: Record<string, string> = { em_estoque: "em estoque", sob_encomenda: "sob encomenda" };
+
+// ---------- 1. Título ----------
+const horaAbertura = edital.data_abertura.slice(11, 16).replace(":", "h");
+const dadosTitulo = [
+	{ icone: "orgao" as const, texto: edital.orgao_nome },
+	{ icone: "local" as const, texto: `${edital.municipio}/${edital.uf}` },
+	{
+		icone: "data" as const,
+		texto: `${textoAbre(edital.data_abertura, HOJE)} (${dataBR(edital.data_abertura).slice(0, 5)}, ${horaAbertura})`,
+		title: `Abertura: ${dataHoraBR(edital.data_abertura)}`,
+	},
+	{ icone: "valor" as const, texto: edital.valor_estimado === null ? "Valor sigiloso" : reais(edital.valor_estimado) },
+];
+const usoAnalises = `${empresa.analises_mes_usadas} de ${empresa.analises_mes_limite} análises novas usadas`;
+
+// ---------- 3. Resultado ----------
+const t = triagem;
+const fora = (t.itens_total ?? 0) - (t.itens_ok ?? 0) - (t.itens_mesmo_tipo ?? 0) - (t.itens_revisao ?? 0) - (t.itens_nao_atende ?? 0);
+let resultado: { selo: { tom: any; icone: string; texto: string } | null; titulo: string; legenda: ReturnType<typeof legendaDaTriagem>; nota: string | null };
+if (t.aba in RESULTADO_ABA && t.itens_total) {
+	const r = RESULTADO_ABA[t.aba];
+	resultado = {
+		selo: { tom: r.tom, icone: r.icone, texto: r.nome },
+		titulo: textoPodeDisputar(t),
+		legenda: legendaDaTriagem(t, true), // no detalhe, o ✗ (não atende) aparece
+		// Na Parcial, o motivo já diz o que falta; nas outras, quantos itens a empresa não vende
+		nota: t.motivo_parcial ? `${t.motivo_parcial}.` : fora ? `Você não vende ${plural(fora, "item", "itens")} deste edital.` : null,
+	};
+} else if (itensDoEdital.length) {
+	resultado = {
+		selo: null,
+		titulo: "Nenhum item que você possa disputar",
+		legenda: legendaDaTriagem(t, true),
+		nota: fora ? `Você não vende ${fora === itensDoEdital.length ? `os ${plural(fora, "item", "itens")}` : plural(fora, "item", "itens")} deste edital.` : null,
+	};
+} else if (t.aba === "fora_nicho") {
+	resultado = { selo: null, titulo: "Fora do nicho TI · sem conferência", legenda: [], nota: "Edital de outro setor: aparece em Editais Gerais só com os dados do PNCP." };
+} else {
+	resultado = { selo: null, titulo: "Sem itens do seu catálogo", legenda: [], nota: "Itens não baixados neste protótipo: a triagem deste edital usou só a capa do PNCP." };
+}
+
+// ---------- 4. Dados da disputa ----------
+const MODO: Record<string, [string, string]> = {
+	aberto: ["Aberto", "Lances públicos até o fim do tempo; vence o menor preço."],
+	aberto_fechado: ["Aberto e fechado", "Lances públicos e, no fim, os melhores colocados dão um último lance fechado."],
+	fechado_aberto: ["Fechado e aberto", "Primeiro, propostas fechadas; os melhores colocados seguem para lances públicos."],
+};
+const grupos = [...new Set(itensDoEdital.map((i) => i.grupo).filter((g): g is string => Boolean(g)))];
+const numerosDoGrupo = (g: string) => itensDoEdital.filter((i) => i.grupo === g).map((i) => i.numero);
+const FORMA: Record<string, [string, string]> = {
+	por_item: ["Por item", "Cada item tem o seu vencedor."],
+	por_grupo: [
+		"Por lote",
+		grupos.length
+			? `Cada lote tem um vencedor, que fornece todos os itens do lote: ${grupos.map((g) => `${g} (itens ${faixa(numerosDoGrupo(g))})`).join(" e ")}.`
+			: "Cada lote tem um vencedor, que fornece todos os itens do lote.",
+	],
+	global: ["Global", "Um vencedor só, para todos os itens."],
+	misto: ["Por item e por lote", "Parte dos itens é disputada sozinha e parte em lotes."],
+	nao_identificada: ["Não identificada", "O protótipo não lê o edital: confira no PNCP."],
+};
+const SITUACAO: Record<string, string> = { divulgada: "Divulgada no PNCP", suspensa: "Suspensa", revogada: "Revogada" };
+
+const campos = [
+	{ rotulo: "Objeto", valor: frase(edital.objeto), largo: true },
+	{ rotulo: "Número", valor: edital.numero ?? "Não informado", detalhe: edital.registro_precos ? "Registro de preços: o órgão compra aos poucos, durante a validade da ata." : null },
+	{ rotulo: "Abertura da disputa", valor: dataHoraBR(edital.data_abertura), detalhe: `${textoAbre(edital.data_abertura, HOJE)} · horário de Brasília` },
+	...(edital.esclarecimento_ate
+		? [{ rotulo: "Pedido de esclarecimento até", valor: dataBR(edital.esclarecimento_ate), detalhe: `${textoFaltam(edital.esclarecimento_ate, HOJE)} · o prazo que mais se esquece` }]
+		: []),
+	{ rotulo: "Plataforma", valor: edital.plataforma ?? "Não informada", link: edital.link_plataforma },
+	{ rotulo: "Modo da disputa", valor: MODO[edital.modo_disputa][0], detalhe: MODO[edital.modo_disputa][1] },
+	{ rotulo: "Forma da disputa", valor: FORMA[edital.forma_disputa][0], detalhe: FORMA[edital.forma_disputa][1] },
+	{ rotulo: "Valor estimado", valor: edital.valor_estimado === null ? "Sigiloso" : reais(edital.valor_estimado), detalhe: edital.valor_estimado === null ? "O órgão não divulga o valor antes da disputa." : null },
+	{ rotulo: "Situação", valor: SITUACAO[edital.situacao] ?? edital.situacao },
+	{ rotulo: "Nº de controle no PNCP", valor: edital.numero_controle_pncp ?? "Exemplo fictício (não está no PNCP)" },
+];
+
+// ---------- 5. Itens ----------
+function paraLinhaItem(i: (typeof itensDoEdital)[number]): ItemLinha {
+	const c = conferenciaDoItem.get(i.id)!;
+	const p = c.produto_id ? produtoPorId.get(c.produto_id)! : null;
+	const r = RESULTADO_ITEM[c.resultado];
+	return {
+		id: i.id,
+		numero: String(i.numero),
+		numero_extra: i.numero_tr && i.numero_tr !== i.numero ? `TR ${i.numero_tr}` : null,
+		nome: nomeDoItem(i),
+		descricao: cortar(frase(i.descricao), 140),
+		quantidade: `${inteiro(i.quantidade)} ${unidade(i.unidade)}`,
+		valor_unitario: i.valor_unitario_estimado === null ? "Sigiloso" : reais(i.valor_unitario_estimado),
+		resultado: { tom: r.tom, icone: r.icone, texto: r.nome },
+		produto: p && c.resultado !== "nao_atende" ? p.modelo : null,
+		produto_detalhe: p && c.resultado !== "nao_atende" ? DISPONIBILIDADE[p.disponibilidade] : null,
+	};
+}
+/** "MICROCOMPUTADOR" → "Microcomputador"; tipo desconhecido → começo da descrição */
+function nomeDoItem(i: (typeof itensDoEdital)[number]) {
+	if (i.tipo_governo !== "OUTRO") return frase(i.tipo_governo.toLowerCase());
+	return cortar(frase(i.descricao.split(/[,;:.]/)[0]), 48);
+}
+const ehFora = (i: (typeof itensDoEdital)[number]) => conferenciaDoItem.get(i.id)!.resultado === "fora_catalogo";
+
+const soltosSeus = itensDoEdital.filter((i) => !i.grupo && !ehFora(i));
+const soltosFora = itensDoEdital.filter((i) => !i.grupo && ehFora(i));
+const blocos: BlocoItens[] = [
+	...(soltosSeus.length ? [{ titulo: null, nota: null, itens: soltosSeus.map(paraLinhaItem) }] : []),
+	...grupos.map((g) => {
+		const doGrupo = itensDoEdital.filter((i) => i.grupo === g);
+		const faltam = doGrupo.filter(ehFora).map((i) => i.numero);
+		const nota = `obriga a fornecer os itens ${faixa(doGrupo.map((i) => i.numero))} juntos${faltam.length ? ` · você não vende ${faltam.length === 1 ? "o item" : "os itens"} ${faixa(faltam)}` : ""}`;
+		return { titulo: g, nota, itens: doGrupo.map(paraLinhaItem) };
+	}),
+];
+const recolhidos = soltosFora.length
+	? { texto: `+ ${plural(soltosFora.length, "item que você não vende", "itens que você não vende")}`, itens: soltosFora.map(paraLinhaItem) }
+	: null;
+
+// ---------- 6. Gaveta: a conferência de cada item ----------
+const REQUISITO: Record<string, string> = { ok: "Atende", revisao: "Confirme", nao_atende: "Não atende" };
+const gavetas = itensDoEdital.map((i) => {
+	const c = conferenciaDoItem.get(i.id)!;
+	const p = c.produto_id ? produtoPorId.get(c.produto_id)! : null;
+	const r = RESULTADO_ITEM[c.resultado];
+	const linhas: LinhaConferencia[] = requisitos
+		.filter((q) => q.conferencia_id === c.id)
+		.map((q) => {
+			const rq = RESULTADO_ITEM[q.resultado];
+			// Pergunta do "Completar agora" (requisito em ⚠): garantia que o cadastro não alcança, ou dado que o catálogo não tem.
+			// O hífen do modelo vira hífen que não quebra ("MN‑24" não se parte no fim da linha).
+			const modelo = p ? p.modelo.replaceAll("-", "‑") : "";
+			const pergunta =
+				q.resultado !== "revisao" || !p
+					? null
+					: q.nome === "Garantia"
+						? `Você consegue garantia de ${q.exigido} para o ${modelo}?`
+						: `O ${modelo} atende ao pedido de ${q.nome.toLowerCase()} (${q.exigido})?`;
+			return {
+				id: `req-${q.id}`,
+				tom: rq.tom,
+				icone: rq.icone,
+				resultado: REQUISITO[q.resultado],
+				nome: q.nome,
+				detalhe: `pede: ${q.exigido} · seu produto: ${q.ofertado ?? "não informado no seu catálogo"}`,
+				trecho: q.trecho,
+				fonte: q.fonte,
+				pergunta,
+			};
+		});
+	return {
+		id: i.id,
+		titulo: `Item ${i.numero}${i.numero_tr && i.numero_tr !== i.numero ? ` · no Termo de Referência, item ${i.numero_tr}` : ""}`,
+		nome: nomeDoItem(i),
+		selo: { classe: SELO[r.tom], icone: r.icone, texto: r.nome },
+		// O motivo explica o resultado; quando os requisitos já mostram tudo (✓ com requisitos), sai
+		motivo: linhas.length && c.resultado === "ok" ? null : c.motivo,
+		produtoRotulo: c.resultado === "nao_atende" ? "Seu modelo mais próximo" : "Seu produto",
+		produto: p ? `${p.nome} · ${DISPONIBILIDADE[p.disponibilidade]}` : null,
+		produtoDescricao: p?.descricao ?? null,
+		linhas,
+		atencoes: i.atencoes,
+		dados: [
+			`${inteiro(i.quantidade)} ${unidade(i.unidade)}`,
+			i.valor_unitario_estimado === null ? "valor sigiloso" : `${reais(i.valor_unitario_estimado)} cada (estimado)`,
+			i.participacao,
+		].filter(Boolean).join(" · "),
+		descricao: i.descricao,
+	};
+});
+
+// ---------- 7. Análise profunda (Barra do Garças): as partes, em abas ----------
+const resumosDaAnalise = analise ? resumos.filter((r) => r.analise_profunda_id === analise.id) : [];
+const achadosDaAnalise = analise ? achados.filter((a) => a.analise_profunda_id === analise.id).sort((a, b) => a.numero - b.numero) : [];
+const pedidosDoEdital = pedidosCotacao.filter((p) => p.edital_id === edital.id && p.empresa_id === empresa.id);
+
+const linhasPontos: LinhaConferencia[] = achadosDaAnalise.map((a) => ({
+	id: `achado-${a.id}`,
+	tom: RESULTADO_ITEM[a.resultado].tom,
+	icone: RESULTADO_ITEM[a.resultado].icone,
+	resultado: "Atenção",
+	marca: a.prioridade ? "Prioridade" : null,
+	nome: a.assunto,
+	texto: a.texto,
+	fazer: a.o_que_fazer,
+	trecho: a.trecho,
+	fonte: a.fonte,
+}));
+
+const itemPorNumero = new Map(itensDoEdital.map((i) => [i.numero, i]));
+const disputaEm = dataBR(edital.data_abertura);
+const RAMO: Record<string, { texto: string; tom: "success" | "warning" | "gray" }> = {
+	sim: { texto: "Do seu ramo", tom: "success" },
+	talvez: { texto: "Talvez", tom: "warning" },
+	nao: { texto: "Fora do ramo", tom: "gray" },
+};
+const dadosCotacao: DadosCotacao = {
+	chave: "litem:seus-dados",
+	linha_com_orgao: `Estou preparando proposta para o ${edital.numero} da ${edital.orgao_nome}-${edital.uf} (disputa em ${disputaEm}).`,
+	linha_sem_orgao: `Estou preparando proposta para um pregão de registro de preços com entregas em ${edital.municipio}-${edital.uf} (disputa em ${disputaEm}).`,
+	// prazo sugerido para os distribuidores responderem: 5 dias depois de "hoje"
+	prazo_padrao: new Date(HOJE.getTime() + 5 * 86_400_000).toISOString().slice(0, 10),
+	pedidos: pedidosDoEdital.map((p) => {
+		const n = p.numeros_itens.length;
+		const lista = p.numeros_itens
+			.map((num) => {
+				const i = itemPorNumero.get(num)!;
+				return `Item ${i.numero} · ${inteiro(i.quantidade)} ${/^metro/i.test(i.unidade) ? "metros" : "unidades"} estimadas em 12 meses\n${i.descricao}`;
+			})
+			.join("\n\n");
+		return {
+			id: p.id,
+			nome: p.nome,
+			ramo_texto: RAMO[p.ramo].texto,
+			ramo_tom: RAMO[p.ramo].tom,
+			do_ramo: p.ramo !== "nao",
+			resumo: `${plural(n, "item", "itens")} · ${reais(p.valor_estimado)} estimados · ${n === 1 ? "item" : "itens"} ${faixa(p.numeros_itens)}`,
+			corpo:
+				`É um registro de preços de 12 meses; só na linha de ${p.nome.toLowerCase()} o valor estimado é de ${reais(p.valor_estimado)}, em ${plural(n, "item", "itens")}.\n\n` +
+				`Preciso de cotação para os itens abaixo, com a especificação mínima exigida no edital:\n\n${lista}\n\n` +
+				`Para cada item, por favor me informe:\n${p.perguntas.map((q, k) => `${k + 1}. ${q}`).join("\n")}`,
+			assunto: `Pedido de cotação · ${p.nome} · ${edital.municipio}-${edital.uf}`,
+		};
+	}),
+};
+
+const ABAS = analise
+	? [
+			{ id: "itens", nome: "Itens", total: itensDoEdital.length },
+			{ id: "resumo", nome: "Resumo", total: null },
+			{ id: "pontos", nome: "Pontos de atenção", total: achadosDaAnalise.length },
+			{ id: "cotacao", nome: "Pedidos de cotação", total: pedidosDoEdital.length },
+			{ id: "controle", nome: "Controle de respostas", total: null },
+		]
+	: [];
+const INICIAL = "itens";
+
+// Classes dos botões (padrão Artemis: botão médio py-2 px-4 text-sm font-medium)
+const BOTAO = "inline-flex items-center justify-center py-2 px-4 text-sm font-medium rounded-btn shadow-btn";
+const PRIMARIO = `${BOTAO} text-white bg-primary-500 hover:bg-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500`;
+const SECUNDARIO = `${BOTAO} text-gray-900 bg-white ring-1 ring-gray-300 ring-inset hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-700`;
+---
+
+<App titulo={`${edital.objeto_resumo} · ${edital.municipio}/${edital.uf}`} ativo="editais">
+	<main class="max-w-6xl px-6 pb-12" x-data={`detalheEdital(${JSON.stringify(ABAS.map((a) => a.id))}, '${INICIAL}')`} x-on:keydown.escape.window="fecharTopo()">
+		<!-- 1. Título, com "Ver no PNCP" e "Analisar profundamente" -->
+		<TituloDetalhe voltar={{ href: "/editais/", nome: "Editais" }} titulo={edital.objeto_resumo} dados={dadosTitulo}>
+			<div class="flex flex-wrap items-center gap-3 lg:justify-end">
+				{
+					edital.link_pncp && (
+						<a href={edital.link_pncp} target="_blank" rel="noopener" class={SECUNDARIO}>
+							Ver no PNCP<span class="sr-only"> (abre em outra aba)</span>
+						</a>
+					)
+				}
+				{
+					analise ? (
+						<button type="button" class={PRIMARIO} x-on:click="irPara('resumo')">
+							Ver análise profunda
+						</button>
+					) : (
+						// edital de outro setor (fora do nicho TI) não tem análise profunda
+						edital.setor_ti && (
+							<button type="button" class={PRIMARIO} x-on:click="analisar = true">
+								Analisar profundamente
+							</button>
+						)
+					)
+				}
+			</div>
+			{
+				(analise || edital.setor_ti) && (
+					<p class="mt-2 text-xs text-gray-500 lg:text-right dark:text-gray-400">
+						{analise && `Análise feita em ${dataBR(analise.feita_em)} · `}
+						{usoAnalises}
+					</p>
+				)
+			}
+		</TituloDetalhe>
+
+		<!-- Aviso do protótipo (uma vez só, no topo) -->
+		<AvisoPrototipo>
+			{
+				ficticio ? (
+					<>
+						<span class="font-medium">Exemplo fictício:</span> órgão e números inventados, para mostrar como o LiTem trata um lote que você não atende por completo.
+					</>
+				) : analise ? (
+					<>
+						<span class="font-medium">Protótipo:</span> edital real do PNCP, com a análise profunda feita à mão a partir do edital; a conferência dos itens é simulada com um catálogo de exemplo (marca fictícia
+						TesteTech).
+					</>
+				) : (
+					<>
+						<span class="font-medium">Protótipo:</span> edital real do PNCP (consulta de 16/11/2026; os prazos contam a partir desse dia); a conferência é simulada com um catálogo de exemplo (marca
+						fictícia TesteTech).
+					</>
+				)
+			}
+		</AvisoPrototipo>
+
+		<div class="mt-8 space-y-8">
+			<!-- 2. Aviso de mudança (só se o edital mudou depois da última visita) -->
+			{
+				t.mudou_desde_visto && t.visto_em && edital.atualizado_em && (
+					<AvisoMudanca titulo="Mudou desde a sua última visita">
+						O PNCP registrou uma alteração em {dataBR(edital.atualizado_em)}, depois que você abriu este edital ({dataBR(t.visto_em)}). Confira no PNCP o que mudou: o motivo vem na retificação.
+					</AvisoMudanca>
+				)
+			}
+
+			<!-- 3. Resultado -->
+			<ResultadoEdital selo={resultado.selo} titulo={resultado.titulo} legenda={resultado.legenda} nota={resultado.nota} />
+
+			<!-- 4. Dados da disputa -->
+			<ListaDados titulo="Dados da disputa" campos={campos} />
+
+			<!-- 5. Itens (no edital com análise profunda, a primeira aba) e 7. as partes da análise -->
+			<div x-ref="abas" class="scroll-mt-6">
+				{ABAS.length > 0 && <AbasPagina abas={ABAS} inicial={INICIAL} rotulo="Partes do edital" />}
+
+				<div class={ABAS.length ? "mt-6" : ""} x-show="aba === 'itens'">
+					{
+						itensDoEdital.length ? (
+							<TabelaItens
+								titulo="Itens"
+								descricao="Clique num item para ver a conferência requisito a requisito."
+								blocos={blocos}
+								recolhidos={recolhidos}
+							/>
+						) : (
+							<section class="bg-white rounded-card shadow-card dark:bg-gray-800">
+								<Vazio titulo="Itens não baixados neste protótipo" texto="Este edital está na lista só com os dados da capa do PNCP. Os itens e os anexos estão lá.">
+									{edital.link_pncp && (
+										<a href={edital.link_pncp} target="_blank" rel="noopener" class={PRIMARIO}>
+											Ver no PNCP<span class="sr-only"> (abre em outra aba)</span>
+										</a>
+									)}
+								</Vazio>
+							</section>
+						)
+					}
+				</div>
+
+				{
+					analise && (
+						<>
+							<div class="mt-6" x-show="aba === 'resumo'" x-cloak>
+								<ListaResumo
+									titulo="O que o edital diz"
+									descricao={`Análise de ${dataBR(analise.feita_em)} · ${analise.fonte}. Em caso de dúvida, vale o texto oficial.`}
+									linhas={resumosDaAnalise}
+								/>
+							</div>
+							<div class="mt-6" x-show="aba === 'pontos'" x-cloak>
+								<section class="p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+									<h2 class="text-base/7 font-semibold font-display">Pontos de atenção</h2>
+									<p class="mt-1 mb-6 max-w-2xl text-sm/6 text-gray-500 dark:text-gray-400">
+										O que pode tirar você da disputa e o que fazer antes dela. Os marcados como prioridade são os que mais desclassificam.
+									</p>
+									<ConferenciaRequisitos linhas={linhasPontos} />
+								</section>
+							</div>
+							<div class="mt-6" x-show="aba === 'cotacao'" x-cloak>
+								<PedidosCotacao dados={dadosCotacao} />
+							</div>
+							<div class="mt-6" x-show="aba === 'controle'" x-cloak>
+								<ControleRespostas categorias={pedidosDoEdital.map((p) => p.nome)} chave={`litem:controle:${edital.id}`} />
+							</div>
+						</>
+					)
+				}
+			</div>
+		</div>
+
+		<!-- 6. Gaveta da conferência do item (uma parte por item; o Alpine mostra a do item clicado) -->
+		{
+			gavetas.length > 0 && (
+				<Gaveta aberto="item !== null" fechar="item = null" rotulo="Conferência do item">
+					{gavetas.map((g) => (
+						<div x-show={`item === ${g.id}`} x-cloak>
+							<p class="text-sm text-gray-500 dark:text-gray-400">{g.titulo}</p>
+							<h2 class="mt-1 text-lg font-semibold text-gray-900 dark:text-white font-display">{g.nome}</h2>
+							<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{g.dados}</p>
+							<p class="mt-3">
+								<span class={`inline-flex items-center gap-x-1 py-1 px-2 text-xs font-medium rounded-badge ${g.selo.classe}`}>
+									<span aria-hidden="true">{g.selo.icone}</span>
+									{g.selo.texto}
+								</span>
+							</p>
+							{g.motivo && <p class="mt-2 text-sm text-gray-700 dark:text-gray-200">{g.motivo}</p>}
+
+							{g.produto && (
+								<div class="mt-6">
+									<h3 class="text-sm font-semibold text-gray-900 dark:text-white font-display">{g.produtoRotulo}</h3>
+									<p class="mt-1 text-sm text-gray-700 dark:text-gray-200">{g.produto}</p>
+									{g.produtoDescricao && <p class="text-xs text-gray-500 dark:text-gray-400">{g.produtoDescricao}</p>}
+								</div>
+							)}
+
+							{g.linhas.length > 0 && (
+								<div class="mt-6">
+									<h3 class="mb-2 text-sm font-semibold text-gray-900 dark:text-white font-display">Conferência requisito a requisito</h3>
+									<ConferenciaRequisitos linhas={g.linhas} />
+								</div>
+							)}
+
+							{g.atencoes.length > 0 && (
+								<div class="mt-6">
+									<h3 class="text-sm font-semibold text-gray-900 dark:text-white font-display">Atenção neste item</h3>
+									<ul role="list" class="mt-2 space-y-2">
+										{g.atencoes.map((a) => (
+											<li class="flex gap-x-2 text-sm text-gray-700 dark:text-gray-200">
+												<span class={ICONE.warning} aria-hidden="true">
+													⚠︎
+												</span>
+												<span>{a}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+							)}
+
+							<div class="mt-6" x-data="{ texto: false }">
+								<button type="button" class="text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click="texto = !texto" x-bind:aria-expanded="texto ? 'true' : 'false'">
+									<span x-text="texto ? 'Esconder o texto do item' : 'Ver o texto do item no edital'">Ver o texto do item no edital</span>
+								</button>
+								<p class="mt-2 rounded-input bg-gray-50 p-3 text-xs/5 text-gray-700 dark:bg-gray-700/40 dark:text-gray-200" x-show="texto" x-cloak>
+									{g.descricao}
+								</p>
+							</div>
+						</div>
+					))}
+				</Gaveta>
+			)
+		}
+
+		<!-- "Completar agora": a pergunta do requisito em ⚠ -->
+		<Modal id="pergunta" aberto="pergunta !== null" fechar="pergunta = null" tituloX="pergunta ? pergunta.texto : ''">
+			A resposta fica salva no seu catálogo e vale para os próximos editais. (No protótipo, só até recarregar a página.)
+			<Fragment slot="botoes">
+				<button type="button" class={`${PRIMARIO} w-full sm:col-start-2`} x-on:click="responder('Sim')">Sim</button>
+				<button type="button" class={`${SECUNDARIO} mt-3 w-full sm:col-start-1 sm:mt-0`} x-on:click="responder('Não')">Não</button>
+			</Fragment>
+		</Modal>
+
+		<!-- "Analisar profundamente" num edital sem análise -->
+		{
+			!analise && (
+				<Modal id="analisar" aberto="analisar" fechar="analisar = false" titulo="Análise profunda">
+					Na versão real a análise leva cerca de 1 minuto: o LiTem lê o edital inteiro (habilitação, prazos de entrega e pagamento, amostra, riscos) e marca o que pede atenção. Veja um exemplo pronto em
+					Barra do Garças.
+					<Fragment slot="botoes">
+						<a href={`/editais/${analisesProfundas[0].edital_id}/#pontos`} class={`${PRIMARIO} w-full sm:col-start-2`}>
+							Ver o exemplo
+						</a>
+						<button type="button" class={`${SECUNDARIO} mt-3 w-full sm:col-start-1 sm:mt-0`} x-on:click="analisar = false">
+							Fechar
+						</button>
+					</Fragment>
+				</Modal>
+			)
+		}
+	</main>
+</App>

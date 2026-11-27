@@ -3,6 +3,8 @@
 		"id": 1,
 		"nome": "TesteTech",
 		"municipio": "Cuiabá",
-		"uf": "MT"
+		"uf": "MT",
+		"analises_mes_usadas": 12,
+		"analises_mes_limite": 30
 	}
 ]

@@ -13,7 +13,10 @@
 //   - quais editais ela já abriu (visto_em) e se mudaram depois disso;
 //   - a distância da sede da empresa até a cidade do edital (coordenadas aproximadas, em linha reta).
 //
-// Tabelas geradas (as que a Tela 1 usa): empresas, editais, triagens.
+// Tabelas geradas:
+//   - Tela 1 (Editais): empresas, editais, triagens;
+//   - Tela 2 (detalhe do edital): produtos, itens, conferencias, requisitos, analises_profundas,
+//     resumos, achados e pedidos_cotacao.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -39,7 +42,8 @@ for (const uf of ["DF", "GO", "MS", "MT"]) {
 }
 
 // ---------- empresas ----------
-const empresas = [{ id: 1, nome: "TesteTech", municipio: "Cuiabá", uf: "MT" }];
+// analises_mes_*: quantas análises profundas novas o plano dá por mês e quantas já foram usadas (simulado)
+const empresas = [{ id: 1, nome: "TesteTech", municipio: "Cuiabá", uf: "MT", analises_mes_usadas: 12, analises_mes_limite: 30 }];
 
 // ---------- Ajudantes ----------
 
@@ -169,9 +173,13 @@ geral.editais.forEach((v1, i) => {
 	const objeto = (api?.objetoCompra || v1.objeto).replace(/\s+/g, " ").trim();
 	const plataforma = v1.plataforma?.nome && v1.plataforma.nome !== "não informada" ? v1.plataforma.nome : null;
 
+	// Prazo de esclarecimento: só o edital analisado à mão tem (a API do PNCP não informa)
+	const completo = v1.slug ? lerJson(`src/data/editais/${v1.slug}.json`) : null;
+
 	editais.push({
 		id,
 		numero_controle_pncp: controle,
+		numero: v1.titulo ?? null, // "Pregão Eletrônico nº 29/2026"
 		orgao_nome: v1.orgao,
 		municipio: v1.cidade,
 		uf: v1.uf,
@@ -179,6 +187,8 @@ geral.editais.forEach((v1, i) => {
 		objeto,
 		valor_estimado: v1.sigiloso || !v1.valorTotal ? null : v1.valorTotal,
 		data_abertura: dataHora(v1.disputa),
+		esclarecimento_ate: completo?.datas?.esclarecimentoAte ? `${completo.datas.esclarecimentoAte} 23:59:00` : null,
+		registro_precos: Boolean(v1.srp ?? api?.srp ?? completo?.titulo?.includes("SRP")),
 		plataforma,
 		link_plataforma: plataforma ? v1.plataforma.url : null,
 		link_pncp: v1.pncp ?? null,
@@ -200,7 +210,8 @@ geral.editais.forEach((v1, i) => {
 		edital_id: id,
 		aba: v1.aba,
 		itens_total: conferido ? c.total : null,
-		itens_seus: conferido ? c.ok + c.mesmo_tipo + c.revisao + c.nao_atende : null,
+		// "seus" = os que a empresa pode disputar: ✓ + ◐ + ⚠ (DECISÃO de 27/11). O ✗ fica só no detalhe.
+		itens_seus: conferido ? c.ok + c.mesmo_tipo + c.revisao : null,
 		itens_ok: conferido ? c.ok : null,
 		itens_mesmo_tipo: conferido ? c.mesmo_tipo : null,
 		itens_revisao: conferido ? c.revisao : null,
@@ -213,6 +224,252 @@ geral.editais.forEach((v1, i) => {
 	});
 });
 
+// =====================================================================================================
+// Tela 2 · detalhe do edital
+// =====================================================================================================
+
+// ---------- produtos (o catálogo de exemplo da TesteTech) ----------
+const produtos = lerJson("src/data/catalogo-exemplo.json").map((p, i) => ({
+	id: i + 1,
+	empresa_id: 1,
+	marca: "TesteTech",
+	modelo: p.id, // "NB-A"
+	part_number: null, // a marca é fictícia: não há part number
+	nome: p.nome,
+	tipo_governo: p.tipo,
+	familia: p.familia,
+	descricao: p.resumo.replace(/\s*\(sem dicionário[^)]*\)/, ""),
+	disponibilidade: p.disp === "em estoque" ? "em_estoque" : "sob_encomenda",
+	ram_gb: p.ram ?? null,
+	ssd_gb: p.ssd ?? null,
+	nucleos: p.nucleos ?? null,
+	tela_pol: p.tela ?? null,
+	taxa_hz: p.hz ?? null,
+	ppm: p.ppm ?? null,
+	garantias_meses: p.garantias ?? [],
+}));
+const produtoPorModelo = new Map(produtos.map((p) => [p.modelo, p]));
+
+// ---------- Conferência requisito a requisito ----------
+// A v1 (ferramentas/gerar_demo.py) guardou só o resultado de cada item. Para a gaveta da Tela 2 é preciso
+// o resultado de CADA requisito; por isso as regras do gerar_demo.py (função requisito) foram trazidas
+// para cá, iguais. É uma simulação do motor: ele procura no texto do item o mínimo pedido (RAM, SSD...)
+// e compara com o produto do catálogo que a v1 escolheu para o item.
+
+const OP = "(?<op>superior a|acima de|m[ií]nim[oa] de|no m[ií]nimo|m[ií]nim[oa]|at[eé])";
+
+/** Atributos conferidos por tipo: [coluna do produto, jeitos de escrever no edital, nome, unidade] */
+const RAM = ["ram_gb", [String.raw`mem[oó]ria ram`, String.raw`\bram\b`], "Memória RAM", "GB"];
+const SSD = ["ssd_gb", [String.raw`armazenamento ssd`, String.raw`\bssd\b`], "SSD", "GB"];
+const NUCLEOS = ["nucleos", [String.raw`n[uú]cleos`], "Núcleos", ""];
+const GARANTIA = ["garantias_meses", [String.raw`garantia`], "Garantia", "meses"];
+const PPM = ["ppm", [String.raw`velocidade (de )?impress[aã]o[^:]{0,30}`, String.raw`velocidade`], "Velocidade", "ppm"];
+const ATRIBUTOS = {
+	NOTEBOOK: [RAM, SSD, NUCLEOS, ["garantias_meses", [String.raw`garantia on ?site`, String.raw`garantia`], "Garantia", "meses"]],
+	MICROCOMPUTADOR: [RAM, SSD, NUCLEOS, ["garantias_meses", [String.raw`garantia on ?site`, String.raw`garantia`], "Garantia", "meses"]],
+	"ALL IN ONE": [RAM, SSD, NUCLEOS, ["tela_pol", [String.raw`tela`], "Tela", "pol."], GARANTIA],
+	MONITOR: [["tela_pol", [String.raw`tamanho (da )?tela`, String.raw`tela`, String.raw`polegadas`], "Tela", "pol."], ["taxa_hz", [String.raw`taxa de atualiza[cç][aã]o`], "Taxa de atualização", "Hz"], GARANTIA],
+	"IMPRESSORA MULTIFUNCIONAL": [PPM, GARANTIA],
+	"IMPRESSORA LASER": [PPM, GARANTIA],
+};
+
+/** "1.000" → 1000 · "10,5" → 10.5 · "8" → 8 (como o _n do gerar_demo.py) */
+function numeroBR(s) {
+	s = s.trim();
+	if (!s) return null;
+	if (s.includes(",")) s = s.replaceAll(".", "").replaceAll(",", ".");
+	else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replaceAll(".", "");
+	const v = Number(s);
+	return Number.isFinite(v) ? v : null;
+}
+
+/** Mínimo exigido para um atributo, nos três jeitos de escrever (igual ao requisito() do gerar_demo.py) */
+function requisito(desc, chaves) {
+	for (const ch of chaves) {
+		const padroes = [
+			ch + String.raw`[^:\n]{0,30}?:\s*` + OP + String.raw`?\s*(?<v>\d[\d.,]*)`, // "memória ram: superior a 8"
+			OP + String.raw`,?\s*(?<v>\d[\d.,]*)\s*(gb|tb)?\s*(de\s*)?` + ch, // "no mínimo 10 núcleos"
+			ch + String.raw`[^.;:,\d]{0,20}?` + OP + String.raw`\s*(?<v>\d[\d.,]*)`, // "memória RAM mínima de 32"
+		];
+		for (const padrao of padroes) {
+			const m = new RegExp(padrao, "i").exec(desc);
+			if (!m) continue;
+			const op = (m.groups.op || "").toLowerCase();
+			if (op.startsWith("at")) break; // "até X" não exige mínimo
+			let v = numeroBR(m.groups.v.replace(/[.,]+$/, ""));
+			if (v === null) continue;
+			const fim = m.index + m[0].length;
+			if (/\btb\b/i.test(desc.slice(fim, fim + 4))) v *= 1000;
+			return { minimo: v, estrito: op.startsWith("superior") || op.startsWith("acima"), trecho: trechoEmVolta(desc, m.index, fim) };
+		}
+	}
+	return null;
+}
+
+/** "40 ppm" escrito solto no texto */
+function ppmTexto(desc) {
+	const m = /(\d+)\s*ppm/i.exec(desc);
+	return m ? { minimo: Number(m[1]), estrito: false, trecho: trechoEmVolta(desc, m.index, m.index + m[0].length) } : null;
+}
+
+/** O pedaço do texto do edital em volta do que foi encontrado (até ~70 letras de cada lado), com "…" nos cortes */
+function trechoEmVolta(desc, inicio, fim) {
+	let de = Math.max(0, inicio - 70);
+	let ate = Math.min(desc.length, fim + 70);
+	if (de > 0) de = desc.indexOf(" ", de) + 1 || de; // não cortar palavra no meio
+	if (ate < desc.length) ate = desc.lastIndexOf(" ", ate) > fim ? desc.lastIndexOf(" ", ate) : ate;
+	return `${de > 0 ? "…" : ""}${desc.slice(de, ate).replace(/\s+/g, " ").trim()}${ate < desc.length ? "…" : ""}`;
+}
+
+const num = (v) => (Number.isInteger(v) ? String(v) : String(v).replace(".", ","));
+/** 1000 GB → "1 TB"; 512 GB → "512 GB" */
+const medida = (v, un) => (un === "GB" && v >= 1000 ? `${num(v / 1000)} TB` : `${num(v)} ${un}`.trim());
+const lista = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ou ${xs.at(-1)}` : String(xs[0]));
+
+/** Os requisitos de um item comparados com um produto: [{ nome, exigido, ofertado, resultado, trecho }] */
+function conferirRequisitos(desc, tipo, produto) {
+	const linhas = [];
+	for (const [coluna, chaves, nome, un] of ATRIBUTOS[tipo] ?? []) {
+		let r = requisito(desc, chaves);
+		if (coluna === "ppm" && !r) r = ppmTexto(desc);
+		if (!r) continue;
+		const exigido = `${r.estrito ? "mais de" : "no mínimo"} ${medida(r.minimo, un)}`;
+		const passa = (v) => (r.estrito ? v > r.minimo : v >= r.minimo);
+		let ofertado = null;
+		let resultado;
+		if (coluna === "garantias_meses") {
+			// garantia que não alcança vira pergunta ("Você consegue?"), não reprovação
+			const tem = produto.garantias_meses;
+			ofertado = tem.length ? `${lista(tem)} meses` : null;
+			resultado = tem.length && passa(Math.max(...tem)) ? "ok" : "revisao";
+		} else if (produto[coluna] === null) {
+			resultado = "revisao"; // o catálogo não informa: falta completar
+		} else {
+			ofertado = medida(produto[coluna], un);
+			resultado = passa(produto[coluna]) ? "ok" : "nao_atende";
+		}
+		linhas.push({ nome, exigido, ofertado, resultado, trecho: r.trecho });
+	}
+	return linhas;
+}
+
+// ---------- itens, conferencias e requisitos (dos editais que têm arquivo de itens na v1) ----------
+const itens = [];
+const conferencias = [];
+const requisitos = [];
+// Os textos do PNCP e da análise de Barra falam de dois jeitos; aqui ficam um só ("Não se aplica" = vazio)
+const PARTICIPACAO = {
+	"Exclusivo ME/EPP": "Exclusivo ME/EPP",
+	"Participação exclusiva para ME/EPP": "Exclusivo ME/EPP",
+	"Ampla concorrência": "Ampla concorrência",
+	"Sem benefício": "Ampla concorrência",
+};
+const RESULTADO_ITEM = { ok: "ok", mesmo_tipo: "mesmo_tipo", revisao: "revisao", nao_atende: "nao_atende", fora: "fora_catalogo" };
+const idPorSlug = new Map(geral.editais.map((v1, i) => [v1.slug, i + 1]));
+let diferencas = 0;
+
+for (const arquivo of fs.readdirSync(path.join(RAIZ, "src/data/editais")).sort()) {
+	const ed = lerJson(`src/data/editais/${arquivo}`);
+	const editalId = idPorSlug.get(ed.slug);
+	if (!editalId) continue;
+	const analisadoAMao = Boolean(ed.resumo); // Barra do Garças
+
+	for (const i of ed.itens) {
+		const itemId = itens.length + 1;
+		itens.push({
+			id: itemId,
+			edital_id: editalId,
+			numero: i.n,
+			numero_tr: i.tr ?? null, // número do item no Termo de Referência (só no edital analisado à mão)
+			descricao: i.desc.replace(/\s+/g, " ").trim(),
+			quantidade: i.qtd,
+			unidade: i.und,
+			valor_unitario_estimado: i.sigiloso ? null : i.unit,
+			grupo: i.lote ?? null, // vazio = disputado sozinho
+			tipo_governo: i.tipo,
+			nivel: ATRIBUTOS[i.tipo] ? 2 : 1, // 2 = conferido requisito a requisito; 1 = só pelo tipo
+			participacao: PARTICIPACAO[i.participacao] ?? null, // quem pode disputar o item
+			atencoes: i.atencao ?? [], // pontos de atenção do item (só no edital analisado à mão)
+			critico: Boolean(i.critico),
+		});
+
+		const produto = i.produto ? produtoPorModelo.get(i.produto) : null;
+		const conferenciaId = conferencias.length + 1;
+		conferencias.push({
+			id: conferenciaId,
+			empresa_id: 1,
+			item_id: itemId,
+			produto_id: produto?.id ?? null,
+			resultado: RESULTADO_ITEM[i.resultado],
+			motivo: i.motivo.replace(/\.\.$/, "."),
+		});
+
+		if (!produto || !["ok", "revisao", "nao_atende"].includes(i.resultado)) continue;
+		const linhas = conferirRequisitos(i.desc, i.tipo, produto);
+		for (const l of linhas) {
+			requisitos.push({
+				id: requisitos.length + 1,
+				conferencia_id: conferenciaId,
+				...l,
+				fonte: analisadoAMao ? `Anexo II do edital, item ${i.n} (no Termo de Referência, item ${i.tr})` : "Descrição do item no PNCP",
+			});
+		}
+		// confere se a regra trazida para cá chega ao mesmo resultado da v1
+		if (linhas.length) {
+			const res = linhas.some((l) => l.resultado === "nao_atende") ? "nao_atende" : linhas.some((l) => l.resultado === "revisao") ? "revisao" : "ok";
+			if (res !== i.resultado) {
+				diferencas++;
+				console.warn(`  diferença: ${ed.slug} item ${i.n}: v1 = ${i.resultado}, requisitos = ${res}`);
+			}
+		}
+	}
+}
+if (diferencas) console.warn(`${diferencas} itens com resultado diferente da v1`);
+
+// ---------- Análise profunda (só Barra do Garças, o caso analisado à mão) ----------
+const barra = lerJson("src/data/editais/barra-do-garcas-pe30-2026.json");
+const barraId = idPorSlug.get(barra.slug);
+const analises_profundas = [{ id: 1, edital_id: barraId, feita_em: ANALISE_PROFUNDA_EM[barra.slug], fonte: barra.fonte }];
+
+// "O que o edital diz": cada assunto com o texto e onde está escrito
+const resumos = barra.resumo.map((r, i) => ({ id: i + 1, analise_profunda_id: 1, campo: r.campo, texto: r.texto, fonte: r.onde, destaque: r.destaque }));
+
+// Achados: os pontos de atenção (por que importa + o que fazer). Todos pedem atenção (revisao);
+// "prioridade" marca os que desclassificam.
+const achados = barra.pontos.map((p, i) => ({
+	id: i + 1,
+	analise_profunda_id: 1,
+	numero: p.n,
+	assunto: p.titulo,
+	resultado: "revisao",
+	prioridade: p.prioridade,
+	texto: p.porque,
+	o_que_fazer: p.fazer,
+	trecho: null,
+	fonte: p.onde,
+}));
+
+// Pedidos de cotação: um por tipo de distribuidor, com os itens e as perguntas
+const RAMO = { Sim: "sim", Talvez: "talvez", Não: "nao" };
+const pedidos_cotacao = barra.categorias.map((c, i) => ({
+	id: i + 1,
+	empresa_id: 1,
+	edital_id: barraId,
+	nome: c.nome,
+	ramo: RAMO[c.ramo],
+	numeros_itens: c.itens,
+	valor_estimado: c.total,
+	perguntas: c.perguntas,
+}));
+
 gravarJson("empresas", empresas);
 gravarJson("editais", editais);
 gravarJson("triagens", triagens);
+gravarJson("produtos", produtos);
+gravarJson("itens", itens);
+gravarJson("conferencias", conferencias);
+gravarJson("requisitos", requisitos);
+gravarJson("analises_profundas", analises_profundas);
+gravarJson("resumos", resumos);
+gravarJson("achados", achados);
+gravarJson("pedidos_cotacao", pedidos_cotacao);

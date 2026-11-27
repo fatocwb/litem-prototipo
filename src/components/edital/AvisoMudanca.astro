@@ -1,0 +1,29 @@
+---
+// Aviso de que o edital mudou desde a última visita (retificação, nova data, novo anexo).
+// Origem: molde-ui alerts-tailwind-01, tom warning (Flowind › dashboard › announcements › alerts).
+// Adaptado: título por prop e texto pelo <slot />; raio do tema (rounded-card no lugar de rounded-md);
+// role="status" para o leitor de tela anunciar.
+// Só aparece quando a triagem diz que o edital mudou depois que a empresa abriu (triagens.mudou_desde_visto).
+// Para o Laravel: resources/views/components/aviso-mudanca.blade.php (@props(['titulo'])).
+interface Props {
+	titulo: string;
+}
+const { titulo } = Astro.props;
+---
+
+<!-- molde-ui: alerts-tailwind-01 -->
+<div class="rounded-card bg-warning-50 p-4 text-gray-900 dark:bg-warning-500/10 dark:text-white" role="status">
+	<div class="flex">
+		<div class="shrink-0">
+			<svg class="size-5 text-warning-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+				<path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd"></path>
+			</svg>
+		</div>
+		<div class="ml-3">
+			<h3 class="text-sm font-medium text-warning-800 dark:text-warning-300 font-display">{titulo}</h3>
+			<div class="mt-2 text-sm text-warning-700 dark:text-warning-300">
+				<p><slot /></p>
+			</div>
+		</div>
+	</div>
+</div>

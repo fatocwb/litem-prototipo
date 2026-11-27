@@ -1,0 +1,162 @@
+---
+// Tabela dos itens do edital, com o resultado da conferência e o produto da empresa.
+// Origem: molde-ui tables-tailwind-02 (Flowind › dashboard › data › tables).
+// Adaptado:
+//   - dentro de um cartão, com o título e a explicação no topo (sem o botão "Add user");
+//   - colunas: Nº · Item · Qtd · Valor unit. estimado · Resultado · Seu produto (sem a ordenação por
+//     coluna do original: a ordem é a do edital);
+//   - itens de lote/grupo ficam embaixo de uma linha cinza "Lote 2 · obriga a fornecer os itens 3 a 5 juntos";
+//   - os itens que a empresa não vende (fora de lote) ficam recolhidos no fim ("+ 7 itens que você não vende");
+//   - a linha inteira abre a gaveta da conferência (o nome do item é um botão, para quem usa teclado);
+//   - Qtd e valor alinhados à direita (regra de montagem 7).
+// Interação (Alpine): chama abrirItem(id) do x-data da página (detalheEdital, em src/scripts/app.js);
+// o "recolhido" tem um x-data pequeno só para abrir e fechar.
+// Para o Laravel: resources/views/components/tabela-itens.blade.php (@props(['blocos', 'recolhidos'])).
+import { ICONE, type Tom } from "@components/comum/tons";
+
+export interface ItemLinha {
+	id: number;
+	/** "9" */
+	numero: string;
+	/** "TR 17" (número no Termo de Referência), quando é diferente */
+	numero_extra: string | null;
+	/** "Microcomputador" */
+	nome: string;
+	/** Começo da descrição, em cinza */
+	descricao: string;
+	/** "15 un." */
+	quantidade: string;
+	/** "R$ 6.842,63" ou "Sigiloso" */
+	valor_unitario: string;
+	resultado: { tom: Tom; icone: string; texto: string };
+	/** "DT-M" */
+	produto: string | null;
+	/** "sob encomenda" */
+	produto_detalhe: string | null;
+}
+export interface BlocoItens {
+	/** "Lote 2" (vazio = itens disputados sozinhos) */
+	titulo: string | null;
+	/** "obriga a fornecer os itens 3 a 5 juntos" */
+	nota: string | null;
+	itens: ItemLinha[];
+}
+interface Props {
+	titulo: string;
+	descricao: string;
+	blocos: BlocoItens[];
+	recolhidos: { texto: string; itens: ItemLinha[] } | null;
+}
+const { titulo, descricao, blocos, recolhidos } = Astro.props;
+
+const TH = "px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white";
+const TD = "px-3 py-4 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400";
+---
+
+<!-- molde-ui: tables-tailwind-02 -->
+<section class="bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+	<div class="px-6 pt-6">
+		<h2 class="text-base font-semibold text-gray-900 dark:text-white font-display">{titulo}</h2>
+		<p class="mt-1 text-sm text-gray-700 dark:text-gray-200">{descricao}</p>
+	</div>
+	<div class="mt-4 flow-root">
+		<div class="overflow-x-auto">
+			<table class="min-w-full divide-y divide-gray-300 dark:divide-gray-600">
+				<thead>
+					<tr>
+						<th scope="col" class={`${TH} pl-6`}>Nº</th>
+						<th scope="col" class={TH}>Item</th>
+						<th scope="col" class={`${TH} text-right`}>Qtd</th>
+						<th scope="col" class={`${TH} text-right`}>Valor unit. estimado</th>
+						<th scope="col" class={TH}>Resultado</th>
+						<th scope="col" class={`${TH} pr-6`}>Seu produto</th>
+					</tr>
+				</thead>
+				{
+					blocos.map((b) => (
+						<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+							{b.titulo && (
+								<tr class="bg-gray-50 dark:bg-gray-700/40">
+									<th colspan="6" scope="colgroup" class="py-2 pr-3 pl-6 text-left text-sm font-semibold text-gray-900 dark:text-white">
+										{b.titulo}
+										{b.nota && <span class="font-normal text-gray-500 dark:text-gray-400"> · {b.nota}</span>}
+									</th>
+								</tr>
+							)}
+							{b.itens.map((i) => (
+								<Fragment>
+									<tr class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/40" x-on:click={`abrirItem(${i.id})`}>
+										<td class="py-4 pr-3 pl-6 text-sm font-medium whitespace-nowrap text-gray-900 dark:text-white">
+											{i.numero}
+											{i.numero_extra && <span class="block text-xs font-normal text-gray-500 dark:text-gray-400">{i.numero_extra}</span>}
+										</td>
+										<td class="px-3 py-4 text-sm">
+											<button type="button" class="text-left font-medium text-gray-900 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-white dark:hover:text-primary-300" x-on:click.stop={`abrirItem(${i.id})`}>
+												{i.nome}
+											</button>
+											<span class="block max-w-xs truncate text-xs text-gray-500 lg:max-w-sm dark:text-gray-400" title={i.descricao}>
+												{i.descricao}
+											</span>
+										</td>
+										<td class={`${TD} text-right tabular-nums`}>{i.quantidade}</td>
+										<td class={`${TD} text-right tabular-nums`}>{i.valor_unitario}</td>
+										<td class={TD}>
+											<span class={ICONE[i.resultado.tom]} aria-hidden="true">{i.resultado.icone}</span> {i.resultado.texto}
+										</td>
+										<td class={`${TD} pr-6`}>
+											{i.produto ? (
+												<>
+													<span class="font-medium text-gray-900 dark:text-white">{i.produto}</span>
+													{i.produto_detalhe && <span class="block text-xs">{i.produto_detalhe}</span>}
+												</>
+											) : (
+												<span aria-hidden="true">—</span>
+											)}
+										</td>
+									</tr>
+								</Fragment>
+							))}
+						</tbody>
+					))
+				}
+				{
+					recolhidos && (
+						<tbody class="divide-y divide-gray-200 dark:divide-gray-700" x-data="{ abertos: false }">
+							<tr>
+								<td colspan="6" class="py-3 pl-6">
+									<button type="button" class="text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click="abertos = !abertos" x-bind:aria-expanded="abertos ? 'true' : 'false'">
+										<span x-text={`abertos ? 'Esconder os itens que você não vende' : '${recolhidos.texto}'`}>{recolhidos.texto}</span>
+									</button>
+								</td>
+							</tr>
+							{recolhidos.itens.map((i) => (
+								<tr class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/40" x-show="abertos" x-cloak x-on:click={`abrirItem(${i.id})`}>
+									<td class="py-4 pr-3 pl-6 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">
+										{i.numero}
+										{i.numero_extra && <span class="block text-xs">{i.numero_extra}</span>}
+									</td>
+									<td class="px-3 py-4 text-sm">
+										<button type="button" class="text-left text-gray-700 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-gray-200 dark:hover:text-primary-300" x-on:click.stop={`abrirItem(${i.id})`}>
+											{i.nome}
+										</button>
+										<span class="block max-w-xs truncate text-xs text-gray-500 lg:max-w-sm dark:text-gray-400" title={i.descricao}>
+											{i.descricao}
+										</span>
+									</td>
+									<td class={`${TD} text-right tabular-nums`}>{i.quantidade}</td>
+									<td class={`${TD} text-right tabular-nums`}>{i.valor_unitario}</td>
+									<td class={TD}>
+										<span class={ICONE[i.resultado.tom]} aria-hidden="true">{i.resultado.icone}</span> {i.resultado.texto}
+									</td>
+									<td class={`${TD} pr-6`}>
+										<span aria-hidden="true">—</span>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					)
+				}
+			</table>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,53 @@
+---
+// Lista de dados em duas colunas (rótulo em cima, valor embaixo). No LiTem: "Dados da disputa".
+// Aqui os rótulos aparecem uma vez (na lista de editais vão só os valores; regra de montagem 2).
+// Origem: molde-ui description-lists-tailwind-02 (Flowind › dashboard › data › description-lists).
+// Adaptado:
+//   - dentro de um cartão (bg-white rounded-card shadow-card p-6, padrão Artemis);
+//   - os campos vêm por prop; cada um pode ter um link (Plataforma) e uma explicação em cinza embaixo
+//     ("cada item tem o seu vencedor"); "largo" ocupa as duas colunas (Objeto);
+//   - sem a lista de anexos do original;
+//   - respiro entre linhas de 24 para 16 px (py-4), para não esticar a página.
+// Para o Laravel: resources/views/components/lista-dados.blade.php (@props(['titulo', 'campos'])).
+interface Campo {
+	rotulo: string;
+	valor: string;
+	/** Explicação curta, em cinza, embaixo do valor */
+	detalhe?: string | null;
+	/** O valor vira link (abre em outra aba) */
+	link?: string | null;
+	largo?: boolean;
+}
+interface Props {
+	titulo: string;
+	descricao?: string;
+	campos: Campo[];
+}
+const { titulo, descricao, campos } = Astro.props;
+---
+
+<!-- molde-ui: description-lists-tailwind-02 -->
+<section class="p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+	<h2 class="text-base/7 font-semibold text-gray-900 dark:text-white font-display">{titulo}</h2>
+	{descricao && <p class="mt-1 max-w-2xl text-sm/6 text-gray-500 dark:text-gray-400">{descricao}</p>}
+	<dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+		{
+			campos.map((c) => (
+				<div class={`border-t border-gray-100 py-4 dark:border-gray-700 ${c.largo ? "sm:col-span-2" : "sm:col-span-1"}`}>
+					<dt class="text-sm/6 font-medium text-gray-900 dark:text-white">{c.rotulo}</dt>
+					<dd class="mt-1 text-sm/6 text-gray-700 dark:text-gray-200">
+						{c.link ? (
+							<a href={c.link} target="_blank" rel="noopener" class="font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300">
+								{c.valor}
+								<span class="sr-only"> (abre em outra aba)</span>
+							</a>
+						) : (
+							c.valor
+						)}
+						{c.detalhe && <span class="block text-xs text-gray-500 dark:text-gray-400">{c.detalhe}</span>}
+					</dd>
+				</div>
+			))
+		}
+	</dl>
+</section>

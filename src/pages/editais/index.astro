@@ -15,11 +15,11 @@ import Vazio from "@components/comum/Vazio.astro";
 import empresas from "@data/tabelas/empresas.json";
 import editais from "@data/tabelas/editais.json";
 import triagens from "@data/tabelas/triagens.json";
-import { reais, dataBR, dataHoraBR, textoAbre } from "@scripts/formatar";
+import { reais, dataBR, dataHoraBR, textoAbre, HOJE_PROTOTIPO as HOJE } from "@scripts/formatar";
+import { RESULTADO_ABA, legendaDaTriagem, textoPodeDisputar } from "@scripts/resultado";
 
-// "Hoje", no protótipo, é o dia e a hora da consulta ao PNCP (16/11/2026, 06:10). Sem isso, como os
-// editais abrem entre 17/11 e 03/12/2026, todos apareceriam como "já abriu". No Laravel: now().
-const HOJE = new Date("2026-11-16T06:10:00-03:00");
+// "Hoje", no protótipo, é o dia e a hora da consulta ao PNCP (16/11/2026, 06:10): HOJE_PROTOTIPO,
+// em src/scripts/formatar.ts. No Laravel: now().
 
 // A empresa de quem está usando (no Laravel: auth()->user()->empresa)
 const empresa = empresas[0];
@@ -41,12 +41,14 @@ const TRIAGEM = [
 ];
 const GERAL = { id: "gerais", nome: "Editais Gerais", frase: "Todos os pregões abertos na região: os de TI, conferidos, e os de outros setores, só com os dados do PNCP." };
 
-// A página entrega uma lista por aba; o Alpine só mostra e esconde
+// A página entrega uma lista por aba; o Alpine só mostra e esconde.
+// Editais Gerais: TI primeiro, depois os outros setores, cada grupo por abertura (decisão de 07/11 do
+// projeto, lembrada na DECISÃO de 27/11): a primeira página deixa de abrir só com linhas cinza.
 const listas: Record<string, Par[]> = {
 	compativeis: minhas.filter((p) => p.t.aba === "compativeis"),
 	revisao: minhas.filter((p) => p.t.aba === "revisao"),
 	parcial: minhas.filter((p) => p.t.aba === "parcial"),
-	gerais: minhas,
+	gerais: [...minhas.filter((p) => p.e.setor_ti), ...minhas.filter((p) => !p.e.setor_ti)],
 };
 const conta = (id: string) => ({ total: listas[id].length });
 
@@ -71,24 +73,15 @@ const SETORES = [
 ];
 
 // ---------- Linha de edital: os textos prontos para o componente ----------
-// Resultado de cada aba: sempre ícone + texto (o índigo do "primary" e o azul do "info" são vizinhos)
-const RESULTADO = {
-	compativeis: { tom: "success", icone: "✓" },
-	revisao: { tom: "warning", icone: "⚠︎" }, // ︎: mostra o ⚠ como texto, não como emoji colorido
-	parcial: { tom: "info", icone: "◔" },
-} as const;
-
+// Resultado de cada aba: sempre ícone + texto (o índigo do "primary" e o azul do "info" são vizinhos).
+// Ícones, cores e textos vêm de src/scripts/resultado.ts (os mesmos do detalhe do edital).
 function paraLinha({ t, e }: Par): Linha {
-	const daTriagem = t.aba in RESULTADO;
+	const daTriagem = t.aba in RESULTADO_ABA;
 	let resultado: ResultadoLinha | null = null;
 	if (daTriagem && t.itens_total) {
-		const legenda: ResultadoLinha["legenda"] = [
-			{ quantidade: t.itens_ok ?? 0, icone: "✓", tom: "success" as const, nome: "compatíveis" },
-			{ quantidade: t.itens_mesmo_tipo ?? 0, icone: "◐", tom: "gray" as const, nome: "do mesmo tipo, confira" },
-			{ quantidade: t.itens_revisao ?? 0, icone: "⚠︎", tom: "warning" as const, nome: "em revisão" },
-			{ quantidade: t.itens_nao_atende ?? 0, icone: "✗", tom: "danger" as const, nome: "não atendem" },
-		].filter((l) => l.quantidade > 0);
-		resultado = { ...RESULTADO[t.aba as keyof typeof RESULTADO], texto: `${t.itens_seus} de ${t.itens_total} itens são seus`, legenda };
+		const { tom, icone } = RESULTADO_ABA[t.aba];
+		// "Você pode disputar 8 de 10 itens" e, embaixo, "7 ✓ · 1 ◐" (o ✗ fica só no detalhe)
+		resultado = { tom: tom as ResultadoLinha["tom"], icone, texto: textoPodeDisputar(t), legenda: legendaDaTriagem(t) };
 	}
 	return {
 		href: `/editais/${e.id}/`,

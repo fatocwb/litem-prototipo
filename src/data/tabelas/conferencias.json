@@ -1,0 +1,3178 @@
+[
+	{
+		"id": 1,
+		"empresa_id": 1,
+		"item_id": 1,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 2,
+		"empresa_id": 1,
+		"item_id": 2,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 3,
+		"empresa_id": 1,
+		"item_id": 3,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 4,
+		"empresa_id": 1,
+		"item_id": 4,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 5,
+		"empresa_id": 1,
+		"item_id": 5,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 6,
+		"empresa_id": 1,
+		"item_id": 6,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 7,
+		"empresa_id": 1,
+		"item_id": 7,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 8,
+		"empresa_id": 1,
+		"item_id": 8,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 9,
+		"empresa_id": 1,
+		"item_id": 9,
+		"produto_id": 4,
+		"resultado": "ok",
+		"motivo": "Workstation TesteTech WS-32 atende: Memória RAM no mínimo 32 GB ✓; SSD no mínimo 1000 GB ✓; Núcleos no mínimo 10 ✓."
+	},
+	{
+		"id": 10,
+		"empresa_id": 1,
+		"item_id": 10,
+		"produto_id": 3,
+		"resultado": "ok",
+		"motivo": "Desktop TesteTech DT-M atende: Memória RAM no mínimo 8 GB ✓; SSD no mínimo 480 GB ✓; Núcleos no mínimo 6 ✓."
+	},
+	{
+		"id": 11,
+		"empresa_id": 1,
+		"item_id": 11,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 12,
+		"empresa_id": 1,
+		"item_id": 12,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 13,
+		"empresa_id": 1,
+		"item_id": 13,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 14,
+		"empresa_id": 1,
+		"item_id": 14,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 15,
+		"empresa_id": 1,
+		"item_id": 15,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 16,
+		"empresa_id": 1,
+		"item_id": 16,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 17,
+		"empresa_id": 1,
+		"item_id": 17,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 18,
+		"empresa_id": 1,
+		"item_id": 18,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 19,
+		"empresa_id": 1,
+		"item_id": 19,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 20,
+		"empresa_id": 1,
+		"item_id": 20,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 21,
+		"empresa_id": 1,
+		"item_id": 21,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 22,
+		"empresa_id": 1,
+		"item_id": 22,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 23,
+		"empresa_id": 1,
+		"item_id": 23,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 24,
+		"empresa_id": 1,
+		"item_id": 24,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 25,
+		"empresa_id": 1,
+		"item_id": 25,
+		"produto_id": 11,
+		"resultado": "ok",
+		"motivo": "Multifuncional TesteTech MF-40 atende: Velocidade no mínimo 40 ppm ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 26,
+		"empresa_id": 1,
+		"item_id": 26,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 27,
+		"empresa_id": 1,
+		"item_id": 27,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 28,
+		"empresa_id": 1,
+		"item_id": 28,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 29,
+		"empresa_id": 1,
+		"item_id": 29,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 30,
+		"empresa_id": 1,
+		"item_id": 30,
+		"produto_id": 6,
+		"resultado": "ok",
+		"motivo": "Monitor TesteTech MN-24 atende: Tela no mínimo 21.5 pol. ✓; Taxa de atualização no mínimo 60 Hz ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 31,
+		"empresa_id": 1,
+		"item_id": 31,
+		"produto_id": 7,
+		"resultado": "ok",
+		"motivo": "Monitor TesteTech MN-27 atende: Tela no mínimo 24 pol. ✓; Taxa de atualização no mínimo 144 Hz ✓."
+	},
+	{
+		"id": 32,
+		"empresa_id": 1,
+		"item_id": 32,
+		"produto_id": 8,
+		"resultado": "ok",
+		"motivo": "Item simples: o Mouse TesteTech MS-10 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 33,
+		"empresa_id": 1,
+		"item_id": 33,
+		"produto_id": 8,
+		"resultado": "ok",
+		"motivo": "Item simples: o Mouse TesteTech MS-10 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 34,
+		"empresa_id": 1,
+		"item_id": 34,
+		"produto_id": 13,
+		"resultado": "mesmo_tipo",
+		"motivo": "Conferência técnica ainda não disponível para NOBREAK. Confira os requisitos no edital."
+	},
+	{
+		"id": 35,
+		"empresa_id": 1,
+		"item_id": 35,
+		"produto_id": 13,
+		"resultado": "mesmo_tipo",
+		"motivo": "Conferência técnica ainda não disponível para NOBREAK. Confira os requisitos no edital."
+	},
+	{
+		"id": 36,
+		"empresa_id": 1,
+		"item_id": 36,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM no mínimo 16 GB ✓; SSD no mínimo 512 GB ✓."
+	},
+	{
+		"id": 37,
+		"empresa_id": 1,
+		"item_id": 37,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 38,
+		"empresa_id": 1,
+		"item_id": 38,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 39,
+		"empresa_id": 1,
+		"item_id": 39,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 40,
+		"empresa_id": 1,
+		"item_id": 40,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 41,
+		"empresa_id": 1,
+		"item_id": 41,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 42,
+		"empresa_id": 1,
+		"item_id": 42,
+		"produto_id": 9,
+		"resultado": "ok",
+		"motivo": "Item simples: o Teclado TesteTech TC-20 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 43,
+		"empresa_id": 1,
+		"item_id": 43,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 44,
+		"empresa_id": 1,
+		"item_id": 44,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 45,
+		"empresa_id": 1,
+		"item_id": 45,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 46,
+		"empresa_id": 1,
+		"item_id": 46,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 47,
+		"empresa_id": 1,
+		"item_id": 47,
+		"produto_id": 11,
+		"resultado": "ok",
+		"motivo": "Multifuncional TesteTech MF-40 atende: Velocidade no mínimo 25 ppm ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 48,
+		"empresa_id": 1,
+		"item_id": 48,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM no mínimo 8 GB ✓; SSD no mínimo 512 GB ✓."
+	},
+	{
+		"id": 49,
+		"empresa_id": 1,
+		"item_id": 49,
+		"produto_id": 10,
+		"resultado": "ok",
+		"motivo": "Item simples: o Webcam TesteTech WC-1080 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 50,
+		"empresa_id": 1,
+		"item_id": 50,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 51,
+		"empresa_id": 1,
+		"item_id": 51,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 52,
+		"empresa_id": 1,
+		"item_id": 52,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 53,
+		"empresa_id": 1,
+		"item_id": 53,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 54,
+		"empresa_id": 1,
+		"item_id": 54,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 55,
+		"empresa_id": 1,
+		"item_id": 55,
+		"produto_id": 11,
+		"resultado": "ok",
+		"motivo": "Multifuncional TesteTech MF-40 atende: Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 56,
+		"empresa_id": 1,
+		"item_id": 56,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 57,
+		"empresa_id": 1,
+		"item_id": 57,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 58,
+		"empresa_id": 1,
+		"item_id": 58,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 59,
+		"empresa_id": 1,
+		"item_id": 59,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 60,
+		"empresa_id": 1,
+		"item_id": 60,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 61,
+		"empresa_id": 1,
+		"item_id": 61,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 62,
+		"empresa_id": 1,
+		"item_id": 62,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 63,
+		"empresa_id": 1,
+		"item_id": 63,
+		"produto_id": 12,
+		"resultado": "ok",
+		"motivo": "Impressora TesteTech LP-38 atende: Velocidade no mínimo 10 ppm ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 64,
+		"empresa_id": 1,
+		"item_id": 64,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 65,
+		"empresa_id": 1,
+		"item_id": 65,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 66,
+		"empresa_id": 1,
+		"item_id": 66,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 67,
+		"empresa_id": 1,
+		"item_id": 67,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 68,
+		"empresa_id": 1,
+		"item_id": 68,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 69,
+		"empresa_id": 1,
+		"item_id": 69,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 70,
+		"empresa_id": 1,
+		"item_id": 70,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 71,
+		"empresa_id": 1,
+		"item_id": 71,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 72,
+		"empresa_id": 1,
+		"item_id": 72,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 73,
+		"empresa_id": 1,
+		"item_id": 73,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 74,
+		"empresa_id": 1,
+		"item_id": 74,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 75,
+		"empresa_id": 1,
+		"item_id": 75,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 76,
+		"empresa_id": 1,
+		"item_id": 76,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 77,
+		"empresa_id": 1,
+		"item_id": 77,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 78,
+		"empresa_id": 1,
+		"item_id": 78,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 79,
+		"empresa_id": 1,
+		"item_id": 79,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 80,
+		"empresa_id": 1,
+		"item_id": 80,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 81,
+		"empresa_id": 1,
+		"item_id": 81,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 82,
+		"empresa_id": 1,
+		"item_id": 82,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 83,
+		"empresa_id": 1,
+		"item_id": 83,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 84,
+		"empresa_id": 1,
+		"item_id": 84,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 85,
+		"empresa_id": 1,
+		"item_id": 85,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 86,
+		"empresa_id": 1,
+		"item_id": 86,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 87,
+		"empresa_id": 1,
+		"item_id": 87,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 88,
+		"empresa_id": 1,
+		"item_id": 88,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 89,
+		"empresa_id": 1,
+		"item_id": 89,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 90,
+		"empresa_id": 1,
+		"item_id": 90,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 91,
+		"empresa_id": 1,
+		"item_id": 91,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 92,
+		"empresa_id": 1,
+		"item_id": 92,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 93,
+		"empresa_id": 1,
+		"item_id": 93,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM mais de 8 GB ✓; SSD mais de 250 GB ✓; Núcleos mais de 8 ✓; Garantia no mínimo 36 meses ✓."
+	},
+	{
+		"id": 94,
+		"empresa_id": 1,
+		"item_id": 94,
+		"produto_id": 8,
+		"resultado": "ok",
+		"motivo": "Item simples: o Mouse TesteTech MS-10 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 95,
+		"empresa_id": 1,
+		"item_id": 95,
+		"produto_id": 3,
+		"resultado": "ok",
+		"motivo": "Desktop TesteTech DT-M atende: Memória RAM no mínimo 16 GB ✓; SSD mais de 500 GB ✓; Núcleos mais de 8 ✓; Garantia no mínimo 36 meses ✓."
+	},
+	{
+		"id": 96,
+		"empresa_id": 1,
+		"item_id": 96,
+		"produto_id": 6,
+		"resultado": "ok",
+		"motivo": "Monitor TesteTech MN-24 atende: Tela no mínimo 23 pol. ✓; Garantia no mínimo 36 meses ✓."
+	},
+	{
+		"id": 97,
+		"empresa_id": 1,
+		"item_id": 97,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 98,
+		"empresa_id": 1,
+		"item_id": 98,
+		"produto_id": 3,
+		"resultado": "ok",
+		"motivo": "Desktop TesteTech DT-M atende: Memória RAM mais de 8 GB ✓; Núcleos mais de 8 ✓; Garantia no mínimo 36 meses ✓."
+	},
+	{
+		"id": 99,
+		"empresa_id": 1,
+		"item_id": 99,
+		"produto_id": 6,
+		"resultado": "nao_atende",
+		"motivo": "Tela: o edital pede no mínimo 31 pol.; o seu melhor modelo (MN-24) tem 23.8 pol."
+	},
+	{
+		"id": 100,
+		"empresa_id": 1,
+		"item_id": 100,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 101,
+		"empresa_id": 1,
+		"item_id": 101,
+		"produto_id": 10,
+		"resultado": "ok",
+		"motivo": "Item simples: o Webcam TesteTech WC-1080 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 102,
+		"empresa_id": 1,
+		"item_id": 102,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 103,
+		"empresa_id": 1,
+		"item_id": 103,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 104,
+		"empresa_id": 1,
+		"item_id": 104,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 105,
+		"empresa_id": 1,
+		"item_id": 105,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 106,
+		"empresa_id": 1,
+		"item_id": 106,
+		"produto_id": 12,
+		"resultado": "ok",
+		"motivo": "Impressora TesteTech LP-38 atende: Velocidade no mínimo 35 ppm ✓."
+	},
+	{
+		"id": 107,
+		"empresa_id": 1,
+		"item_id": 107,
+		"produto_id": 11,
+		"resultado": "ok",
+		"motivo": "Multifuncional TesteTech MF-40 atende: Velocidade no mínimo 40 ppm ✓."
+	},
+	{
+		"id": 108,
+		"empresa_id": 1,
+		"item_id": 108,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 109,
+		"empresa_id": 1,
+		"item_id": 109,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 110,
+		"empresa_id": 1,
+		"item_id": 110,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 111,
+		"empresa_id": 1,
+		"item_id": 111,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 112,
+		"empresa_id": 1,
+		"item_id": 112,
+		"produto_id": 12,
+		"resultado": "revisao",
+		"motivo": "O texto deste item não traz os requisitos que dá para comparar (RAM, SSD, núcleos, tela, velocidade, garantia). Na versão real, a ficha vem do Termo de Referência."
+	},
+	{
+		"id": 113,
+		"empresa_id": 1,
+		"item_id": 113,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 114,
+		"empresa_id": 1,
+		"item_id": 114,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 115,
+		"empresa_id": 1,
+		"item_id": 115,
+		"produto_id": 11,
+		"resultado": "ok",
+		"motivo": "Multifuncional TesteTech MF-40 atende: Velocidade no mínimo 40 ppm ✓."
+	},
+	{
+		"id": 116,
+		"empresa_id": 1,
+		"item_id": 116,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 117,
+		"empresa_id": 1,
+		"item_id": 117,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 118,
+		"empresa_id": 1,
+		"item_id": 118,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 119,
+		"empresa_id": 1,
+		"item_id": 119,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 120,
+		"empresa_id": 1,
+		"item_id": 120,
+		"produto_id": 12,
+		"resultado": "revisao",
+		"motivo": "O texto deste item não traz os requisitos que dá para comparar (RAM, SSD, núcleos, tela, velocidade, garantia). Na versão real, a ficha vem do Termo de Referência."
+	},
+	{
+		"id": 121,
+		"empresa_id": 1,
+		"item_id": 121,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 122,
+		"empresa_id": 1,
+		"item_id": 122,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 123,
+		"empresa_id": 1,
+		"item_id": 123,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 124,
+		"empresa_id": 1,
+		"item_id": 124,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 125,
+		"empresa_id": 1,
+		"item_id": 125,
+		"produto_id": 4,
+		"resultado": "ok",
+		"motivo": "Workstation TesteTech WS-32 atende: Memória RAM mais de 8 GB ✓; SSD mais de 500 GB ✓; Núcleos mais de 8 ✓; Garantia mais de 36 meses ✓."
+	},
+	{
+		"id": 126,
+		"empresa_id": 1,
+		"item_id": 126,
+		"produto_id": 3,
+		"resultado": "ok",
+		"motivo": "Desktop TesteTech DT-M atende: Memória RAM mais de 8 GB ✓; SSD mais de 500 GB ✓; Núcleos mais de 8 ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 127,
+		"empresa_id": 1,
+		"item_id": 127,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM mais de 8 GB ✓; SSD no mínimo 480 GB ✓; Núcleos no mínimo 4 ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 128,
+		"empresa_id": 1,
+		"item_id": 128,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM mais de 8 GB ✓; SSD no mínimo 480 GB ✓; Núcleos no mínimo 4 ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 129,
+		"empresa_id": 1,
+		"item_id": 129,
+		"produto_id": 2,
+		"resultado": "nao_atende",
+		"motivo": "Memória RAM: o edital pede no mínimo 64 GB; o seu melhor modelo (NB-B) tem 8 GB."
+	},
+	{
+		"id": 130,
+		"empresa_id": 1,
+		"item_id": 130,
+		"produto_id": 10,
+		"resultado": "ok",
+		"motivo": "Item simples: o Webcam TesteTech WC-1080 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 131,
+		"empresa_id": 1,
+		"item_id": 131,
+		"produto_id": 4,
+		"resultado": "nao_atende",
+		"motivo": "Memória RAM: o edital pede no mínimo 64 GB; o seu melhor modelo (WS-32) tem 32 GB."
+	},
+	{
+		"id": 132,
+		"empresa_id": 1,
+		"item_id": 132,
+		"produto_id": 3,
+		"resultado": "ok",
+		"motivo": "Desktop TesteTech DT-M atende: SSD no mínimo 240 GB ✓."
+	},
+	{
+		"id": 133,
+		"empresa_id": 1,
+		"item_id": 133,
+		"produto_id": 11,
+		"resultado": "nao_atende",
+		"motivo": "Velocidade: o edital pede no mínimo 48 ppm; o seu melhor modelo (MF-40) tem 40 ppm."
+	},
+	{
+		"id": 134,
+		"empresa_id": 1,
+		"item_id": 134,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 135,
+		"empresa_id": 1,
+		"item_id": 135,
+		"produto_id": 1,
+		"resultado": "revisao",
+		"motivo": "O texto deste item não traz os requisitos que dá para comparar (RAM, SSD, núcleos, tela, velocidade, garantia). Na versão real, a ficha vem do Termo de Referência."
+	},
+	{
+		"id": 136,
+		"empresa_id": 1,
+		"item_id": 136,
+		"produto_id": 6,
+		"resultado": "revisao",
+		"motivo": "O texto deste item não traz os requisitos que dá para comparar (RAM, SSD, núcleos, tela, velocidade, garantia). Na versão real, a ficha vem do Termo de Referência."
+	},
+	{
+		"id": 137,
+		"empresa_id": 1,
+		"item_id": 137,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 138,
+		"empresa_id": 1,
+		"item_id": 138,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 139,
+		"empresa_id": 1,
+		"item_id": 139,
+		"produto_id": 11,
+		"resultado": "ok",
+		"motivo": "Multifuncional TesteTech MF-40 atende: Velocidade no mínimo 30 ppm ✓."
+	},
+	{
+		"id": 140,
+		"empresa_id": 1,
+		"item_id": 140,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 141,
+		"empresa_id": 1,
+		"item_id": 141,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 142,
+		"empresa_id": 1,
+		"item_id": 142,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 143,
+		"empresa_id": 1,
+		"item_id": 143,
+		"produto_id": 9,
+		"resultado": "ok",
+		"motivo": "Item simples: o Teclado TesteTech TC-20 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 144,
+		"empresa_id": 1,
+		"item_id": 144,
+		"produto_id": 8,
+		"resultado": "ok",
+		"motivo": "Item simples: o Mouse TesteTech MS-10 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 145,
+		"empresa_id": 1,
+		"item_id": 145,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 146,
+		"empresa_id": 1,
+		"item_id": 146,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 147,
+		"empresa_id": 1,
+		"item_id": 147,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 148,
+		"empresa_id": 1,
+		"item_id": 148,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 149,
+		"empresa_id": 1,
+		"item_id": 149,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 150,
+		"empresa_id": 1,
+		"item_id": 150,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 151,
+		"empresa_id": 1,
+		"item_id": 151,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 152,
+		"empresa_id": 1,
+		"item_id": 152,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 153,
+		"empresa_id": 1,
+		"item_id": 153,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 154,
+		"empresa_id": 1,
+		"item_id": 154,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 155,
+		"empresa_id": 1,
+		"item_id": 155,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 156,
+		"empresa_id": 1,
+		"item_id": 156,
+		"produto_id": 6,
+		"resultado": "revisao",
+		"motivo": "O texto deste item não traz os requisitos que dá para comparar (RAM, SSD, núcleos, tela, velocidade, garantia). Na versão real, a ficha vem do Termo de Referência."
+	},
+	{
+		"id": 157,
+		"empresa_id": 1,
+		"item_id": 157,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 158,
+		"empresa_id": 1,
+		"item_id": 158,
+		"produto_id": 13,
+		"resultado": "mesmo_tipo",
+		"motivo": "Conferência técnica ainda não disponível para NOBREAK. Confira os requisitos no edital."
+	},
+	{
+		"id": 159,
+		"empresa_id": 1,
+		"item_id": 159,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 160,
+		"empresa_id": 1,
+		"item_id": 160,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 161,
+		"empresa_id": 1,
+		"item_id": 161,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 162,
+		"empresa_id": 1,
+		"item_id": 162,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 163,
+		"empresa_id": 1,
+		"item_id": 163,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 164,
+		"empresa_id": 1,
+		"item_id": 164,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 165,
+		"empresa_id": 1,
+		"item_id": 165,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 166,
+		"empresa_id": 1,
+		"item_id": 166,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 167,
+		"empresa_id": 1,
+		"item_id": 167,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 168,
+		"empresa_id": 1,
+		"item_id": 168,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 169,
+		"empresa_id": 1,
+		"item_id": 169,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 170,
+		"empresa_id": 1,
+		"item_id": 170,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 171,
+		"empresa_id": 1,
+		"item_id": 171,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 172,
+		"empresa_id": 1,
+		"item_id": 172,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 173,
+		"empresa_id": 1,
+		"item_id": 173,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 174,
+		"empresa_id": 1,
+		"item_id": 174,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 175,
+		"empresa_id": 1,
+		"item_id": 175,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 176,
+		"empresa_id": 1,
+		"item_id": 176,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 177,
+		"empresa_id": 1,
+		"item_id": 177,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 178,
+		"empresa_id": 1,
+		"item_id": 178,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 179,
+		"empresa_id": 1,
+		"item_id": 179,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 180,
+		"empresa_id": 1,
+		"item_id": 180,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 181,
+		"empresa_id": 1,
+		"item_id": 181,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 182,
+		"empresa_id": 1,
+		"item_id": 182,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 183,
+		"empresa_id": 1,
+		"item_id": 183,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 184,
+		"empresa_id": 1,
+		"item_id": 184,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 185,
+		"empresa_id": 1,
+		"item_id": 185,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 186,
+		"empresa_id": 1,
+		"item_id": 186,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 187,
+		"empresa_id": 1,
+		"item_id": 187,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 188,
+		"empresa_id": 1,
+		"item_id": 188,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 189,
+		"empresa_id": 1,
+		"item_id": 189,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 190,
+		"empresa_id": 1,
+		"item_id": 190,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 191,
+		"empresa_id": 1,
+		"item_id": 191,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 192,
+		"empresa_id": 1,
+		"item_id": 192,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 193,
+		"empresa_id": 1,
+		"item_id": 193,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 194,
+		"empresa_id": 1,
+		"item_id": 194,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 195,
+		"empresa_id": 1,
+		"item_id": 195,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 196,
+		"empresa_id": 1,
+		"item_id": 196,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 197,
+		"empresa_id": 1,
+		"item_id": 197,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 198,
+		"empresa_id": 1,
+		"item_id": 198,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 199,
+		"empresa_id": 1,
+		"item_id": 199,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 200,
+		"empresa_id": 1,
+		"item_id": 200,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 201,
+		"empresa_id": 1,
+		"item_id": 201,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 202,
+		"empresa_id": 1,
+		"item_id": 202,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 203,
+		"empresa_id": 1,
+		"item_id": 203,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 204,
+		"empresa_id": 1,
+		"item_id": 204,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 205,
+		"empresa_id": 1,
+		"item_id": 205,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 206,
+		"empresa_id": 1,
+		"item_id": 206,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 207,
+		"empresa_id": 1,
+		"item_id": 207,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 208,
+		"empresa_id": 1,
+		"item_id": 208,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 209,
+		"empresa_id": 1,
+		"item_id": 209,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 210,
+		"empresa_id": 1,
+		"item_id": 210,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 211,
+		"empresa_id": 1,
+		"item_id": 211,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 212,
+		"empresa_id": 1,
+		"item_id": 212,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 213,
+		"empresa_id": 1,
+		"item_id": 213,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 214,
+		"empresa_id": 1,
+		"item_id": 214,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 215,
+		"empresa_id": 1,
+		"item_id": 215,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 216,
+		"empresa_id": 1,
+		"item_id": 216,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 217,
+		"empresa_id": 1,
+		"item_id": 217,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 218,
+		"empresa_id": 1,
+		"item_id": 218,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 219,
+		"empresa_id": 1,
+		"item_id": 219,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 220,
+		"empresa_id": 1,
+		"item_id": 220,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 221,
+		"empresa_id": 1,
+		"item_id": 221,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 222,
+		"empresa_id": 1,
+		"item_id": 222,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 223,
+		"empresa_id": 1,
+		"item_id": 223,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 224,
+		"empresa_id": 1,
+		"item_id": 224,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 225,
+		"empresa_id": 1,
+		"item_id": 225,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 226,
+		"empresa_id": 1,
+		"item_id": 226,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 227,
+		"empresa_id": 1,
+		"item_id": 227,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 228,
+		"empresa_id": 1,
+		"item_id": 228,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 229,
+		"empresa_id": 1,
+		"item_id": 229,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 230,
+		"empresa_id": 1,
+		"item_id": 230,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 231,
+		"empresa_id": 1,
+		"item_id": 231,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 232,
+		"empresa_id": 1,
+		"item_id": 232,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 233,
+		"empresa_id": 1,
+		"item_id": 233,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 234,
+		"empresa_id": 1,
+		"item_id": 234,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 235,
+		"empresa_id": 1,
+		"item_id": 235,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 236,
+		"empresa_id": 1,
+		"item_id": 236,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 237,
+		"empresa_id": 1,
+		"item_id": 237,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 238,
+		"empresa_id": 1,
+		"item_id": 238,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 239,
+		"empresa_id": 1,
+		"item_id": 239,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 240,
+		"empresa_id": 1,
+		"item_id": 240,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 241,
+		"empresa_id": 1,
+		"item_id": 241,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 242,
+		"empresa_id": 1,
+		"item_id": 242,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 243,
+		"empresa_id": 1,
+		"item_id": 243,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 244,
+		"empresa_id": 1,
+		"item_id": 244,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 245,
+		"empresa_id": 1,
+		"item_id": 245,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 246,
+		"empresa_id": 1,
+		"item_id": 246,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 247,
+		"empresa_id": 1,
+		"item_id": 247,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 248,
+		"empresa_id": 1,
+		"item_id": 248,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 249,
+		"empresa_id": 1,
+		"item_id": 249,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 250,
+		"empresa_id": 1,
+		"item_id": 250,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 251,
+		"empresa_id": 1,
+		"item_id": 251,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 252,
+		"empresa_id": 1,
+		"item_id": 252,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 253,
+		"empresa_id": 1,
+		"item_id": 253,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 254,
+		"empresa_id": 1,
+		"item_id": 254,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 255,
+		"empresa_id": 1,
+		"item_id": 255,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 256,
+		"empresa_id": 1,
+		"item_id": 256,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 257,
+		"empresa_id": 1,
+		"item_id": 257,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 258,
+		"empresa_id": 1,
+		"item_id": 258,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 259,
+		"empresa_id": 1,
+		"item_id": 259,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 260,
+		"empresa_id": 1,
+		"item_id": 260,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 261,
+		"empresa_id": 1,
+		"item_id": 261,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 262,
+		"empresa_id": 1,
+		"item_id": 262,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 263,
+		"empresa_id": 1,
+		"item_id": 263,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 264,
+		"empresa_id": 1,
+		"item_id": 264,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 265,
+		"empresa_id": 1,
+		"item_id": 265,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 266,
+		"empresa_id": 1,
+		"item_id": 266,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 267,
+		"empresa_id": 1,
+		"item_id": 267,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 268,
+		"empresa_id": 1,
+		"item_id": 268,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 269,
+		"empresa_id": 1,
+		"item_id": 269,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 270,
+		"empresa_id": 1,
+		"item_id": 270,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 271,
+		"empresa_id": 1,
+		"item_id": 271,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 272,
+		"empresa_id": 1,
+		"item_id": 272,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 273,
+		"empresa_id": 1,
+		"item_id": 273,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 274,
+		"empresa_id": 1,
+		"item_id": 274,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 275,
+		"empresa_id": 1,
+		"item_id": 275,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 276,
+		"empresa_id": 1,
+		"item_id": 276,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 277,
+		"empresa_id": 1,
+		"item_id": 277,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 278,
+		"empresa_id": 1,
+		"item_id": 278,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 279,
+		"empresa_id": 1,
+		"item_id": 279,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 280,
+		"empresa_id": 1,
+		"item_id": 280,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 281,
+		"empresa_id": 1,
+		"item_id": 281,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 282,
+		"empresa_id": 1,
+		"item_id": 282,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 283,
+		"empresa_id": 1,
+		"item_id": 283,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 284,
+		"empresa_id": 1,
+		"item_id": 284,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 285,
+		"empresa_id": 1,
+		"item_id": 285,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 286,
+		"empresa_id": 1,
+		"item_id": 286,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 287,
+		"empresa_id": 1,
+		"item_id": 287,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 288,
+		"empresa_id": 1,
+		"item_id": 288,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 289,
+		"empresa_id": 1,
+		"item_id": 289,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 290,
+		"empresa_id": 1,
+		"item_id": 290,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 291,
+		"empresa_id": 1,
+		"item_id": 291,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 292,
+		"empresa_id": 1,
+		"item_id": 292,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 293,
+		"empresa_id": 1,
+		"item_id": 293,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 294,
+		"empresa_id": 1,
+		"item_id": 294,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 295,
+		"empresa_id": 1,
+		"item_id": 295,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 296,
+		"empresa_id": 1,
+		"item_id": 296,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 297,
+		"empresa_id": 1,
+		"item_id": 297,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 298,
+		"empresa_id": 1,
+		"item_id": 298,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 299,
+		"empresa_id": 1,
+		"item_id": 299,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 300,
+		"empresa_id": 1,
+		"item_id": 300,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 301,
+		"empresa_id": 1,
+		"item_id": 301,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 302,
+		"empresa_id": 1,
+		"item_id": 302,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 303,
+		"empresa_id": 1,
+		"item_id": 303,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 304,
+		"empresa_id": 1,
+		"item_id": 304,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 305,
+		"empresa_id": 1,
+		"item_id": 305,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 306,
+		"empresa_id": 1,
+		"item_id": 306,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 307,
+		"empresa_id": 1,
+		"item_id": 307,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 308,
+		"empresa_id": 1,
+		"item_id": 308,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 309,
+		"empresa_id": 1,
+		"item_id": 309,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 310,
+		"empresa_id": 1,
+		"item_id": 310,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 311,
+		"empresa_id": 1,
+		"item_id": 311,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 312,
+		"empresa_id": 1,
+		"item_id": 312,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 313,
+		"empresa_id": 1,
+		"item_id": 313,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 314,
+		"empresa_id": 1,
+		"item_id": 314,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 315,
+		"empresa_id": 1,
+		"item_id": 315,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 316,
+		"empresa_id": 1,
+		"item_id": 316,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 317,
+		"empresa_id": 1,
+		"item_id": 317,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 318,
+		"empresa_id": 1,
+		"item_id": 318,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 319,
+		"empresa_id": 1,
+		"item_id": 319,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 320,
+		"empresa_id": 1,
+		"item_id": 320,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 321,
+		"empresa_id": 1,
+		"item_id": 321,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 322,
+		"empresa_id": 1,
+		"item_id": 322,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 323,
+		"empresa_id": 1,
+		"item_id": 323,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 324,
+		"empresa_id": 1,
+		"item_id": 324,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 325,
+		"empresa_id": 1,
+		"item_id": 325,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 326,
+		"empresa_id": 1,
+		"item_id": 326,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 327,
+		"empresa_id": 1,
+		"item_id": 327,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 328,
+		"empresa_id": 1,
+		"item_id": 328,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 329,
+		"empresa_id": 1,
+		"item_id": 329,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 330,
+		"empresa_id": 1,
+		"item_id": 330,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 331,
+		"empresa_id": 1,
+		"item_id": 331,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 332,
+		"empresa_id": 1,
+		"item_id": 332,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 333,
+		"empresa_id": 1,
+		"item_id": 333,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 334,
+		"empresa_id": 1,
+		"item_id": 334,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 335,
+		"empresa_id": 1,
+		"item_id": 335,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 336,
+		"empresa_id": 1,
+		"item_id": 336,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 337,
+		"empresa_id": 1,
+		"item_id": 337,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 338,
+		"empresa_id": 1,
+		"item_id": 338,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 339,
+		"empresa_id": 1,
+		"item_id": 339,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 340,
+		"empresa_id": 1,
+		"item_id": 340,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 341,
+		"empresa_id": 1,
+		"item_id": 341,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 342,
+		"empresa_id": 1,
+		"item_id": 342,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 343,
+		"empresa_id": 1,
+		"item_id": 343,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 344,
+		"empresa_id": 1,
+		"item_id": 344,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 345,
+		"empresa_id": 1,
+		"item_id": 345,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 346,
+		"empresa_id": 1,
+		"item_id": 346,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 347,
+		"empresa_id": 1,
+		"item_id": 347,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 348,
+		"empresa_id": 1,
+		"item_id": 348,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 349,
+		"empresa_id": 1,
+		"item_id": 349,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 350,
+		"empresa_id": 1,
+		"item_id": 350,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 351,
+		"empresa_id": 1,
+		"item_id": 351,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 352,
+		"empresa_id": 1,
+		"item_id": 352,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 353,
+		"empresa_id": 1,
+		"item_id": 353,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 354,
+		"empresa_id": 1,
+		"item_id": 354,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 355,
+		"empresa_id": 1,
+		"item_id": 355,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 356,
+		"empresa_id": 1,
+		"item_id": 356,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 357,
+		"empresa_id": 1,
+		"item_id": 357,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 358,
+		"empresa_id": 1,
+		"item_id": 358,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 359,
+		"empresa_id": 1,
+		"item_id": 359,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 360,
+		"empresa_id": 1,
+		"item_id": 360,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 361,
+		"empresa_id": 1,
+		"item_id": 361,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 362,
+		"empresa_id": 1,
+		"item_id": 362,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 363,
+		"empresa_id": 1,
+		"item_id": 363,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 364,
+		"empresa_id": 1,
+		"item_id": 364,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 365,
+		"empresa_id": 1,
+		"item_id": 365,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 366,
+		"empresa_id": 1,
+		"item_id": 366,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 367,
+		"empresa_id": 1,
+		"item_id": 367,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 368,
+		"empresa_id": 1,
+		"item_id": 368,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 369,
+		"empresa_id": 1,
+		"item_id": 369,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 370,
+		"empresa_id": 1,
+		"item_id": 370,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 371,
+		"empresa_id": 1,
+		"item_id": 371,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 372,
+		"empresa_id": 1,
+		"item_id": 372,
+		"produto_id": 6,
+		"resultado": "ok",
+		"motivo": "Monitor TesteTech MN-24 atende: Tela no mínimo 21.5 pol. ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 373,
+		"empresa_id": 1,
+		"item_id": 373,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 374,
+		"empresa_id": 1,
+		"item_id": 374,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 375,
+		"empresa_id": 1,
+		"item_id": 375,
+		"produto_id": 10,
+		"resultado": "ok",
+		"motivo": "Item simples: o Webcam TesteTech WC-1080 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 376,
+		"empresa_id": 1,
+		"item_id": 376,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 377,
+		"empresa_id": 1,
+		"item_id": 377,
+		"produto_id": 10,
+		"resultado": "ok",
+		"motivo": "Item simples: o Webcam TesteTech WC-1080 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 378,
+		"empresa_id": 1,
+		"item_id": 378,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 379,
+		"empresa_id": 1,
+		"item_id": 379,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 380,
+		"empresa_id": 1,
+		"item_id": 380,
+		"produto_id": 6,
+		"resultado": "ok",
+		"motivo": "Monitor TesteTech MN-24 atende: Tela no mínimo 21.5 pol. ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 381,
+		"empresa_id": 1,
+		"item_id": 381,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 382,
+		"empresa_id": 1,
+		"item_id": 382,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 383,
+		"empresa_id": 1,
+		"item_id": 383,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 384,
+		"empresa_id": 1,
+		"item_id": 384,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 385,
+		"empresa_id": 1,
+		"item_id": 385,
+		"produto_id": 10,
+		"resultado": "ok",
+		"motivo": "Item simples: o Webcam TesteTech WC-1080 é do mesmo tipo e atende a descrição básica (conferência simplificada nesta simulação)."
+	},
+	{
+		"id": 386,
+		"empresa_id": 1,
+		"item_id": 386,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 387,
+		"empresa_id": 1,
+		"item_id": 387,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 388,
+		"empresa_id": 1,
+		"item_id": 388,
+		"produto_id": null,
+		"resultado": "fora_catalogo",
+		"motivo": "Não está no seu catálogo."
+	},
+	{
+		"id": 389,
+		"empresa_id": 1,
+		"item_id": 389,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM mais de 8 GB ✓; SSD mais de 500 GB ✓; Núcleos mais de 8 ✓; Garantia no mínimo 12 meses ✓."
+	},
+	{
+		"id": 390,
+		"empresa_id": 1,
+		"item_id": 390,
+		"produto_id": 4,
+		"resultado": "ok",
+		"motivo": "Workstation TesteTech WS-32 atende: Memória RAM mais de 8 GB ✓; SSD no mínimo 310 GB ✓; Núcleos no mínimo 4 ✓; Garantia mais de 36 meses ✓."
+	},
+	{
+		"id": 391,
+		"empresa_id": 1,
+		"item_id": 391,
+		"produto_id": 4,
+		"resultado": "ok",
+		"motivo": "Workstation TesteTech WS-32 atende: Memória RAM mais de 8 GB ✓; SSD mais de 500 GB ✓; Núcleos mais de 8 ✓; Garantia mais de 36 meses ✓."
+	},
+	{
+		"id": 392,
+		"empresa_id": 1,
+		"item_id": 392,
+		"produto_id": 4,
+		"resultado": "nao_atende",
+		"motivo": "Memória RAM: o edital pede no mínimo 64 GB; o seu melhor modelo (WS-32) tem 32 GB."
+	},
+	{
+		"id": 393,
+		"empresa_id": 1,
+		"item_id": 393,
+		"produto_id": 1,
+		"resultado": "ok",
+		"motivo": "Notebook TesteTech NB-A atende: Memória RAM mais de 8 GB ✓; SSD no mínimo 110 GB ✓; Núcleos no mínimo 4 ✓; Garantia no mínimo 36 meses ✓."
+	},
+	{
+		"id": 394,
+		"empresa_id": 1,
+		"item_id": 394,
+		"produto_id": 6,
+		"resultado": "revisao",
+		"motivo": "O edital pede garantia de mais de 36 meses; o cadastro do MN-24 tem 36 meses. Você consegue essa garantia para este modelo?"
+	},
+	{
+		"id": 395,
+		"empresa_id": 1,
+		"item_id": 395,
+		"produto_id": 6,
+		"resultado": "revisao",
+		"motivo": "O edital pede garantia de mais de 36 meses; o cadastro do MN-24 tem 36 meses. Você consegue essa garantia para este modelo?"
+	},
+	{
+		"id": 396,
+		"empresa_id": 1,
+		"item_id": 396,
+		"produto_id": 11,
+		"resultado": "nao_atende",
+		"motivo": "Velocidade: o edital pede no mínimo 50 ppm; o seu melhor modelo (MF-40) tem 40 ppm."
+	},
+	{
+		"id": 397,
+		"empresa_id": 1,
+		"item_id": 397,
+		"produto_id": 5,
+		"resultado": "ok",
+		"motivo": "All in One TesteTech AIO-24 atende: Núcleos no mínimo 6 ✓; Garantia no mínimo 12 meses ✓."
+	}
+]

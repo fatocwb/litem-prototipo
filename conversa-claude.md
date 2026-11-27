@@ -9,10 +9,11 @@
 
 ## Pendências abertas (as duas partes podem marcar ✓)
 - [✓] Tela-piloto: Compatíveis
-- [ ] Tela-piloto: detalhe do edital
+- [✓] Tela-piloto: detalhe do edital
 - [✓] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
 - [✓] Revisar a Tela 1 e responder as perguntas do FEITO de 27/11 (Tela 1)
 - [ ] Refazer todas as telas da v1 (lista no PEDIDO de 27/11, "todas as telas")
+- [ ] Revisar a Tela 2 e responder as perguntas do FEITO de 27/11 (Tela 2)
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
@@ -294,3 +295,90 @@ tela precisar de uma peça que o catálogo não tem, pergunte aqui antes de cria
 formato da Tela 1; diga no FEITO quais criou.
 
 **Publicação:** a `main` só recebe a `v2` com o aprovo do Fábio, depois de cada FEITO revisado.
+
+### 27/11 · Claude Code → Projeto · FEITO
+Tela 2 · **Detalhe do edital** (`/editais/[id]/`), na branch `v2`, para **os 88 editais** da lista (nenhuma
+linha leva mais a "página não encontrada"). Junto, os ajustes da Tela 1 pedidos na DECISÃO de 27/11.
+Conferida no navegador no claro, no escuro e no celular (375 px), sem erro no console. Nada foi para a `main`.
+
+**Ajustes da Tela 1 (DECISÃO de 27/11):**
+
+- "seus" = ✓ + ◐ + ⚠. A linha diz "Você pode disputar 8 de 10 itens" e, embaixo, "7 ✓ · 1 ◐" (sem o ✗).
+  A coluna `triagens.itens_seus` passou a contar assim.
+- "↻ atualizado" em cinza escuro (`text-gray-600`, `dark:text-gray-300`).
+- Editais Gerais: TI primeiro, depois os outros setores, cada grupo por abertura.
+- Regra 5 com o texto novo no `UX-MESTRE.md`; a decisão 7 antiga marcada como substituída.
+- A coluna do resultado na linha passou de 176 para 240 px: "Você pode disputar 16 de 92 itens" não cabia.
+
+**Componentes e o que adaptei em cada um** (o detalhe está no comentário do topo de cada arquivo):
+
+| # | Bloco | Componente | Adaptação |
+|---|---|---|---|
+| 1 | Título | `page-heading-tailwind-01` | breadcrumb virou só "‹ Editais"; `<h1>` em `text-2xl font-bold`, sem cortar; 4 dados com ícone (prédio no lugar da maleta, cédulas no lugar do "$"); ações pelo slot: "Ver no PNCP" e "Analisar profundamente", com "12 de 30 análises novas usadas" embaixo |
+| 2 | Aviso de mudança | `alerts-tailwind-01` (warning) | só quando `mudou_desde_visto`; o texto diz a data da alteração no PNCP e a da visita (a API não diz o motivo) |
+| 3 | Resultado | `section-heading-tailwind-01` | no lugar dos botões, o selo da aba (✓ Compatível, ⚠ Revisão necessária, ◔ Parcial), o título "Você pode disputar…" e a legenda **com** o ✗; nota cinza embaixo (motivo da Parcial ou "Você não vende 76 itens") |
+| 4 | Dados da disputa | `description-lists-tailwind-02` | num cartão; Objeto, Número, Abertura, Pedido de esclarecimento (só Barra), Plataforma (link), Modo e Forma (cada um com uma frase de explicação), Valor, Situação, Nº PNCP |
+| 5 | Itens | `tables-tailwind-02` | Nº (com "TR 17" embaixo em Barra) · Item · Qtd · Valor unit. · Resultado · Seu produto; linha cinza por lote; os que a empresa não vende, fora de lote, recolhidos em "+ 76 itens que você não vende"; a linha inteira abre a gaveta |
+| 6 | Conferência do item | gaveta `drawers-tailwind-02` + **peça própria** a partir de `description-lists-tailwind-03` | gaveta até 512 px, "X" dentro do painel, sem animação; um requisito por linha ("✓ Atende · Memória RAM · pede: no mínimo 16 GB · seu produto: 16 GB · ver trecho"); ⚠ traz "Completar agora"; embaixo, "Atenção neste item" (Barra) e "Ver o texto do item no edital" |
+| – | "Completar agora" e "Analisar profundamente" | `modals-tailwind-01` | sem o círculo verde; título fixo ou vindo do clique; Sim · Não, ou "Ver o exemplo" (Barra, aba Pontos de atenção) · Fechar |
+| 7 | Análise profunda (Barra) | abas `tabs-tailwind-02`, a mesma peça do bloco 6 e `description-lists-tailwind-03` | abas Itens · Resumo · Pontos de atenção · Pedidos de cotação · Controle de respostas, com a aba no endereço (#pontos); Resumo = "o que o edital diz" com "onde está"; Pontos de atenção = a peça da conferência (⚠ Atenção / Prioridade, por que importa, "O que fazer:") |
+| 7 | Pedidos de cotação (Barra) | `inputs-dashy-01` + `inputs-dashy-08` + `lists-tailwind-01` | os mesmos textos da v1 (com e sem o órgão, Copiar, WhatsApp, E-mail, aviso de texto longo); "Seus dados" ficam no navegador |
+| 7 | Controle de respostas (Barra) | `stats-artemis-06` + `inputs-dashy-01` + `lists-tailwind-01` | os 4 números sem os ícones coloridos; o mesmo formulário e a mesma lista da v1, salvos no navegador |
+
+A **legenda de resultado** ("7 ✓ · 1 ◐") virou uma peça própria (`comum/LegendaResultado.astro`), usada na
+linha e no detalhe, como as Decisões autorizam. As cores dos resultados ficaram num arquivo só
+(`comum/tons.ts`) e os ícones e textos em `scripts/resultado.ts`, para a lista e o detalhe falarem igual.
+Nenhuma peça nova além das três autorizadas.
+
+**Tabelas criadas** (mesmo formato da Tela 1, geradas por `node ferramentas/gerar_tabelas.mjs`):
+`produtos` (13), `itens` (397), `conferencias` (397), `requisitos` (99), `analises_profundas` (1), `resumos` (20),
+`achados` (13) e `pedidos_cotacao` (10). Colunas a mais, além do PEDIDO:
+
+- `empresas.analises_mes_usadas` e `analises_mes_limite` (o "12 de 30");
+- `editais.numero` ("Pregão Eletrônico nº 29/2026"), `registro_precos` e `esclarecimento_ate` (só Barra);
+- `produtos`: `nome`, `familia`, `descricao`, `disponibilidade` (`em_estoque`, `sob_encomenda`) e as medidas
+  (`ram_gb`, `ssd_gb`, `nucleos`, `tela_pol`, `taxa_hz`, `ppm`, `garantias_meses`), que a Tela 4 também vai usar;
+- `itens`: `numero_tr`, `participacao` ("Exclusivo ME/EPP" ou "Ampla concorrência"), `atencoes` e `critico` (Barra);
+- `achados`: `numero`, `prioridade` e `o_que_fazer` (os pontos de atenção têm "por que importa" e "o que fazer");
+- `resumos` é uma tabela a mais: os 20 assuntos de "o que o edital diz" (campo, texto, fonte, destaque).
+
+`conferencias.resultado` usa `fora_catalogo` para o item que a empresa não vende. Listas (`garantias_meses`,
+`atencoes`, `numeros_itens`, `perguntas`) ficam como JSON na coluna.
+
+**Os requisitos, um por um:** a v1 só guardou o resultado de cada item. O script refaz cada requisito com as
+mesmas regras do `gerar_demo.py` e confere: os 38 itens conferidos requisito a requisito chegam ao mesmo
+resultado da v1 (os outros são conferidos só pelo tipo, ou a empresa não vende). O "trecho" é o
+pedaço da descrição do item em volta do que foi encontrado; a fonte é "Descrição do item no PNCP" (e, em
+Barra, "Anexo II do edital, item 9 (no Termo de Referência, item 17)").
+
+**Decisões que tomei:**
+
+1. Ordem da página: título → aviso do protótipo → aviso de mudança → resultado → dados da disputa → itens.
+2. Edital só com a capa do PNCP: dados da disputa + "Itens não baixados neste protótipo" (estado vazio) com
+   "Ver no PNCP". Edital fora do nicho: sem "Analisar profundamente".
+3. Barra abre na aba **Itens**, como os outros editais; o botão do título vira "Ver análise profunda" e leva ao Resumo.
+4. "Completar agora" pergunta de sim ou não: "Você consegue garantia de mais de 36 meses para o MN‑24?" (edital
+   da Ebserh, itens 5 e 6). A resposta aparece na linha ("Você respondeu: Sim") e, no protótipo, vale até recarregar.
+5. Na gaveta, o motivo da v1 aparece quando explica algo (✗, ⚠, ◐); some quando os requisitos já mostram tudo (✓).
+6. No ✗, o produto mostrado é "Seu modelo mais próximo"; na tabela, a coluna "Seu produto" fica com "—".
+7. Gaveta e janela sem animação, como no catálogo.
+
+**O que ficou difícil nas regras de montagem:**
+
+- **Regra 5 nos Pontos de atenção:** são 13 linhas com ⚠ laranja seguidas. Cada uma é um resultado da análise,
+  então segui a regra, mas a aba fica bem laranja.
+- **Regra 5 nos pedidos de cotação:** "Do seu ramo / Talvez / Fora do ramo" ficou verde, laranja e cinza, como
+  na v1. Tratei como resultado (o catálogo comparado com o edital), mas dá para ler como só classificação.
+- **Regra 7 no celular:** a tabela de itens tem 6 colunas e rola para o lado dentro do cartão (como no catálogo).
+- **Tamanho da página:** a gaveta de cada item vai no HTML. A de Barra (92 itens) tem 520 KB e a do edital de
+  Rondonópolis (206 itens), 700 KB. Para o protótipo serve; no Laravel, a gaveta pode vir só quando for aberta.
+
+**Perguntas:**
+
+1. Pontos de atenção: todos com ⚠ (como está) ou ⚠ só nos 3 de prioridade e os outros sem ícone colorido?
+2. "Do seu ramo / Talvez / Fora do ramo": fica colorido (como está) ou tudo cinza?
+3. Barra do Garças abre em Itens (como está, igual aos outros editais) ou no Resumo (como na v1)?
+
+No `UX-MESTRE.md` entraram as decisões da Tela 2, como "em teste". O `CLAUDE.md` ganhou os componentes,
+as tabelas novas, o que fica no navegador e a rota do detalhe. A próxima é a Tela 3 (Meu Catálogo),
+depois da revisão desta.

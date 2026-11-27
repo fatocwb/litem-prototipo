@@ -1,0 +1,137 @@
+---
+// Pedidos de cotação: um texto pronto por tipo de distribuidor, com Copiar, WhatsApp e E-mail.
+// (Decisões da v1: um edital misto vira vários pedidos; "Seus dados" preenchem todos de uma vez;
+// "Mostrar o nome do órgão" ligado por padrão, com a explicação embaixo; aviso de texto longo.)
+// Origem:
+//   - "Seus dados": campos do molde-ui inputs-dashy-01 (Molde UI › dashboard › data › inputs), sem o
+//     prefixo "dashy.com/" e com o rótulo em cima (são 5 campos lado a lado);
+//   - chave liga/desliga: molde-ui inputs-dashy-08 (o mesmo), com role="switch" e o primary quando ligada;
+//   - lista de pedidos: molde-ui lists-tailwind-01 (Flowind › dashboard › data › lists), sem o menu "⋮":
+//     os botões ficam à mostra e "Ver texto" abre o texto embaixo da linha.
+// Interação (Alpine): componente "pedidosCotacao" em src/scripts/app.js. A página entrega os textos
+// prontos (o meio de cada pedido); o Alpine só junta com o que a pessoa digitou e monta os links.
+// Os dados digitados ficam salvos só neste navegador (como na v1).
+// Para o Laravel: resources/views/components/pedidos-cotacao.blade.php (@props(['dados'])).
+import { SELO, type Tom } from "@components/comum/tons";
+
+export interface PedidoCotacao {
+	id: number;
+	nome: string;
+	/** "Do seu ramo", "Talvez", "Fora do ramo" */
+	ramo_texto: string;
+	ramo_tom: Tom;
+	do_ramo: boolean;
+	/** "4 itens · R$ 7.740.934,88 estimados · itens 9, 10, 36 e 48" */
+	resumo: string;
+	/** O meio do texto (valor, itens e perguntas), já pronto */
+	corpo: string;
+	assunto: string;
+}
+export interface DadosCotacao {
+	/** Chave para guardar "Seus dados" no navegador */
+	chave: string;
+	/** Frase do edital com e sem o nome do órgão */
+	linha_com_orgao: string;
+	linha_sem_orgao: string;
+	prazo_padrao: string;
+	pedidos: PedidoCotacao[];
+}
+interface Props {
+	dados: DadosCotacao;
+}
+const { dados } = Astro.props;
+
+const ROTULO = "block text-sm font-semibold text-gray-900 dark:text-white font-display";
+const CAMPO =
+	"mt-1 w-full py-2 px-3 text-sm bg-white border border-gray-200 rounded-input outline-hidden placeholder-gray-500 hover:bg-gray-50 focus:border-gray-900 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:hover:bg-gray-800 dark:focus:border-gray-300";
+const BOTAO_SEC =
+	"inline-flex items-center py-2 px-3 text-xs font-medium text-gray-900 bg-white rounded-btn ring-1 shadow-btn ring-gray-300 ring-inset hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-700";
+---
+
+<div x-data={`pedidosCotacao(${JSON.stringify(dados)})`} class="space-y-6">
+	<!-- molde-ui: inputs-dashy-01 + inputs-dashy-08 -->
+	<section class="p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+		<div class="flex flex-wrap items-baseline justify-between gap-2">
+			<h2 class="text-base font-semibold font-display">Seus dados no pedido</h2>
+			<p class="text-xs text-gray-500 dark:text-gray-400">Ficam salvos só neste navegador.</p>
+		</div>
+		<div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+			<label class={ROTULO}>Seu nome <input x-model="d.nome" type="text" placeholder="Ex.: Ana" class={CAMPO} /></label>
+			<label class={ROTULO}>Empresa <input x-model="d.empresa" type="text" placeholder="Ex.: Ana Informática" class={CAMPO} /></label>
+			<label class={ROTULO}>Cidade/UF <input x-model="d.cidade" type="text" placeholder="Ex.: Cuiabá-MT" class={CAMPO} /></label>
+			<label class={ROTULO}>Nome do contato <input x-model="d.contato" type="text" placeholder="Opcional" class={CAMPO} /></label>
+			<label class={ROTULO}>Responder até <input x-model="d.prazo" type="date" class={CAMPO} /></label>
+		</div>
+
+		<div class="mt-6 flex flex-col gap-4 border-t border-gray-100 pt-4 sm:flex-row sm:items-start sm:justify-between dark:border-gray-700">
+			<div class="flex items-start gap-3">
+				<button
+					type="button"
+					role="switch"
+					class="mt-0.5 flex shrink-0 items-center justify-start p-0.5 w-9 h-5 rounded-full transition-colors"
+					x-bind:class="mostrarOrgao ? 'bg-primary-500' : 'bg-gray-200 dark:bg-gray-700'"
+					x-bind:aria-checked="mostrarOrgao ? 'true' : 'false'"
+					aria-labelledby="rotulo-orgao"
+					x-on:click="mostrarOrgao = !mostrarOrgao"
+				>
+					<span class="relative inline-block w-4 h-4 bg-white rounded-full transition-all dark:bg-gray-800" x-bind:class="mostrarOrgao ? 'left-4' : 'left-0'"></span>
+				</button>
+				<div class="text-sm">
+					<p id="rotulo-orgao" class="font-semibold text-gray-900 dark:text-white">Mostrar o nome do órgão no pedido</p>
+					<p class="text-gray-500 dark:text-gray-400" x-text="mostrarOrgao ? 'O distribuidor sabe qual é o edital (alguns fabricantes só dão preço especial assim).' : 'O pedido cita só a cidade, a quantidade e o prazo.'">
+						O distribuidor sabe qual é o edital (alguns fabricantes só dão preço especial assim).
+					</p>
+				</div>
+			</div>
+			<label class="inline-flex shrink-0 cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+				<input type="checkbox" x-model="soRamo" class="size-4 rounded-sm border-gray-300 accent-primary-500" />
+				Só do meu ramo
+			</label>
+		</div>
+	</section>
+
+	<!-- molde-ui: lists-tailwind-01 -->
+	<section class="bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+		<ul role="list" class="divide-y divide-gray-100 dark:divide-gray-700">
+			{
+				dados.pedidos.map((p) => (
+					<li x-show={`!soRamo || ${p.do_ramo}`}>
+						<div class="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+							<div class="min-w-0">
+								<div class="flex flex-wrap items-start gap-x-3 gap-y-1">
+									<p class="text-sm/6 font-semibold text-gray-900 dark:text-white">{p.nome}</p>
+									<p class={`mt-0.5 py-0.5 px-2 text-xs font-medium whitespace-nowrap rounded-badge ${SELO[p.ramo_tom]}`}>{p.ramo_texto}</p>
+								</div>
+								<p class="mt-1 text-xs/5 text-gray-500 dark:text-gray-400">{p.resumo}</p>
+							</div>
+							<div class="flex flex-none flex-wrap items-center gap-2">
+								<button type="button" class="inline-flex items-center py-2 px-3 text-xs font-medium text-white bg-primary-500 hover:bg-primary-400 rounded-btn shadow-btn" x-on:click={`copiar(${p.id})`}>
+									<span x-text={`copiado === ${p.id} ? 'Copiado!' : 'Copiar'`}>Copiar</span>
+								</button>
+								<a class={BOTAO_SEC} x-bind:href={`linkWhatsApp(${p.id})`} target="_blank" rel="noopener">
+									WhatsApp
+								</a>
+								<a class={BOTAO_SEC} x-bind:href={`linkEmail(${p.id})`}>
+									E-mail
+								</a>
+								<button type="button" class="inline-flex items-center py-2 px-3 text-xs font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click={`verTexto = verTexto === ${p.id} ? null : ${p.id}`}>
+									<span x-text={`verTexto === ${p.id} ? 'Esconder texto' : 'Ver texto'`}>Ver texto</span>
+								</button>
+							</div>
+						</div>
+						<div class="border-t border-gray-100 px-6 py-5 dark:border-gray-700" x-show={`verTexto === ${p.id}`} x-cloak>
+							<p class="mb-3 text-xs text-gray-500 dark:text-gray-400" x-show={`textoLongo(${p.id})`}>
+								Texto longo: alguns aplicativos de e-mail e o WhatsApp no computador cortam mensagens grandes. Se isso acontecer, use <b>Copiar</b> e cole na conversa.
+							</p>
+							<pre class="max-h-[28rem] overflow-auto rounded-input bg-gray-50 p-4 font-sans text-sm/6 whitespace-pre-wrap text-gray-700 dark:bg-gray-700/40 dark:text-gray-200" x-text={`texto(${p.id})`} />
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<p class="text-xs text-gray-500 dark:text-gray-400">
+		Dica: anote cada envio na aba <button type="button" class="font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click="aba = 'controle'">Controle de respostas</button> para saber quem respondeu e em quanto tempo.
+	</p>
+</div>

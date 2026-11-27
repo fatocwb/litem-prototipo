@@ -1,0 +1,55 @@
+---
+// "O que o edital diz": um assunto por linha, com o texto e onde está escrito no edital.
+// (Parte "Resumo" da análise profunda; decisão da v1: "o que o edital diz" sempre com "onde está".)
+// Origem: molde-ui description-lists-tailwind-03 (Flowind › dashboard › data › description-lists).
+// Adaptado:
+//   - dentro de um cartão (p-6), com título e explicação por prop;
+//   - no lugar do botão "Update", a fonte ("TR 4.4") em cinza, numa terceira coluna estreita;
+//   - assunto que pede atenção ganha "⚠ Atenção" embaixo do nome (é o resultado da análise:
+//     regra de montagem 4, ícone + texto); o resto fica no cinza do tema;
+//   - sem a lista de anexos.
+// Para o Laravel: resources/views/components/lista-resumo.blade.php (@props(['titulo', 'linhas'])).
+import { ICONE } from "@components/comum/tons";
+
+interface Linha {
+	campo: string;
+	texto: string;
+	fonte: string;
+	destaque: boolean;
+}
+interface Props {
+	titulo: string;
+	descricao: string;
+	linhas: Linha[];
+}
+const { titulo, descricao, linhas } = Astro.props;
+---
+
+<!-- molde-ui: description-lists-tailwind-03 -->
+<section class="p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+	<h2 class="text-base/7 font-semibold text-gray-900 dark:text-white font-display">{titulo}</h2>
+	<p class="mt-1 max-w-2xl text-sm/6 text-gray-500 dark:text-gray-400">{descricao}</p>
+	<div class="mt-6 border-t border-gray-100 dark:border-gray-700">
+		<dl class="divide-y divide-gray-100 dark:divide-gray-700">
+			{
+				linhas.map((l) => (
+					<div class="py-4 sm:grid sm:grid-cols-4 sm:gap-4">
+						<dt class="text-sm/6 font-medium text-gray-900 dark:text-white">
+							{l.campo}
+							{l.destaque && (
+								<span class="block text-xs font-medium text-warning-700 dark:text-warning-300">
+									<span class={ICONE.warning} aria-hidden="true">
+										⚠︎
+									</span>{" "}
+									Atenção
+								</span>
+							)}
+						</dt>
+						<dd class="mt-1 text-sm/6 text-gray-700 sm:col-span-2 sm:mt-0 dark:text-gray-200">{l.texto}</dd>
+						<dd class="mt-1 text-xs/6 text-gray-500 sm:mt-0 sm:text-right dark:text-gray-400">{l.fonte}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>

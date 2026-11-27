@@ -1,0 +1,68 @@
+---
+// Título de uma página de detalhe: link de voltar, título, uma linha de dados e as ações.
+// Origem: molde-ui page-heading-tailwind-01 (Flowind › dashboard › navigation › page-heading).
+// Adaptado:
+//   - o breadcrumb de dois níveis virou um link só de voltar ("‹ Editais");
+//   - título em <h1> (era <h2>), com o tamanho do padrão Artemis (text-2xl font-bold) e sem cortar
+//     com "…" (o objeto do edital pode ser longo);
+//   - os quatro dados do original viraram uma lista por prop, com 4 ícones à escolha: órgão (prédio,
+//     no lugar da maleta), local (alfinete), data (calendário) e valor (cédulas, no lugar do "$");
+//   - os botões do original e o menu "More" do celular saíram: as ações vêm pelo <slot /> (cada tela decide).
+// Para o Laravel: resources/views/components/titulo-detalhe.blade.php
+//   (@props(['voltar', 'titulo', 'dados']); o <slot /> vira {{ $slot }}).
+interface Dado {
+	icone: "orgao" | "local" | "data" | "valor";
+	texto: string;
+	/** Texto ao parar o mouse (ex.: a data completa) */
+	title?: string;
+}
+interface Props {
+	voltar: { href: string; nome: string };
+	titulo: string;
+	dados: Dado[];
+}
+const { voltar, titulo, dados } = Astro.props;
+
+// Ícones (heroicons mini, 20 px, os mesmos do original para local e data)
+const ICONES = {
+	orgao: "M4 16.5v-13h-.25a.75.75 0 0 1 0-1.5h12.5a.75.75 0 0 1 0 1.5H16v13h.25a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1-.75-.75v-2.5a.75.75 0 0 0-.75-.75h-2.5a.75.75 0 0 0-.75.75v2.5a.75.75 0 0 1-.75.75h-3.5a.75.75 0 0 1 0-1.5H4Zm3-11a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1ZM7.5 9a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1ZM11 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1Zm.5 3.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1Z",
+	local: "m9.69 18.933.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 0 0 .281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 1 0 3 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 0 0 2.273 1.765 11.842 11.842 0 0 0 .976.544l.062.029.018.008.006.003ZM10 11.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z",
+	data: "M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z",
+	valor: "M1 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4Zm12 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm13-1a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM1.75 14.5a.75.75 0 0 0 0 1.5c4.417 0 8.693.603 12.749 1.73 1.111.309 2.251-.512 2.251-1.696v-.784a.75.75 0 0 0-1.5 0v.784a.272.272 0 0 1-.35.25A49.043 49.043 0 0 0 1.75 14.5Z",
+};
+const temAcoes = Astro.slots.has("default");
+---
+
+<!-- molde-ui: page-heading-tailwind-01 -->
+<div class="py-8 lg:flex lg:items-start lg:justify-between lg:gap-x-8 text-gray-900 dark:text-white">
+	<div class="min-w-0 flex-1">
+		<nav aria-label="Voltar">
+			<a href={voltar.href} class="inline-flex items-center gap-x-1 text-sm font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+				<svg class="size-5 shrink-0 text-gray-400 dark:text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+					<path fill-rule="evenodd" d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd"></path>
+				</svg>
+				{voltar.nome}
+			</a>
+		</nav>
+		<h1 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white font-display">{titulo}</h1>
+		<div class="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
+			{
+				dados.map((d) => (
+					<div class="mt-2 flex items-center text-sm text-gray-500 dark:text-gray-400" title={d.title}>
+						<svg class="mr-1.5 size-5 shrink-0 text-gray-400 dark:text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+							<path fill-rule="evenodd" d={ICONES[d.icone]} clip-rule="evenodd" />
+						</svg>
+						{d.texto}
+					</div>
+				))
+			}
+		</div>
+	</div>
+	{
+		temAcoes && (
+			<div class="mt-5 flex-none lg:mt-6">
+				<slot />
+			</div>
+		)
+	}
+</div>

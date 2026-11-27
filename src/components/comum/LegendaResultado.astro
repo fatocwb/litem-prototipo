@@ -1,0 +1,38 @@
+---
+// Legenda de resultado: "7 ✓ · 1 ◐ · 1 ⚠", a contagem dos itens por resultado.
+// Peça própria (uma das três autorizadas nas Decisões do projeto: linha de edital, conferência
+// requisito a requisito e legenda de resultado). Usada na linha de edital e no detalhe do edital.
+// Cada ícone tem o nome escrito para leitores de tela (sr-only), porque o resultado nunca é só cor.
+// O componente só mostra: a página decide quais contagens entram (na lista, o ✗ fica de fora).
+// Para o Laravel: resources/views/components/legenda-resultado.blade.php (@props(['legenda'])).
+import { ICONE, type Tom } from "./tons";
+
+export interface ParteLegenda {
+	quantidade: number;
+	icone: string;
+	tom: Tom;
+	/** "compatíveis", "do mesmo tipo, confira"... (lido pelo leitor de tela) */
+	nome: string;
+}
+interface Props {
+	legenda: ParteLegenda[];
+	/** Classes do texto (tamanho e cor), para usar embaixo de um selo ou ao lado de um título */
+	class?: string;
+}
+const { legenda, class: classe = "text-xs text-gray-500 dark:text-gray-400" } = Astro.props;
+---
+
+<!-- peça própria: legenda de resultado -->
+<p class={classe}>
+	{
+		legenda.map((l, i) => (
+			<>
+				{i > 0 && <span aria-hidden="true"> · </span>}
+				<span class="whitespace-nowrap">
+					{l.quantidade} <span class={ICONE[l.tom]} aria-hidden="true">{l.icone}</span>
+					<span class="sr-only">{l.nome}</span>
+				</span>
+			</>
+		))
+	}
+</p>

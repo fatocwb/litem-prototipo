@@ -1,0 +1,992 @@
+[
+	{
+		"id": 1,
+		"conferencia_id": 9,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 32 GB",
+		"ofertado": "32 GB",
+		"resultado": "ok",
+		"trecho": "…DA ADMINISTRACAO, COM PROCESSADOR DE NO MINIMO 10 NUCLEOS, MEMORIA RAM MINIMA DE 32 GB DDR4 OU SUPERIOR, EXPANSIVEL, ARMAZENAMENTO SSD NVME DE NO MINIMO…",
+		"fonte": "Anexo II do edital, item 9 (no Termo de Referência, item 17)"
+	},
+	{
+		"id": 2,
+		"conferencia_id": 9,
+		"nome": "SSD",
+		"exigido": "no mínimo 1 TB",
+		"ofertado": "1 TB",
+		"resultado": "ok",
+		"trecho": "…NUCLEOS, MEMORIA RAM MINIMA DE 32 GB DDR4 OU SUPERIOR, EXPANSIVEL, ARMAZENAMENTO SSD NVME DE NO MINIMO 1 TB, PLACA DE VIDEO DEDICADA COM NO MINIMO 8 GB DE MEMORIA, COMPATIVEL…",
+		"fonte": "Anexo II do edital, item 9 (no Termo de Referência, item 17)"
+	},
+	{
+		"id": 3,
+		"conferencia_id": 9,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 10",
+		"ofertado": "14",
+		"resultado": "ok",
+		"trecho": "…TECNICAS ESPECIALIZADAS DA ADMINISTRACAO, COM PROCESSADOR DE NO MINIMO 10 NUCLEOS, MEMORIA RAM MINIMA DE 32 GB DDR4 OU SUPERIOR, EXPANSIVEL,…",
+		"fonte": "Anexo II do edital, item 9 (no Termo de Referência, item 17)"
+	},
+	{
+		"id": 4,
+		"conferencia_id": 10,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…DE NO MINIMO 6 NUCLEOS FISICOS OU DESEMPENHO EQUIVALENTE, MEMORIA RAM MINIMA DE 8 GB DDR4 OU SUPERIOR, ARMAZENAMENTO SSD DE NO MINIMO 480 GB, PLACA-MAE…",
+		"fonte": "Anexo II do edital, item 10 (no Termo de Referência, item 16)"
+	},
+	{
+		"id": 5,
+		"conferencia_id": 10,
+		"nome": "SSD",
+		"exigido": "no mínimo 480 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…DESEMPENHO EQUIVALENTE, MEMORIA RAM MINIMA DE 8 GB DDR4 OU SUPERIOR, ARMAZENAMENTO SSD DE NO MINIMO 480 GB, PLACA-MAE COMPATIVEL COM OS COMPONENTES INSTALADOS, INTERFACES…",
+		"fonte": "Anexo II do edital, item 10 (no Termo de Referência, item 16)"
+	},
+	{
+		"id": 6,
+		"conferencia_id": 10,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 6",
+		"ofertado": "10",
+		"resultado": "ok",
+		"trecho": "…ADMINISTRATIVAS, OPERACIONAIS E DE APOIO, COM PROCESSADOR DE NO MINIMO 6 NUCLEOS FISICOS OU DESEMPENHO EQUIVALENTE, MEMORIA RAM MINIMA DE 8 GB DDR4 OU…",
+		"fonte": "Anexo II do edital, item 10 (no Termo de Referência, item 16)"
+	},
+	{
+		"id": 7,
+		"conferencia_id": 25,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 40 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "ok",
+		"trecho": "…MONOCROMATICA, COM FUNCOES DE IMPRESSAO, COPIA E DIGITALIZACAO, VELOCIDADE MINIMA DE 40 PAGINAS POR MINUTO, BANDEJA DE ENTRADA COM CAPACIDADE MINIMA PARA 250…",
+		"fonte": "Anexo II do edital, item 25 (no Termo de Referência, item 37)"
+	},
+	{
+		"id": 8,
+		"conferencia_id": 25,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 meses",
+		"resultado": "ok",
+		"trecho": "…CONSUMIVEIS NO MERCADO NACIONAL. PRODUTO NOVO, DE PRIMEIRO USO, COM GARANTIA MINIMA DE 12 MESES.",
+		"fonte": "Anexo II do edital, item 25 (no Termo de Referência, item 37)"
+	},
+	{
+		"id": 9,
+		"conferencia_id": 30,
+		"nome": "Tela",
+		"exigido": "no mínimo 21,5 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "ok",
+		"trecho": "MONITOR LED, TAMANHO MINIMO DE 21,5 POLEGADAS, TELA WIDESCREEN, RESOLUCAO MINIMA FULL HD (1920 X 1080), TAXA DE…",
+		"fonte": "Anexo II do edital, item 30 (no Termo de Referência, item 54)"
+	},
+	{
+		"id": 10,
+		"conferencia_id": 30,
+		"nome": "Taxa de atualização",
+		"exigido": "no mínimo 60 Hz",
+		"ofertado": "75 Hz",
+		"resultado": "ok",
+		"trecho": "…POLEGADAS, TELA WIDESCREEN, RESOLUCAO MINIMA FULL HD (1920 X 1080), TAXA DE ATUALIZACAO MINIMA DE 60 HZ, ENTRADAS HDMI E DISPLAYPORT OU EQUIVALENTES, AJUSTE DE INCLINACAO…",
+		"fonte": "Anexo II do edital, item 30 (no Termo de Referência, item 54)"
+	},
+	{
+		"id": 11,
+		"conferencia_id": 30,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "36 meses",
+		"resultado": "ok",
+		"trecho": "…DOS CABOS NECESSARIOS PARA INSTALACAO E FUNCIONAMENTO, COM GARANTIA MINIMA DE 12 MESES.",
+		"fonte": "Anexo II do edital, item 30 (no Termo de Referência, item 54)"
+	},
+	{
+		"id": 12,
+		"conferencia_id": 31,
+		"nome": "Tela",
+		"exigido": "no mínimo 24 pol.",
+		"ofertado": "27 pol.",
+		"resultado": "ok",
+		"trecho": "MONITOR LED DE NO MINIMO 24 POLEGADAS, RESOLUCAO FULL HD OU SUPERIOR, TAXA DE ATUALIZACAO MINIMA DE 144 HZ,…",
+		"fonte": "Anexo II do edital, item 31 (no Termo de Referência, item 53)"
+	},
+	{
+		"id": 13,
+		"conferencia_id": 31,
+		"nome": "Taxa de atualização",
+		"exigido": "no mínimo 144 Hz",
+		"ofertado": "165 Hz",
+		"resultado": "ok",
+		"trecho": "MONITOR LED DE NO MINIMO 24 POLEGADAS, RESOLUCAO FULL HD OU SUPERIOR, TAXA DE ATUALIZACAO MINIMA DE 144 HZ, TEMPO DE RESPOSTA MAXIMO DE 1 MS, ENTRADAS HDMI E DISPLAYPORT,…",
+		"fonte": "Anexo II do edital, item 31 (no Termo de Referência, item 53)"
+	},
+	{
+		"id": 14,
+		"conferencia_id": 36,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 16 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…CORE I7 DE 12a GERACAO OU SUPERIOR, OU EQUIVALENTE EM DESEMPENHO, MEMORIA RAM MINIMA DE 16 GB DDR4 OU SUPERIOR, ARMAZENAMENTO SSD NVME MINIMO DE 512 GB, TELA…",
+		"fonte": "Anexo II do edital, item 36 (no Termo de Referência, item 60)"
+	},
+	{
+		"id": 15,
+		"conferencia_id": 36,
+		"nome": "SSD",
+		"exigido": "no mínimo 512 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…EM DESEMPENHO, MEMORIA RAM MINIMA DE 16 GB DDR4 OU SUPERIOR, ARMAZENAMENTO SSD NVME MINIMO DE 512 GB, TELA FULL HD DE 15,6 POLEGADAS COM TECNOLOGIA ANTIRREFLEXO,…",
+		"fonte": "Anexo II do edital, item 36 (no Termo de Referência, item 60)"
+	},
+	{
+		"id": 16,
+		"conferencia_id": 47,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 25 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "ok",
+		"trecho": "…COLORIDA, COM FUNCOES DE IMPRESSAO, COPIA, DIGITALIZACAO E FAX, VELOCIDADE MINIMA DE 25 PAGINAS POR MINUTO (PPM) EM PRETO E EM CORES, IMPRESSAO DUPLEX…",
+		"fonte": "Anexo II do edital, item 47 (no Termo de Referência, item 35)"
+	},
+	{
+		"id": 17,
+		"conferencia_id": 47,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 meses",
+		"resultado": "ok",
+		"trecho": "…CONSUMIVEIS NO MERCADO NACIONAL. PRODUTO NOVO, DE PRIMEIRO USO, COM GARANTIA MINIMA DE 12 MESES.",
+		"fonte": "Anexo II do edital, item 47 (no Termo de Referência, item 35)"
+	},
+	{
+		"id": 18,
+		"conferencia_id": 48,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…EQUIVALENTE OU SUPERIOR A FAMILIA INTEL CORE I5 DE 11a GERACAO, MEMORIA RAM MINIMA DE 8 GB EXPANSIVEL, SSD NVME MINIMO DE 512 GB, TELA DE NO MINIMO 15,6…",
+		"fonte": "Anexo II do edital, item 48 (no Termo de Referência, item 59)"
+	},
+	{
+		"id": 19,
+		"conferencia_id": 48,
+		"nome": "SSD",
+		"exigido": "no mínimo 512 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…INTEL CORE I5 DE 11a GERACAO, MEMORIA RAM MINIMA DE 8 GB EXPANSIVEL, SSD NVME MINIMO DE 512 GB, TELA DE NO MINIMO 15,6 POLEGADAS COM RESOLUCAO FULL HD E…",
+		"fonte": "Anexo II do edital, item 48 (no Termo de Referência, item 59)"
+	},
+	{
+		"id": 20,
+		"conferencia_id": 55,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 meses",
+		"resultado": "ok",
+		"trecho": "…DOS CABOS NECESSARIOS PARA INSTALACAO E FUNCIONAMENTO, COM GARANTIA MINIMA DE 12 MESES.",
+		"fonte": "Anexo II do edital, item 55 (no Termo de Referência, item 36)"
+	},
+	{
+		"id": 21,
+		"conferencia_id": 63,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 10 ppm",
+		"ofertado": "38 ppm",
+		"resultado": "ok",
+		"trecho": "…FOTOGRAFICA DE ALTA QUALIDADE. VELOCIDADE MINIMA DE IMPRESSAO DE 10 PPM EM PRETO E 5 PPM EM CORES (OU DESEMPENHO EQUIVALENTE). COMPATIVEL COM…",
+		"fonte": "Anexo II do edital, item 63 (no Termo de Referência, item 34)"
+	},
+	{
+		"id": 22,
+		"conferencia_id": 63,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 meses",
+		"resultado": "ok",
+		"trecho": "…INICIAIS, CABOS E ACESSORIOS NECESSARIOS AO SEU FUNCIONAMENTO, COM GARANTIA MINIMA DE 12 MESES.",
+		"fonte": "Anexo II do edital, item 63 (no Termo de Referência, item 34)"
+	},
+	{
+		"id": 23,
+		"conferencia_id": 93,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "Notebook, memória ram: superior a 8, armazenamento ssd: superior a 250, núcleos por processador: superior…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 24,
+		"conferencia_id": 93,
+		"nome": "SSD",
+		"exigido": "mais de 250 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "Notebook, memória ram: superior a 8, armazenamento ssd: superior a 250, núcleos por processador: superior a 8, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 25,
+		"conferencia_id": 93,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "12",
+		"resultado": "ok",
+		"trecho": "…memória ram: superior a 8, armazenamento ssd: superior a 250, núcleos por processador: superior a 8, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 26,
+		"conferencia_id": 93,
+		"nome": "Garantia",
+		"exigido": "no mínimo 36 meses",
+		"ofertado": "12, 36 ou 48 meses",
+		"resultado": "ok",
+		"trecho": "…ssd: superior a 250, núcleos por processador: superior a 8, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 27,
+		"conferencia_id": 95,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 16 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "Microcomputador, memória ram: 16, armazenamento ssd: superior a 500, núcleos por processador: superior…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 28,
+		"conferencia_id": 95,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "Microcomputador, memória ram: 16, armazenamento ssd: superior a 500, núcleos por processador: superior a 8, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 29,
+		"conferencia_id": 95,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "10",
+		"resultado": "ok",
+		"trecho": "Microcomputador, memória ram: 16, armazenamento ssd: superior a 500, núcleos por processador: superior a 8, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 30,
+		"conferencia_id": 95,
+		"nome": "Garantia",
+		"exigido": "no mínimo 36 meses",
+		"ofertado": "12 ou 36 meses",
+		"resultado": "ok",
+		"trecho": "…ssd: superior a 500, núcleos por processador: superior a 8, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 31,
+		"conferencia_id": 96,
+		"nome": "Tela",
+		"exigido": "no mínimo 23 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "ok",
+		"trecho": "Monitor, tamanho tela: 23 a 24, garantia: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 32,
+		"conferencia_id": 96,
+		"nome": "Garantia",
+		"exigido": "no mínimo 36 meses",
+		"ofertado": "36 meses",
+		"resultado": "ok",
+		"trecho": "Monitor, tamanho tela: 23 a 24, garantia: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 33,
+		"conferencia_id": 98,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "Microcomputador Microcomputador, Memória Ram:Superior A 8 GB, Núcleos Por Processador:Superior A 8, Armazenamento Hdd:Sem Disco…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 34,
+		"conferencia_id": 98,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "10",
+		"resultado": "ok",
+		"trecho": "Microcomputador Microcomputador, Memória Ram:Superior A 8 GB, Núcleos Por Processador:Superior A 8, Armazenamento Hdd:Sem Disco Hdd TB., Armazenamento Ssd:Até 2 Tb,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 35,
+		"conferencia_id": 98,
+		"nome": "Garantia",
+		"exigido": "no mínimo 36 meses",
+		"ofertado": "12 ou 36 meses",
+		"resultado": "ok",
+		"trecho": "…Adicionais:Sem Teclado E Mouse, Sistema Operacional:Proprietário, Garantia On Site:36 MESES, Gabinete:Torre, Outros Recursos:Conforme Edital Desktop novo:…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 36,
+		"conferencia_id": 99,
+		"nome": "Tela",
+		"exigido": "no mínimo 31 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "nao_atende",
+		"trecho": "Monitor Computador Monitor Computador, Tamanho Tela:31 A 40 POL, Tipo De Tela:Led, Formato Tela:Ultrawide, Qualidade De…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 37,
+		"conferencia_id": 99,
+		"nome": "Garantia",
+		"exigido": "no mínimo 36 meses",
+		"ofertado": "36 meses",
+		"resultado": "ok",
+		"trecho": "…Interatividade, Ajuste:Com Regulagem De Altura, Alimentação:Bivolt, Garantia On Site:36 MESES Monitor de informatica curvo 34 pol., 21:9, UWQHD 3440x1440,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 38,
+		"conferencia_id": 106,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 35 ppm",
+		"ofertado": "38 ppm",
+		"resultado": "ok",
+		"trecho": "…tensão alimentação: 110/220, resolução impressão: 1.200 x 1.200, velocidade impressão preto e branco: 35, tipo papel: a4/a5/ofício i e ii/carta/envelopes/transparências,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 39,
+		"conferencia_id": 107,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 40 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "ok",
+		"trecho": "…laser, resolução impressão: 1200 x 1200, tensão alimentação: bivolt, velocidade impressão preto e branco: 40, conectividade: usb 2.0 e ethernet gigabit com rj-45, tipo papel: a4,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 40,
+		"conferencia_id": 115,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 40 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "ok",
+		"trecho": "…laser, resolução impressão: 1200 x 1200, tensão alimentação: bivolt, velocidade impressão preto e branco: 40, conectividade: usb 2.0 e ethernet gigabit com rj-45, tipo papel: a4,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 41,
+		"conferencia_id": 125,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "32 GB",
+		"resultado": "ok",
+		"trecho": "…e mouse, gabinete: ultracompacto, garantia on site: superior a 36, memória ram: superior a 8, monitor: 21 a 29, núcleos por processador: superior a 8, outros…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 42,
+		"conferencia_id": 125,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "1 TB",
+		"resultado": "ok",
+		"trecho": "Microcomputador armazenamento hdd: sem disco hdd, armazenamento ssd: superior a 500, componentes adicionais: com teclado e mouse, gabinete: ultracompacto,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 43,
+		"conferencia_id": 125,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "14",
+		"resultado": "ok",
+		"trecho": "…on site: superior a 36, memória ram: superior a 8, monitor: 21 a 29, núcleos por processador: superior a 8, outros recursos: conforme edital, sistema operacional: proprietário…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 44,
+		"conferencia_id": 125,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 ou 60 meses",
+		"resultado": "ok",
+		"trecho": "…adicionais: com teclado e mouse, gabinete: ultracompacto, garantia on site: superior a 36, memória ram: superior a 8, monitor: 21 a 29, núcleos por processador:…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 45,
+		"conferencia_id": 126,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…com teclado e mouse, gabinete: slim, garantia on site: 12, memória ram: superior a 8, monitor: sem monitor, núcleos por processador: superior a 8, outros…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 46,
+		"conferencia_id": 126,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "Microcomputador armazenamento hdd: sem disco hdd, armazenamento ssd: superior a 500, componentes adicionais: com teclado e mouse, gabinete: slim, garantia…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 47,
+		"conferencia_id": 126,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "10",
+		"resultado": "ok",
+		"trecho": "…on site: 12, memória ram: superior a 8, monitor: sem monitor, núcleos por processador: superior a 8, outros recursos: conforme edital, sistema operacional: proprietário…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 48,
+		"conferencia_id": 126,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 ou 36 meses",
+		"resultado": "ok",
+		"trecho": "…a 500, componentes adicionais: com teclado e mouse, gabinete: slim, garantia on site: 12, memória ram: superior a 8, monitor: sem monitor, núcleos por…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 49,
+		"conferencia_id": 127,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…garantia on site: 12, interatividade da tela: sem interatividade, memória ram: superior a 8, núcleos por processador: 4 a 8, sistema operacional: proprietário,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 50,
+		"conferencia_id": 127,
+		"nome": "SSD",
+		"exigido": "no mínimo 480 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…alimentação: bivolt automática, armazenamento hdd: 480 a 1.000, armazenamento ssd: 480 a 1.000 gb, bateria: definido pelo fabricante, garantia on site: 12,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 51,
+		"conferencia_id": 127,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 4",
+		"ofertado": "12",
+		"resultado": "ok",
+		"trecho": "…da tela: sem interatividade, memória ram: superior a 8, núcleos por processador: 4 a 8, sistema operacional: proprietário, tela: superior a 14…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 52,
+		"conferencia_id": 127,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12, 36 ou 48 meses",
+		"resultado": "ok",
+		"trecho": "…ssd: 480 a 1.000 gb, bateria: definido pelo fabricante, garantia on site: 12, interatividade da tela: sem interatividade, memória ram: superior a…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 53,
+		"conferencia_id": 128,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…garantia on site: 12, interatividade da tela: sem interatividade, memória ram: superior a 8, núcleos por processador: 4 a 8, sistema operacional: proprietário,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 54,
+		"conferencia_id": 128,
+		"nome": "SSD",
+		"exigido": "no mínimo 480 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…alimentação: bivolt automática, armazenamento hdd: 480 a 1.000, armazenamento ssd: 480 a 1.000 gb, bateria: definido pelo fabricante, garantia on site: 12,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 55,
+		"conferencia_id": 128,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 4",
+		"ofertado": "12",
+		"resultado": "ok",
+		"trecho": "…da tela: sem interatividade, memória ram: superior a 8, núcleos por processador: 4 a 8, sistema operacional: proprietário, tela: superior a 14…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 56,
+		"conferencia_id": 128,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12, 36 ou 48 meses",
+		"resultado": "ok",
+		"trecho": "…ssd: 480 a 1.000 gb, bateria: definido pelo fabricante, garantia on site: 12, interatividade da tela: sem interatividade, memória ram: superior a…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 57,
+		"conferencia_id": 129,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 64 GB",
+		"ofertado": "8 GB",
+		"resultado": "nao_atende",
+		"trecho": "…garantia on site: 12, interatividade da tela: sem interatividade, memória ram: minimo de 64, núcleos por processador: minimo de 14, sistema operacional:…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 58,
+		"conferencia_id": 129,
+		"nome": "SSD",
+		"exigido": "no mínimo 1 TB",
+		"ofertado": "256 GB",
+		"resultado": "nao_atende",
+		"trecho": "…alimentação: bivolt automática, armazenamento hdd: sem disco hdd, armazenamento ssd: minimo de 1 tb, bateria: minimo de 6 celulas, garantia on site: 12,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 59,
+		"conferencia_id": 129,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 14",
+		"ofertado": null,
+		"resultado": "revisao",
+		"trecho": "…da tela: sem interatividade, memória ram: minimo de 64, núcleos por processador: minimo de 14, sistema operacional: proprietário, tela: superior a 14…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 60,
+		"conferencia_id": 129,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 meses",
+		"resultado": "ok",
+		"trecho": "…armazenamento ssd: minimo de 1 tb, bateria: minimo de 6 celulas, garantia on site: 12, interatividade da tela: sem interatividade, memória ram: minimo de…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 61,
+		"conferencia_id": 131,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 64 GB",
+		"ofertado": "32 GB",
+		"resultado": "nao_atende",
+		"trecho": "…teclado e mouse, gabinete: torre, garantia on site: superior a 36, memória ram: 64, monitor: 21 a 29, núcleos por processador: superior a 8, outros…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 62,
+		"conferencia_id": 131,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "1 TB",
+		"resultado": "ok",
+		"trecho": "Microcomputador armazenamento hdd: 2, armazenamento ssd: superior a 500, componentes adicionais: com teclado e mouse, gabinete: torre,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 63,
+		"conferencia_id": 131,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "14",
+		"resultado": "ok",
+		"trecho": "…garantia on site: superior a 36, memória ram: 64, monitor: 21 a 29, núcleos por processador: superior a 8, outros recursos: conforme edital, sistema operacional: proprietário…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 64,
+		"conferencia_id": 131,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 ou 60 meses",
+		"resultado": "ok",
+		"trecho": "…a 500, componentes adicionais: com teclado e mouse, gabinete: torre, garantia on site: superior a 36, memória ram: 64, monitor: 21 a 29, núcleos por processador: superior…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 65,
+		"conferencia_id": 132,
+		"nome": "SSD",
+		"exigido": "no mínimo 240 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…com memória RAM de 16 GB (2x de 8 GB) em Dual Channel, DDR4 ou DDR5, SSD mínimo de 240 GB, fonte de 450 W, certificação bronze ou superior, bivolt (120/220…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 66,
+		"conferencia_id": 133,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 48 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "nao_atende",
+		"trecho": "…Formatos de Papel: A4, Funções de impressão, cópia e digitalização, Velocidade de impressão mínima de 48 ppm (A4 ou carta), Resolução mínima de impressão mono: 600 x 600 dpi,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 67,
+		"conferencia_id": 139,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 30 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "ok",
+		"trecho": "…dpi, tensão alimentação: bivolt, resolução copiadora: 600 x 600 dpi, velocidade impressão preto e branco: 30 ppm, velocidade impressão colorida: 15 ppm, resolução scanner: 1.200…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 68,
+		"conferencia_id": 372,
+		"nome": "Tela",
+		"exigido": "no mínimo 21,5 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "ok",
+		"trecho": "…DE VÍDEO CORPORATIVO ERGONÔMICO – EQUIPAMENTO COM TELA PLANA DE, NO MÍNIMO, 21,5 POLEGADAS, COM TECNOLOGIA DE PAINEL LED IPS OU EQUIVALENTE (NÃO SERÃO ACEITOS…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 69,
+		"conferencia_id": 372,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "36 meses",
+		"resultado": "ok",
+		"trecho": "…NOVO, DE PRIMEIRO USO, SEM USO ANTERIOR OU RECONDICIONADO, COM GARANTIA TÉCNICA MÍNIMA DE 12 (DOZE) MESES PRESTADA DIRETAMENTE PELO FABRICANTE OU REDE DE…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 70,
+		"conferencia_id": 380,
+		"nome": "Tela",
+		"exigido": "no mínimo 21,5 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "ok",
+		"trecho": "MONITOR – TELA PLANA DE NO MÍNIMO 21,5\", RESOLUÇÃO FULL HD (1920 X 1080), FORMATO 16:9, TECNOLOGIA LED OU…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 71,
+		"conferencia_id": 380,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "36 meses",
+		"resultado": "ok",
+		"trecho": "…E VÍDEO COMPATÍVEIS. EQUIPAMENTO NOVO, SEM USO ANTERIOR, COM GARANTIA MÍNIMA DE 12 (DOZE) MESES. CONFORME TERMO DE REFERÊNCIA E SEUS ANEXOS.",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 72,
+		"conferencia_id": 389,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…TELA: SUPERIOR A 14 POLINTERATIVIDADE DA TELA: SEM, INTERATIVIDADE, MEMÓRIA RAM:SUPERIOR A 8 GB, NÚCLEOS POR PROCESSADOR: SUPERIOR A 8,ARMAZENAMENTO HDD: 3 GB,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 73,
+		"conferencia_id": 389,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…8 GB, NÚCLEOS POR PROCESSADOR: SUPERIOR A 8,ARMAZENAMENTO HDD: 3 GB, ARMAZENAMENTO SSD: SUPERIOR A500, BATERIA: ATÉ 4 CÉLULAS, ALIMENTAÇÃO: BIVOLT AUTOMÁTICA,SISTEMA,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 74,
+		"conferencia_id": 389,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "12",
+		"resultado": "ok",
+		"trecho": "…DA TELA: SEM, INTERATIVIDADE, MEMÓRIA RAM:SUPERIOR A 8 GB, NÚCLEOS POR PROCESSADOR: SUPERIOR A 8,ARMAZENAMENTO HDD: 3 GB, ARMAZENAMENTO SSD: SUPERIOR A500, BATERIA:…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 75,
+		"conferencia_id": 389,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12, 36 ou 48 meses",
+		"resultado": "ok",
+		"trecho": "…ALIMENTAÇÃO: BIVOLT AUTOMÁTICA,SISTEMA, OPERACIONAL: PROPRIETÁRIO, GARANTIA ON SITE: 12MESES",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 76,
+		"conferencia_id": 390,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "32 GB",
+		"resultado": "ok",
+		"trecho": "Microcomputador memória ram: superior a 8, núcleos por processador: 4 a 8, armazenamento hdd: sem disco hdd,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 77,
+		"conferencia_id": 390,
+		"nome": "SSD",
+		"exigido": "no mínimo 310 GB",
+		"ofertado": "1 TB",
+		"resultado": "ok",
+		"trecho": "…8, núcleos por processador: 4 a 8, armazenamento hdd: sem disco hdd, armazenamento ssd: 310 a 500, monitor: 21 a 29, componentes adicionais: com teclado e mouse,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 78,
+		"conferencia_id": 390,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 4",
+		"ofertado": "14",
+		"resultado": "ok",
+		"trecho": "Microcomputador memória ram: superior a 8, núcleos por processador: 4 a 8, armazenamento hdd: sem disco hdd, armazenamento ssd: 310 a 500,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 79,
+		"conferencia_id": 390,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 ou 60 meses",
+		"resultado": "ok",
+		"trecho": "…adicionais: com teclado e mouse, sistema operacional: proprietário, garantia on site: superior a 36, gabinete: compacto, outros recursos: conforme edital",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 80,
+		"conferencia_id": 391,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "32 GB",
+		"resultado": "ok",
+		"trecho": "Microcomputador memória ram: superior a 8, núcleos por processador: superior a 8, armazenamento hdd: sem disco…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 81,
+		"conferencia_id": 391,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "1 TB",
+		"resultado": "ok",
+		"trecho": "…por processador: superior a 8, armazenamento hdd: sem disco hdd, armazenamento ssd: superior a 500, monitor: 21 a 29, componentes adicionais: com teclado e mouse,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 82,
+		"conferencia_id": 391,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "14",
+		"resultado": "ok",
+		"trecho": "Microcomputador memória ram: superior a 8, núcleos por processador: superior a 8, armazenamento hdd: sem disco hdd, armazenamento ssd: superior a 500,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 83,
+		"conferencia_id": 391,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 ou 60 meses",
+		"resultado": "ok",
+		"trecho": "…adicionais: com teclado e mouse, sistema operacional: proprietário, garantia on site: superior a 36, gabinete: torre, outros recursos: conforme edital",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 84,
+		"conferencia_id": 392,
+		"nome": "Memória RAM",
+		"exigido": "no mínimo 64 GB",
+		"ofertado": "32 GB",
+		"resultado": "nao_atende",
+		"trecho": "Microcomputador memória ram: 64, núcleos por processador: superior a 8, armazenamento hdd: 2,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 85,
+		"conferencia_id": 392,
+		"nome": "SSD",
+		"exigido": "mais de 500 GB",
+		"ofertado": "1 TB",
+		"resultado": "ok",
+		"trecho": "…64, núcleos por processador: superior a 8, armazenamento hdd: 2, armazenamento ssd: superior a 500, monitor: 21 a 29, componentes adicionais: com teclado e mouse,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 86,
+		"conferencia_id": 392,
+		"nome": "Núcleos",
+		"exigido": "mais de 8",
+		"ofertado": "14",
+		"resultado": "ok",
+		"trecho": "Microcomputador memória ram: 64, núcleos por processador: superior a 8, armazenamento hdd: 2, armazenamento ssd: superior a 500, monitor: 21…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 87,
+		"conferencia_id": 392,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 ou 60 meses",
+		"resultado": "ok",
+		"trecho": "…adicionais: com teclado e mouse, sistema operacional: proprietário, garantia on site: superior a 36, gabinete: torre, outros recursos: conforme edital",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 88,
+		"conferencia_id": 393,
+		"nome": "Memória RAM",
+		"exigido": "mais de 8 GB",
+		"ofertado": "16 GB",
+		"resultado": "ok",
+		"trecho": "…tela: superior a 14, interatividade da tela: sem interatividade, memória ram: superior a 8, núcleos por processador: 4 a 8, armazenamento hdd: sem disco hdd,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 89,
+		"conferencia_id": 393,
+		"nome": "SSD",
+		"exigido": "no mínimo 110 GB",
+		"ofertado": "512 GB",
+		"resultado": "ok",
+		"trecho": "…8, núcleos por processador: 4 a 8, armazenamento hdd: sem disco hdd, armazenamento ssd: 110 a 300, bateria: até 4 células, alimentação: bivolt automática,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 90,
+		"conferencia_id": 393,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 4",
+		"ofertado": "12",
+		"resultado": "ok",
+		"trecho": "…da tela: sem interatividade, memória ram: superior a 8, núcleos por processador: 4 a 8, armazenamento hdd: sem disco hdd, armazenamento ssd: 110 a 300,…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 91,
+		"conferencia_id": 393,
+		"nome": "Garantia",
+		"exigido": "no mínimo 36 meses",
+		"ofertado": "12, 36 ou 48 meses",
+		"resultado": "ok",
+		"trecho": "…alimentação: bivolt automática, sistema operacional: proprietário, garantia on site: 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 92,
+		"conferencia_id": 394,
+		"nome": "Tela",
+		"exigido": "no mínimo 23 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "ok",
+		"trecho": "Monitor Computador tamanho tela: 23 a 30, tipo de tela: led, formato tela: widescreen, qualidade de…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 93,
+		"conferencia_id": 394,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 meses",
+		"resultado": "revisao",
+		"trecho": "…de rotação, altura e inclinação do display, alimentação: bivolt, garantia on site: superior a 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 94,
+		"conferencia_id": 395,
+		"nome": "Tela",
+		"exigido": "no mínimo 23 pol.",
+		"ofertado": "23,8 pol.",
+		"resultado": "ok",
+		"trecho": "Monitor Computador tamanho tela: 23 a 30, tipo de tela: led, formato tela: widescreen, qualidade de…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 95,
+		"conferencia_id": 395,
+		"nome": "Garantia",
+		"exigido": "mais de 36 meses",
+		"ofertado": "36 meses",
+		"resultado": "revisao",
+		"trecho": "…de rotação, altura e inclinação do display, alimentação: bivolt, garantia on site: superior a 36",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 96,
+		"conferencia_id": 396,
+		"nome": "Velocidade",
+		"exigido": "no mínimo 50 ppm",
+		"ofertado": "40 ppm",
+		"resultado": "nao_atende",
+		"trecho": "…FRENTE E VERSO. VELOCIDADE DE IMPRESSÃO E CÓPIA EM PRETO DE 50 PPM EM A4 E 52 PPM EM CARTA. CONSUMÍVEIS: CARTUCHO DE TONER E UNIDADE DE…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 97,
+		"conferencia_id": 396,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 meses",
+		"resultado": "ok",
+		"trecho": "…COMPLETO, INSTALADO E TESTADO, COM TONER, CILINDRO, CABOS, MANUAIS E GARANTIA MÍNIMA DE 12 MESES, CONFORME REQUISITOS DESTE TERMO.",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 98,
+		"conferencia_id": 397,
+		"nome": "Núcleos",
+		"exigido": "no mínimo 6",
+		"ofertado": "10",
+		"resultado": "ok",
+		"trecho": "COMPUTADOR ALL IN ONE COM TELA DE 24 POLEGADAS. PROCESSADOR COM, NO MÍNIMO, 6 NÚCLEOS E 12 THREADS E FREQUÊNCIA MÍNIMA DE 2,90 GHZ. MEMÓRIA RAM DE, NO…",
+		"fonte": "Descrição do item no PNCP"
+	},
+	{
+		"id": 99,
+		"conferencia_id": 397,
+		"nome": "Garantia",
+		"exigido": "no mínimo 12 meses",
+		"ofertado": "12 ou 36 meses",
+		"resultado": "ok",
+		"trecho": "…EM PORTUGUÊS DO BRASIL INSTALADO DE FÁBRICA, COM LICENÇA PERMANENTE. GARANTIA MÍNIMA DE 12 MESES DO FABRICANTE. FORNECIMENTO COMPLETO, INSTALADO E TESTADO, COM…",
+		"fonte": "Descrição do item no PNCP"
+	}
+]

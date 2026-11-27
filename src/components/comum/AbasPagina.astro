@@ -1,0 +1,85 @@
+---
+// Abas de uma parte da página (no LiTem: as partes da análise de Barra do Garças).
+// Origem: molde-ui tabs-tailwind-02 (Flowind › dashboard › navigation › tabs), o mesmo das abas da
+// página Editais, sem o rótulo "Triagem automática" e sem a aba separada à direita.
+// Adaptado:
+//   - as abas são <button> (trocam a parte na mesma página) no lugar de links;
+//   - contador só nas abas que têm número (o do original aparece em todas);
+//   - abaixo de 768 px, caixa de seleção (como no original, que troca em 640 px); acima, se não
+//     couber ao lado do menu lateral, a fileira rola para o lado;
+//   - espaço entre as abas de 32 para 24 px (gap-x-6).
+// Interação (Alpine): usa "aba" do x-data da página.
+// Para o Laravel: resources/views/components/abas-pagina.blade.php (@props(['abas', 'inicial'])).
+interface Aba {
+	id: string;
+	nome: string;
+	total?: number | null;
+}
+interface Props {
+	abas: Aba[];
+	inicial: string;
+	rotulo: string;
+}
+const { abas, inicial, rotulo } = Astro.props;
+
+// Classes do original (as mesmas de editais/AbasEditais.astro)
+const ABA = "flex border-b-2 px-1 py-4 text-sm font-medium whitespace-nowrap";
+const ABA_NORMAL = "border-transparent text-gray-500 hover:border-gray-200 hover:text-gray-700 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-200";
+const ABA_MARCADA = "border-primary-400 text-primary-500 dark:text-primary-300";
+const CONTA = "ml-3 inline-block rounded-badge px-2.5 py-0.5 text-xs font-medium";
+const CONTA_NORMAL = "bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white";
+const CONTA_MARCADA = "bg-primary-100 text-primary-500 dark:bg-primary-500/10 dark:text-primary-200";
+const classeAba = (id: string) => `{ '${ABA_MARCADA}': aba === '${id}', '${ABA_NORMAL}': aba !== '${id}' }`;
+const classeConta = (id: string) => `{ '${CONTA_MARCADA}': aba === '${id}', '${CONTA_NORMAL}': aba !== '${id}' }`;
+const comConta = (a: Aba) => (a.total === null || a.total === undefined ? a.nome : `${a.nome} (${a.total})`);
+---
+
+<!-- molde-ui: tabs-tailwind-02 -->
+<div class="text-gray-900 dark:text-white">
+	<!-- Celular e tablet: caixa de seleção -->
+	<div class="grid grid-cols-1 md:hidden">
+		<label for="aba-pagina" class="sr-only">{rotulo}</label>
+		<select
+			id="aba-pagina"
+			x-model="aba"
+			class="col-start-1 row-start-1 w-full appearance-none rounded-input bg-white py-2 pr-8 pl-3 text-sm text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-500 dark:bg-gray-800 dark:text-white dark:outline-gray-600"
+		>
+			{
+				abas.map((a) => (
+					<option value={a.id} selected={a.id === inicial}>
+						{comConta(a)}
+					</option>
+				))
+			}
+		</select>
+		<svg class="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end fill-gray-500 dark:fill-gray-400" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+			<path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"></path>
+		</svg>
+	</div>
+
+	<!-- A partir de 768 px: abas -->
+	<div class="hidden md:block">
+		<div class="overflow-x-auto border-b border-gray-200 dark:border-gray-700">
+			<nav class="-mb-px flex gap-x-6" aria-label={rotulo}>
+				{
+					abas.map((a) => (
+						<button
+							type="button"
+							class={`${ABA} ${a.id === inicial ? ABA_MARCADA : ABA_NORMAL}`}
+							x-bind:class={classeAba(a.id)}
+							x-on:click={`aba = '${a.id}'`}
+							x-bind:aria-current={`aba === '${a.id}' ? 'true' : 'false'`}
+						>
+							{a.nome}
+							{a.total !== null && a.total !== undefined && (
+								<span class={`${CONTA} ${a.id === inicial ? CONTA_MARCADA : CONTA_NORMAL}`} x-bind:class={classeConta(a.id)}>
+									{a.total}
+								</span>
+							)}
+						</button>
+					))
+				}
+			</nav>
+		</div>
+	</div>
+</div>

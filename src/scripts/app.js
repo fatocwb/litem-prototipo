@@ -87,5 +87,194 @@ Alpine.data("listaEditais", (linhas, abaInicial) => ({
 	},
 }));
 
+// ---------- Ajudantes ----------
+
+// localStorage pode falhar (aba anônima, bloqueio): nunca deixar a tela quebrar.
+function lerLocal(chave, padrao) {
+	try {
+		const v = localStorage.getItem(chave);
+		return v ? JSON.parse(v) : padrao;
+	} catch (e) {
+		return padrao;
+	}
+}
+function gravarLocal(chave, valor) {
+	try {
+		localStorage.setItem(chave, JSON.stringify(valor));
+	} catch (e) {
+		// sem armazenamento: segue só na memória
+	}
+}
+
+async function copiarTexto(texto) {
+	try {
+		await navigator.clipboard.writeText(texto);
+		return true;
+	} catch (e) {
+		// plano B para navegadores antigos
+		const t = document.createElement("textarea");
+		t.value = texto;
+		document.body.appendChild(t);
+		t.select();
+		const ok = document.execCommand("copy");
+		t.remove();
+		return ok;
+	}
+}
+
+/** "2026-11-21" → "21/11/2026" */
+const dataBR = (iso) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : "");
+
+// ---------- Página do edital (/editais/[id]/) ----------
+// Abas (só no edital com análise profunda), gaveta do item, pergunta do "Completar agora" e o aviso
+// do "Analisar profundamente". "abas" = ids das abas que existem; vazio quando a página não tem abas.
+Alpine.data("detalheEdital", (abas, abaInicial) => ({
+	aba: abaInicial,
+	item: null, // id do item aberto na gaveta
+	pergunta: null, // { id, texto } do "Completar agora"
+	respostas: {}, // id do requisito → "Sim" / "Não" (no protótipo, só até recarregar a página)
+	analisar: false, // aviso do "Analisar profundamente"
+
+	init() {
+		// A aba fica no endereço (#pontos), para mandar o link direto
+		const lerUrl = () => {
+			const daUrl = location.hash.slice(1);
+			if (abas.includes(daUrl)) this.aba = daUrl;
+		};
+		lerUrl();
+		window.addEventListener("hashchange", lerUrl);
+		this.$watch("aba", (aba) => history.replaceState(null, "", aba === abaInicial ? location.pathname : `#${aba}`));
+	},
+	abrirItem(id) {
+		this.item = id;
+	},
+	irPara(aba) {
+		this.aba = aba;
+		this.$nextTick(() => this.$refs.abas?.scrollIntoView({ behavior: "smooth", block: "start" }));
+	},
+	perguntar(id, texto) {
+		this.pergunta = { id, texto };
+	},
+	responder(valor) {
+		this.respostas[this.pergunta.id] = valor;
+		this.pergunta = null;
+	},
+	// Esc fecha o que está por cima: primeiro a pergunta, depois o aviso, depois a gaveta
+	fecharTopo() {
+		if (this.pergunta) this.pergunta = null;
+		else if (this.analisar) this.analisar = false;
+		else this.item = null;
+	},
+}));
+
+// ---------- Aba "Pedidos de cotação" (Barra do Garças) ----------
+// A página entrega o meio de cada texto pronto; aqui só se junta com os dados digitados.
+Alpine.data("pedidosCotacao", (dados) => ({
+	mostrarOrgao: true,
+	soRamo: false,
+	verTexto: null,
+	copiado: null,
+	d: { nome: "", empresa: "", cidade: "", contato: "", prazo: dados.prazo_padrao, ...lerLocal(dados.chave, {}) },
+
+	init() {
+		this.$watch("d", (v) => gravarLocal(dados.chave, v));
+	},
+	pedido(id) {
+		return dados.pedidos.find((p) => p.id === id);
+	},
+	texto(id) {
+		const p = this.pedido(id);
+		const ou = (v, lugar) => (v && v.trim() ? v.trim() : lugar);
+		return (
+			`Olá, ${ou(this.d.contato, "[nome do contato]")}, tudo bem? ` +
+			`Aqui é ${ou(this.d.nome, "[seu nome]")}, da ${ou(this.d.empresa, "[sua empresa]")}, de ${ou(this.d.cidade, "[cidade/UF]")}.\n` +
+			`${this.mostrarOrgao ? dados.linha_com_orgao : dados.linha_sem_orgao} ${p.corpo}\n\n` +
+			`Pode responder do jeito que for mais fácil para você: planilha, PDF, áudio ou mensagem. ` +
+			`Preciso das respostas até ${this.d.prazo ? dataBR(this.d.prazo) : "[data]"} para fechar a proposta. Obrigado!`
+		);
+	},
+	async copiar(id) {
+		if (await copiarTexto(this.texto(id))) {
+			this.copiado = id;
+			setTimeout(() => (this.copiado = null), 2000);
+		}
+	},
+	linkWhatsApp(id) {
+		return `https://wa.me/?text=${encodeURIComponent(this.texto(id))}`;
+	},
+	linkEmail(id) {
+		return `mailto:?subject=${encodeURIComponent(this.pedido(id).assunto)}&body=${encodeURIComponent(this.texto(id))}`;
+	},
+	textoLongo(id) {
+		return this.texto(id).length > 1800;
+	},
+}));
+
+// ---------- Aba "Controle de respostas" (Barra do Garças; salvo só neste navegador) ----------
+const agoraLocal = () => {
+	const d = new Date();
+	d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+	return d.toISOString().slice(0, 16);
+};
+
+Alpine.data("controleRespostas", (categorias, chave) => ({
+	envios: lerLocal(chave, []),
+	novo: {},
+	exportado: false,
+
+	init() {
+		this.zerarNovo();
+		this.$watch("envios", (v) => gravarLocal(chave, v));
+	},
+	zerarNovo() {
+		this.novo = { id: "", categoria: categorias[0] || "", distribuidor: "", canal: "WhatsApp", mostrouEdital: true, enviadoEm: agoraLocal(), respondeuEm: "", obs: "" };
+	},
+	adicionar() {
+		if (!this.novo.distribuidor.trim()) return;
+		this.envios = [...this.envios, { ...this.novo, id: String(Date.now()) }];
+		this.zerarNovo();
+	},
+	marcarResposta(e) {
+		e.respondeuEm = agoraLocal();
+		this.envios = [...this.envios];
+	},
+	remover(e) {
+		this.envios = this.envios.filter((x) => x.id !== e.id);
+	},
+	horas(e) {
+		if (!e.enviadoEm || !e.respondeuEm) return null;
+		const h = (new Date(e.respondeuEm).getTime() - new Date(e.enviadoEm).getTime()) / 3_600_000;
+		return Math.max(0, Math.round(h * 10) / 10);
+	},
+	get responderam() {
+		return this.envios.filter((e) => e.respondeuEm).length;
+	},
+	get taxa() {
+		return this.envios.length ? Math.round((this.responderam / this.envios.length) * 100) : 0;
+	},
+	get mediaHoras() {
+		const hs = this.envios.map((e) => this.horas(e)).filter((h) => h !== null);
+		return hs.length ? Math.round((hs.reduce((a, b) => a + b, 0) / hs.length) * 10) / 10 : null;
+	},
+	tempoTexto(h) {
+		if (h === null) return "-";
+		if (h < 1) return "menos de 1 h";
+		return `${h.toLocaleString("pt-BR")} h`;
+	},
+	dataHora(v) {
+		return v ? `${dataBR(v)} ${v.slice(11, 16)}` : "";
+	},
+	async exportar() {
+		const cab = ["Tipo de distribuidor", "Distribuidor", "Canal", "Mostrou o edital?", "Enviado em", "Respondeu em", "Horas até responder", "Observações"];
+		const linhas = this.envios.map((e) =>
+			[e.categoria, e.distribuidor, e.canal, e.mostrouEdital ? "Sim" : "Não", this.dataHora(e.enviadoEm), this.dataHora(e.respondeuEm), this.horas(e) ?? "", e.obs].join("\t"),
+		);
+		if (await copiarTexto([cab.join("\t"), ...linhas].join("\n"))) {
+			this.exportado = true;
+			setTimeout(() => (this.exportado = false), 2000);
+		}
+	},
+}));
+
 window.Alpine = Alpine;
 Alpine.start();

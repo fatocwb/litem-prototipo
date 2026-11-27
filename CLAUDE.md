@@ -20,7 +20,7 @@ Refazer **todas as telas que existiam na v1**, uma por vez (com um FEITO em cada
 de 27/11 no `conversa-claude.md`:
 
 1. Editais (`/editais/`) ✓
-2. Detalhe do edital (`/editais/[id]/`), para **todos** os editais da lista
+2. Detalhe do edital (`/editais/[id]/`), para **todos** os editais da lista ✓ (esperando revisão)
 3. Meu Catálogo (`/catalogo/`)
 4. Família do catálogo (`/catalogo/[familia]/`)
 5. Importar catálogo (`/catalogo/importar/`)
@@ -100,6 +100,20 @@ Não copiar o visual da v1: ele é o que ficou aglomerado.
 | **Linha de edital** (peça própria, autorizada em 24/11) | a partir de `lists-tailwind-01` (Flowind › dashboard › data › lists) | `src/components/editais/LinhaEdital.astro` |
 | Paginação | `pagination-trizzle-03` (Molde UI › dashboard › data › pagination) | `src/components/comum/Paginacao.astro` |
 | Estado vazio | `states-dashy-01`, com a imagem `empty2.svg` (Molde UI › dashboard › data › states) | `src/components/comum/Vazio.astro` |
+| **Legenda de resultado** (peça própria autorizada) "7 ✓ · 1 ◐" | (sem base: só texto) | `src/components/comum/LegendaResultado.astro` |
+| Cores dos resultados (selo e ícone) | tokens do tema, num lugar só | `src/components/comum/tons.ts` |
+| Título do detalhe (voltar, título, dados, ações) | `page-heading-tailwind-01` (Flowind › dashboard › navigation › page-heading) | `src/components/comum/TituloDetalhe.astro` |
+| Aviso "mudou desde a sua última visita" | `alerts-tailwind-01`, tom warning (Flowind › dashboard › announcements › alerts) | `src/components/edital/AvisoMudanca.astro` |
+| Resultado do edital (selo + "Você pode disputar…") | `section-heading-tailwind-01` (Flowind › dashboard › navigation › section-heading) | `src/components/edital/ResultadoEdital.astro` |
+| Dados da disputa | `description-lists-tailwind-02` (Flowind › dashboard › data › description-lists) | `src/components/comum/ListaDados.astro` |
+| Tabela de itens | `tables-tailwind-02` (Flowind › dashboard › data › tables) | `src/components/edital/TabelaItens.astro` |
+| Gaveta da conferência do item | `drawers-tailwind-02` (Flowind › dashboard › announcements › drawers) | `src/components/comum/Gaveta.astro` |
+| **Conferência requisito a requisito** (peça própria autorizada; também os pontos de atenção) | a partir de `description-lists-tailwind-03` | `src/components/edital/ConferenciaRequisitos.astro` |
+| Janela "Completar agora" e "Analisar profundamente" | `modals-tailwind-01` (Flowind › dashboard › announcements › modals) | `src/components/comum/Modal.astro` |
+| Abas das partes da análise (Barra do Garças) | `tabs-tailwind-02` (o mesmo das abas de Editais) | `src/components/comum/AbasPagina.astro` |
+| "O que o edital diz" (Resumo) | `description-lists-tailwind-03` | `src/components/edital/ListaResumo.astro` |
+| Pedidos de cotação | `inputs-dashy-01` + `inputs-dashy-08` (Molde UI › dashboard › data › inputs) + `lists-tailwind-01` | `src/components/edital/PedidosCotacao.astro` |
+| Controle de respostas | `stats-artemis-06` (Molde UI › dashboard › stats › stats) + `inputs-dashy-01` + `lists-tailwind-01` | `src/components/edital/ControleRespostas.astro` |
 
 O que foi adaptado em cada um está no comentário do topo do arquivo.
 
@@ -117,16 +131,31 @@ O que foi adaptado em cada um está no comentário do topo do arquivo.
   - Nomes de tabela em português e no plural; valores fixos (enums) em minúsculas e sem acento
     (`compativeis`, `ok`, `por_item`). Desenho das tabelas: PEDIDO de 27/11 no `conversa-claude.md`.
   - **`ferramentas/gerar_tabelas.mjs`** (`node ferramentas/gerar_tabelas.mjs`) regrava as tabelas a partir
-    dos JSON da v1 e da resposta do PNCP. Hoje gera `empresas`, `editais` e `triagens`. Não editar os JSON
-    à mão: mudar o script e rodar de novo.
-  - Coluna a mais em `triagens`: `distancia_km` (sede da empresa até a cidade do edital, para o filtro
-    "Até 100 km"). Coordenadas aproximadas, em linha reta, no script.
+    dos JSON da v1 e da resposta do PNCP. Gera `empresas`, `editais`, `triagens` (Tela 1) e `produtos`,
+    `itens`, `conferencias`, `requisitos`, `analises_profundas`, `resumos`, `achados`, `pedidos_cotacao`
+    (Tela 2). Não editar os JSON à mão: mudar o script e rodar de novo.
+  - Colunas a mais (além do PEDIDO de 27/11): `triagens.distancia_km` (sede da empresa até a cidade do edital,
+    para o filtro "Até 100 km"; coordenadas aproximadas, em linha reta); `empresas.analises_mes_usadas/_limite`;
+    `editais.numero`, `registro_precos` e `esclarecimento_ate`; `produtos.nome`, `familia`, `descricao`,
+    `disponibilidade` e as medidas (`ram_gb`, `ssd_gb`, `nucleos`, `tela_pol`, `taxa_hz`, `ppm`,
+    `garantias_meses`); `itens.numero_tr`, `participacao`, `atencoes` e `critico`; `achados.numero`,
+    `prioridade` e `o_que_fazer`. Colunas com lista (`garantias_meses`, `atencoes`, `numeros_itens`,
+    `perguntas`) viram JSON no banco (`$casts = ['x' => 'array']`).
+  - **`itens_seus` = ✓ + ◐ + ⚠** (o que a empresa pode disputar; DECISÃO de 27/11). O ✗ fica só no detalhe.
+  - Requisito a requisito: a v1 só guardou o resultado de cada item; o script refaz a conferência de cada
+    requisito com as mesmas regras do `gerar_demo.py` (e avisa se algum item der diferente da v1).
   - O que é simulado no script: a empresa (TesteTech, Cuiabá-MT), os editais já abertos (`visto_em`),
-    "mudou desde a visita", a análise profunda (só Barra do Garças) e os resumos dos editais da triagem.
+    "mudou desde a visita", a análise profunda (só Barra do Garças), os resumos dos editais da triagem,
+    a conferência e a cota de análises (12 de 30).
 - **"Hoje" do protótipo:** as páginas usam 16/11/2026 06:10 (dia da consulta ao PNCP) para contar
-  "abre em X dias"; senão todos os editais apareceriam como "já abriu". No Laravel: `now()`.
+  "abre em X dias"; senão todos os editais apareceriam como "já abriu". Fica em `HOJE_PROTOTIPO`
+  (`src/scripts/formatar.ts`). No Laravel: `now()`.
 - **A página faz o papel do controller:** escolhe as linhas, junta as tabelas e formata os textos
-  (`src/scripts/formatar.ts`); o componente recebe tudo pronto.
+  (`src/scripts/formatar.ts`; ícones e textos dos resultados em `src/scripts/resultado.ts`, iguais na lista
+  e no detalhe); o componente recebe tudo pronto.
+- **O que fica no navegador** (`localStorage`, sempre com `try/catch`): o tema, "Seus dados" dos pedidos de
+  cotação e o controle de respostas de Barra do Garças (no Laravel, esses dois viram tabelas). As respostas
+  do "Completar agora" ficam só até recarregar a página.
 
 ## Do Astro para o Blade
 
@@ -143,6 +172,7 @@ O que foi adaptado em cada um está no comentário do topo do arquivo.
 | `src/scripts/app.js` | `resources/js/app.js` (o mesmo Alpine) |
 | `src/styles/global.css` + `temas/` | `resources/css/app.css` + `resources/css/temas/` |
 | `src/data/tabelas/*.json` | tabelas do banco (migrations + seeders) |
+| `src/pages/editais/[id].astro` (`getStaticPaths`, uma página por edital) | `Route::get('/editais/{edital}', [EditalController::class, 'show'])` |
 
 Por isso: atributos do Alpine **por extenso** (`x-on:click`, `x-bind:class`; o Blade confunde `@click` e
 `:class`), nada de componentes de framework (React/Vue), nada de JavaScript além do Alpine.
@@ -169,11 +199,17 @@ npm run build    # gera a pasta dist/ (é o que o Cloudflare publica, via wrangl
 src/
   layouts/App.astro              casca: <head>, tema, fonte DM Sans, Alpine e a moldura
   components/moldura/Moldura.astro  menu lateral (vertical-artemis-02) + botão claro/escuro
-  components/comum/              peças de qualquer tela (título, aviso, paginação, vazio)
+  components/comum/              peças de qualquer tela (títulos, avisos, abas, lista de dados, gaveta,
+                                 janela, paginação, vazio, legenda de resultado e as cores em tons.ts)
   components/editais/            peças da página Editais (abas, filtro, linha de edital)
+  components/edital/             peças da página do edital (resultado, tabela de itens, conferência,
+                                 resumo, pedidos de cotação, controle de respostas)
   pages/editais/index.astro      Tela 1 · Editais (/ redireciona para cá: astro.config.mjs › redirects)
-  scripts/app.js                 Alpine.js: troca de tema e a lista de editais (= resources/js/app.js)
-  scripts/formatar.ts            dinheiro, datas, "abre em X dias" e "faltam X dias"
+  pages/editais/[id].astro       Tela 2 · Detalhe do edital (uma página por edital: /editais/11/)
+  scripts/app.js                 Alpine.js: tema, lista de editais, página do edital, cotação e controle
+                                 de respostas (= resources/js/app.js)
+  scripts/formatar.ts            dinheiro, datas, "abre em X dias", "faltam X dias" e o "hoje" do protótipo
+  scripts/resultado.ts           ícones, cores e textos dos resultados (lista e detalhe falam igual)
   data/tabelas/                  dados das telas da v2, no formato das tabelas do Laravel (gerados)
   styles/global.css              Tailwind 4 + tema + modo escuro por classe
   styles/temas/artemis.css       tema do Molde UI (cópia, não editar aqui sem motivo)

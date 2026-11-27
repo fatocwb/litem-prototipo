@@ -1,0 +1,126 @@
+---
+// Controle de respostas: para quem o pedido de cotação foi, por onde, e quando respondeu.
+// (Decisão da v1: mede só quem respondeu e em quanto tempo, sem preços: preço de distribuidor não
+// pode ficar numa página pública. É o número que decide se o pedido de cotação vira pilar.)
+// Origem:
+//   - os quatro números: molde-ui stats-artemis-06 (Molde UI › dashboard › stats › stats), sem os
+//     ícones coloridos (cor só para resultado) e com 4 colunas no computador;
+//   - "Anotar um pedido enviado": campos do molde-ui inputs-dashy-01, com o rótulo em cima;
+//   - "Pedidos anotados": molde-ui lists-tailwind-01 (Flowind › dashboard › data › lists), sem o menu "⋮".
+// Interação (Alpine): componente "controleRespostas" em src/scripts/app.js. Fica salvo só neste
+// navegador (no Laravel: uma tabela de envios, por empresa e edital).
+// Para o Laravel: resources/views/components/controle-respostas.blade.php (@props(['categorias', 'chave'])).
+interface Props {
+	/** Tipos de distribuidor (os mesmos dos pedidos de cotação) */
+	categorias: string[];
+	/** Chave para guardar no navegador */
+	chave: string;
+}
+const { categorias, chave } = Astro.props;
+
+const ROTULO = "block text-sm font-semibold text-gray-900 dark:text-white font-display";
+const CAMPO =
+	"mt-1 w-full py-2 px-3 text-sm font-normal bg-white border border-gray-200 rounded-input outline-hidden placeholder-gray-500 hover:bg-gray-50 focus:border-gray-900 dark:bg-gray-800 dark:border-gray-700 dark:placeholder-gray-400 dark:hover:bg-gray-800 dark:focus:border-gray-300";
+const NUMEROS = [
+	{ rotulo: "Pedidos enviados", valor: "envios.length" },
+	{ rotulo: "Responderam", valor: "responderam" },
+	{ rotulo: "Taxa de resposta", valor: "taxa + '%'" },
+	{ rotulo: "Tempo médio para responder", valor: "tempoTexto(mediaHoras)" },
+];
+---
+
+<div x-data={`controleRespostas(${JSON.stringify(categorias)}, '${chave}')`} class="space-y-6">
+	<!-- molde-ui: stats-artemis-06 -->
+	<div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+		{
+			NUMEROS.map((n) => (
+				<div class="p-6 text-center bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+					<p class="mb-1 text-3xl font-bold font-display tabular-nums" x-text={n.valor}>
+						0
+					</p>
+					<p class="text-sm text-gray-600 font-medium dark:text-gray-300">{n.rotulo}</p>
+				</div>
+			))
+		}
+	</div>
+
+	<!-- molde-ui: inputs-dashy-01 -->
+	<form x-on:submit.prevent="adicionar()" class="p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+		<h2 class="text-base font-semibold font-display">Anotar um pedido enviado</h2>
+		<div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+			<label class={ROTULO}>Distribuidor <input x-model="novo.distribuidor" required type="text" placeholder="Nome do distribuidor" class={CAMPO} /></label>
+			<label class={ROTULO}>
+				Tipo de distribuidor
+				<select x-model="novo.categoria" class={CAMPO}>
+					{categorias.map((c) => <option value={c}>{c}</option>)}
+				</select>
+			</label>
+			<label class={ROTULO}>
+				Canal
+				<select x-model="novo.canal" class={CAMPO}>
+					<option>WhatsApp</option>
+					<option>E-mail</option>
+					<option>Telefone</option>
+					<option>Portal do distribuidor</option>
+					<option>Outro</option>
+				</select>
+			</label>
+			<label class={ROTULO}>Enviado em <input x-model="novo.enviadoEm" type="datetime-local" class={CAMPO} /></label>
+			<label class={`${ROTULO} sm:col-span-2 xl:col-span-3`}>Observações <input x-model="novo.obs" type="text" placeholder="Ex.: pediu o número do edital" class={CAMPO} /></label>
+			<label class="flex items-end gap-2 pb-2 text-sm text-gray-700 dark:text-gray-200">
+				<input x-model="novo.mostrouEdital" type="checkbox" class="size-4 rounded-sm border-gray-300 accent-primary-500" />
+				Mostrei o edital
+			</label>
+		</div>
+		<button type="submit" class="mt-6 inline-flex py-2 px-4 text-sm font-medium text-white bg-primary-500 hover:bg-primary-400 rounded-btn shadow-btn">Anotar</button>
+	</form>
+
+	<!-- molde-ui: lists-tailwind-01 -->
+	<section class="bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+		<header class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-6 py-4 dark:border-gray-700">
+			<h2 class="text-base font-semibold font-display">Pedidos anotados</h2>
+			<button type="button" x-show="envios.length" x-cloak x-on:click="exportar()" class="text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-text="exportado ? 'Copiado! Cole numa planilha' : 'Copiar tudo para planilha'">
+				Copiar tudo para planilha
+			</button>
+		</header>
+		<p x-show="!envios.length" class="px-6 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+			Nada anotado ainda. Depois de mandar um pedido da aba
+			<button type="button" class="font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click="aba = 'cotacao'">Pedidos de cotação</button>, anote aqui.
+		</p>
+		<ul role="list" class="divide-y divide-gray-100 dark:divide-gray-700" x-show="envios.length" x-cloak>
+			<template x-for="e in envios" x-bind:key="e.id">
+				<li class="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+					<div class="min-w-0">
+						<p class="text-sm/6 font-semibold text-gray-900 dark:text-white">
+							<span x-text="e.distribuidor"></span>
+							<span class="font-normal text-gray-500 dark:text-gray-400" x-text="' · ' + e.categoria"></span>
+						</p>
+						<p class="mt-1 text-xs/5 text-gray-500 dark:text-gray-400">
+							<span x-text="e.canal"></span> · enviado em <span x-text="dataHora(e.enviadoEm)"></span>
+							<span x-text="e.mostrouEdital ? ' · mostrou o edital' : ' · sem o órgão'"></span>
+							<span x-show="e.obs" x-text="' · ' + e.obs"></span>
+						</p>
+					</div>
+					<div class="flex flex-none items-center gap-3">
+						<p class="text-xs text-gray-500 dark:text-gray-400" x-show="e.respondeuEm">
+							Respondeu em <span class="font-medium text-gray-900 dark:text-white" x-text="tempoTexto(horas(e))"></span>
+						</p>
+						<button
+							type="button"
+							x-show="!e.respondeuEm"
+							x-on:click="marcarResposta(e)"
+							class="inline-flex items-center py-2 px-3 text-xs font-medium text-gray-900 bg-white rounded-btn ring-1 shadow-btn ring-gray-300 ring-inset hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-700"
+						>
+							Respondeu agora
+						</button>
+						<button type="button" x-on:click="remover(e)" class="py-2 px-2 text-xs text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">Remover</button>
+					</div>
+				</li>
+			</template>
+		</ul>
+	</section>
+
+	<p class="text-xs text-gray-500 dark:text-gray-400">
+		Os preços que os distribuidores mandarem não ficam nesta página: guarde-os com você. Aqui fica só quem respondeu e em quanto tempo.
+	</p>
+</div>

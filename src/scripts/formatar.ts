@@ -1,5 +1,9 @@
 // Funções de formatação usadas no servidor (Astro) e no navegador (Alpine).
 
+/** "Hoje", no protótipo: o dia e a hora da consulta ao PNCP (16/11/2026, 06:10). Sem isso, como os
+ *  editais abrem entre 17/11 e 03/12/2026, todos apareceriam como "já abriu". No Laravel: now(). */
+export const HOJE_PROTOTIPO = new Date("2026-11-16T06:10:00-03:00");
+
 const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const numero = new Intl.NumberFormat("pt-BR");
 
@@ -43,8 +47,9 @@ export function textoAbre(iso: string, hoje = new Date()) {
 	return `abre em ${d} dias`;
 }
 
-export function textoFaltam(iso: string) {
-	const d = diasAte(iso);
+/** Prazos: "faltam 2 dias", "falta 1 dia", "é hoje", "já passou". */
+export function textoFaltam(iso: string, hoje = new Date()) {
+	const d = diasAte(iso, hoje);
 	if (d < 0) return "já passou";
 	if (d === 0) return "é hoje";
 	if (d === 1) return "falta 1 dia";

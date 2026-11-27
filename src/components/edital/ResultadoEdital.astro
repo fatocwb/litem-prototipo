@@ -1,0 +1,39 @@
+---
+// Resultado do edital para a empresa: "✓ Compatível · Você pode disputar 8 de 10 itens · 7 ✓ · 1 ◐ · 1 ✗".
+// Origem: molde-ui section-heading-tailwind-01 (Flowind › dashboard › navigation › section-heading).
+// Adaptado:
+//   - no lugar dos botões do original, o selo do resultado (a mesma cor da aba na lista de editais) e a
+//     legenda (peça LegendaResultado), que aqui inclui o ✗ (não atende): na lista ele fica de fora;
+//   - título em <h2>, um pouco maior que o original (text-lg), porque é o resumo da página;
+//   - uma nota cinza embaixo (o motivo da Parcial, os itens que a empresa não vende);
+//   - sem a borda de baixo: o bloco seguinte já é um cartão.
+// Para o Laravel: resources/views/components/resultado-edital.blade.php.
+import LegendaResultado, { type ParteLegenda } from "@components/comum/LegendaResultado.astro";
+import { SELO, type Tom } from "@components/comum/tons";
+
+interface Props {
+	/** Selo da aba da triagem (Compatível, Revisão necessária, Parcial); vazio fora da triagem */
+	selo: { tom: Tom; icone: string; texto: string } | null;
+	titulo: string;
+	legenda: ParteLegenda[];
+	nota: string | null;
+}
+const { selo, titulo, legenda, nota } = Astro.props;
+---
+
+<!-- molde-ui: section-heading-tailwind-01 -->
+<div class="text-gray-900 dark:text-white">
+	<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+		{
+			selo && (
+				<span class={`inline-flex items-center gap-x-1 py-1 px-2 text-xs font-medium whitespace-nowrap rounded-badge ${SELO[selo.tom]}`}>
+					<span aria-hidden="true">{selo.icone}</span>
+					{selo.texto}
+				</span>
+			)
+		}
+		<h2 class="text-lg font-semibold text-gray-900 dark:text-white font-display">{titulo}</h2>
+		{legenda.length > 0 && <LegendaResultado legenda={legenda} class="text-sm text-gray-500 dark:text-gray-400" />}
+	</div>
+	{nota && <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{nota}</p>}
+</div>

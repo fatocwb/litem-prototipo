@@ -1,0 +1,41 @@
+---
+// Janela (modal) centralizada, com o texto e os botões lado a lado embaixo.
+// No LiTem: a pergunta do "Completar agora" e o aviso do "Analisar profundamente".
+// Origem: molde-ui modals-tailwind-01 (Flowind › dashboard › announcements › modals).
+// Adaptado:
+//   - abre e fecha pela expressão do Alpine que a página passa (aberto/fechar); Esc fecha (na página);
+//   - sem o círculo verde com ícone do original (cor só para resultado);
+//   - título por prop ou, quando muda conforme o clique, por uma expressão do Alpine (tituloX);
+//   - texto pelo <slot /> e botões pelo slot "botoes" (cada tela decide).
+// Para o Laravel: resources/views/components/modal.blade.php (o slot "botoes" vira {{ $botoes }}).
+interface Props {
+	aberto: string;
+	fechar: string;
+	titulo?: string;
+	/** Expressão do Alpine para o título (ex.: "pergunta?.texto") */
+	tituloX?: string;
+	id: string;
+}
+const { aberto, fechar, titulo = "", tituloX, id } = Astro.props;
+---
+
+<!-- molde-ui: modals-tailwind-01 -->
+<div class="relative z-50 text-gray-900 dark:text-white" aria-labelledby={`${id}-titulo`} role="dialog" aria-modal="true" x-show={aberto} x-cloak>
+	<div class="fixed inset-0 bg-gray-500/75 dark:bg-gray-900/80" aria-hidden="true" x-on:click={fechar}></div>
+
+	<div class="fixed inset-0 z-10 w-screen overflow-y-auto pointer-events-none">
+		<div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+			<div class="pointer-events-auto relative transform overflow-hidden rounded-card bg-white px-4 pt-5 pb-4 text-left shadow-modal transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6 dark:bg-gray-800">
+				<div class="text-center">
+					<h3 class="text-base font-semibold text-gray-900 dark:text-white font-display" id={`${id}-titulo`} x-text={tituloX}>{titulo}</h3>
+					<div class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+						<slot />
+					</div>
+				</div>
+				<div class="mt-5 sm:mt-6 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
+					<slot name="botoes" />
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

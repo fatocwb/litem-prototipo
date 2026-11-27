@@ -1,0 +1,47 @@
+---
+// Gaveta (painel que entra pela direita). No LiTem: a conferência de um item do edital.
+// Origem: molde-ui drawers-tailwind-02 (Flowind › dashboard › announcements › drawers).
+// Adaptado:
+//   - abre e fecha pela expressão do Alpine que a página passa (aberto/fechar), no lugar do
+//     x-data próprio; Esc fecha (na página);
+//   - largura de 384 para até 512 px (max-w-lg): a conferência tem texto do edital;
+//   - sem a imagem, os avatares e os botões do original: o conteúdo vem pelo <slot />;
+//   - o "X" de fechar fica dentro do painel, no topo (no original fica do lado de fora, sobre o fundo
+//     escuro, e some no celular);
+//   - sem animação, como o original (abre e fecha na hora).
+// Para o Laravel: resources/views/components/gaveta.blade.php (@props(['aberto', 'fechar', 'rotulo'])).
+interface Props {
+	/** Expressão do Alpine que diz se está aberta (ex.: "item !== null") */
+	aberto: string;
+	/** Expressão do Alpine que fecha (ex.: "item = null") */
+	fechar: string;
+	/** Nome para o leitor de tela */
+	rotulo: string;
+}
+const { aberto, fechar, rotulo } = Astro.props;
+---
+
+<!-- molde-ui: drawers-tailwind-02 -->
+<div class="relative z-40 text-gray-900 dark:text-white" role="dialog" aria-modal="true" aria-label={rotulo} x-show={aberto} x-cloak>
+	<div class="fixed inset-0 bg-gray-500/75 dark:bg-gray-900/80" aria-hidden="true" x-on:click={fechar}></div>
+
+	<div class="fixed inset-0 overflow-hidden pointer-events-none">
+		<div class="absolute inset-0 overflow-hidden">
+			<div class="fixed inset-y-0 right-0 flex max-w-full pl-10">
+				<div class="pointer-events-auto relative w-screen max-w-lg">
+					<div class="h-full overflow-y-auto bg-white p-6 shadow-modal sm:p-8 dark:bg-gray-800">
+						<div class="flex justify-end">
+							<button type="button" class="-m-2 rounded-btn p-2 text-gray-500 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-gray-400 dark:hover:text-white" x-on:click={fechar}>
+								<span class="sr-only">Fechar</span>
+								<svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+								</svg>
+							</button>
+						</div>
+						<slot />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

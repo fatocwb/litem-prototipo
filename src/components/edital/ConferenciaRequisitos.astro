@@ -1,0 +1,106 @@
+---
+// Conferência requisito a requisito: uma linha por requisito (ou por achado da análise profunda),
+// com o resultado (ícone + texto), o que o edital pede, o que a empresa oferece e o trecho do edital.
+// Peça própria (uma das três autorizadas nas Decisões do projeto), feita a partir do
+// molde-ui description-lists-tailwind-03 (Flowind › dashboard › data › description-lists):
+// mesma lista de linhas com rótulo à esquerda e texto à direita, separadas por linha fina.
+// Adaptado:
+//   - à esquerda, o resultado (✓ Atende, ⚠ Confirme, ✗ Não atende) no lugar do rótulo;
+//   - à direita, o nome do requisito, "pede: … · seu produto: …" e, quando houver, "por que importa"
+//     e "o que fazer" (achados da análise profunda);
+//   - "ver trecho" (no lugar do botão "Update") abre e fecha o trecho do edital e a fonte
+//     ("Anexo A, item 4.4"); quando não há trecho, a fonte aparece direto;
+//   - requisito em ⚠ traz o botão "Completar agora", que abre a pergunta (modal) da página;
+//   - coluna do resultado com largura fixa (120 px) e o resto para o texto, em qualquer tela: serve
+//     na gaveta estreita e no cartão largo (o original usa 1/3 + 2/3 a partir de 640 px).
+// Interação (Alpine): "ver trecho" usa um x-data pequeno em cada linha; "Completar agora" chama
+// perguntar(id, pergunta) e lê respostas[id], do x-data da página (detalheEdital, em src/scripts/app.js).
+// Para o Laravel: resources/views/components/conferencia-requisitos.blade.php (@props(['linhas'])).
+import { ICONE, type Tom } from "@components/comum/tons";
+
+export interface LinhaConferencia {
+	/** Identificador único na página (para a resposta do "Completar agora") */
+	id: string;
+	tom: Tom;
+	icone: string;
+	/** "Atende", "Confirme", "Não atende", "Atenção" */
+	resultado: string;
+	/** Marca pequena ao lado do resultado ("Prioridade") */
+	marca?: string | null;
+	/** "Memória RAM" ou o assunto do achado */
+	nome: string;
+	/** "pede: no mínimo 16 GB · seu produto: 16 GB" */
+	detalhe?: string | null;
+	/** Texto mais longo ("por que importa") */
+	texto?: string | null;
+	/** "O que fazer" (achados) */
+	fazer?: string | null;
+	trecho?: string | null;
+	fonte?: string | null;
+	/** Pergunta do "Completar agora" (só requisito em ⚠) */
+	pergunta?: string | null;
+}
+interface Props {
+	linhas: LinhaConferencia[];
+}
+const { linhas } = Astro.props;
+---
+
+<!-- peça própria: conferência requisito a requisito, a partir de molde-ui description-lists-tailwind-03 -->
+<dl class="divide-y divide-gray-100 border-t border-gray-100 text-gray-900 dark:divide-gray-700 dark:border-gray-700 dark:text-white">
+	{
+		linhas.map((l) => (
+			<div class="py-4 grid grid-cols-[7.5rem_1fr] gap-x-4" x-data="{ trecho: false }">
+				<dt class="text-sm/6 font-medium text-gray-900 dark:text-white">
+					<span class={ICONE[l.tom]} aria-hidden="true">
+						{l.icone}
+					</span>{" "}
+					{l.resultado}
+					{l.marca && <span class="block text-xs font-medium text-gray-500 dark:text-gray-400">{l.marca}</span>}
+				</dt>
+				<dd class="text-sm/6 text-gray-700 dark:text-gray-200">
+					<p class="font-medium text-gray-900 dark:text-white">{l.nome}</p>
+					{l.detalhe && <p class="text-gray-500 dark:text-gray-400">{l.detalhe}</p>}
+					{l.texto && <p class="mt-1">{l.texto}</p>}
+					{l.fazer && (
+						<p class="mt-2">
+							<span class="font-medium text-gray-900 dark:text-white">O que fazer: </span>
+							{l.fazer}
+						</p>
+					)}
+
+					{l.trecho ? (
+						<>
+							<button type="button" class="mt-1 text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click="trecho = !trecho" x-bind:aria-expanded="trecho ? 'true' : 'false'">
+								<span x-text="trecho ? 'esconder trecho' : 'ver trecho'">ver trecho</span>
+							</button>
+							<figure class="mt-2 rounded-input bg-gray-50 p-3 dark:bg-gray-700/40" x-show="trecho" x-cloak>
+								<blockquote class="text-xs/5 text-gray-700 dark:text-gray-200">“{l.trecho}”</blockquote>
+								{l.fonte && <figcaption class="mt-1 text-xs text-gray-500 dark:text-gray-400">{l.fonte}</figcaption>}
+							</figure>
+						</>
+					) : (
+						l.fonte && <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Onde está: {l.fonte}</p>
+					)}
+
+					{l.pergunta && (
+						<div class="mt-2">
+							<button
+								type="button"
+								class="inline-flex py-2 px-3 text-xs font-medium text-white bg-primary-500 hover:bg-primary-400 rounded-btn shadow-btn"
+								data-pergunta={l.pergunta}
+								x-show={`!respostas['${l.id}']`}
+								x-on:click={`perguntar('${l.id}', $el.dataset.pergunta)`}
+							>
+								Completar agora
+							</button>
+							<p class="text-xs text-gray-500 dark:text-gray-400" x-show={`respostas['${l.id}']`} x-cloak>
+								Você respondeu: <span class="font-medium text-gray-900 dark:text-white" x-text={`respostas['${l.id}']`} />
+							</p>
+						</div>
+					)}
+				</dd>
+			</div>
+		))
+	}
+</dl>

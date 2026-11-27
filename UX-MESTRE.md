@@ -16,10 +16,14 @@ Formato: **Decisão** · por quê · onde · data · status
 
 ## v2 · Tela Editais (27/11/2026, regras de montagem do PEDIDO de 27/11)
 
+- **Cores de status só para o resultado; primary só para ação e navegação** · texto da regra 5 acertado na revisão da Tela 1: aba marcada, "Próxima", "Ver Brasil inteiro" e o desenho do estado vazio ficam no primary; success, warning, danger e info, só no resultado · todas as telas · 27/11/2026 · em teste
 - **Rotular a exceção, não o padrão** · edital novo ganha um ponto (primary); já aberto não ganha nada; só a análise profunda feita ganha um ícone (lupa cinza) · linha de edital · 27/11/2026 · em teste
+- **"↻ atualizado" em cinza escuro, não em laranja** · é uma marca, não um status; o laranja fica só no ⚠ (na aba Revisão eram dois laranjas) · linha de edital · 27/11/2026 · em teste
+- **Editais Gerais: TI primeiro, depois os outros setores, cada grupo por abertura** · decisão de 07/11 do projeto; a primeira página deixava de mostrar só linhas cinza · página Editais · 27/11/2026 · em teste
 - **O ponto de "novo" só nos editais da triagem** (Compatíveis, Revisão, Parcial) · edital sem itens seus ou fora do nicho não pede atenção; com o ponto, a aba Editais Gerais ficaria cheia de pontos · linha de edital · 27/11/2026 · em teste
 - **Na lista, só os valores, sem rótulos** (órgão · cidade/UF · plataforma, em cinza) · rótulo repetido em cada linha era o que aglomerava a v1; os rótulos aparecem uma vez, no detalhe · linha de edital · 27/11/2026 · em teste
-- **Um selo por linha, o resultado, sempre com ícone + texto** ("✓ 9 de 10 itens são seus") e a legenda embaixo ("8 ✓ · 1 ◐") · o índigo do destaque e o azul do Parcial são vizinhos; "novo" e "↻ atualizado" são marcas pequenas, não selos · linha de edital · 27/11/2026 · em teste
+- **Um selo por linha, o resultado, sempre com ícone + texto** ("✓ 9 de 10 itens são seus") e a legenda embaixo ("8 ✓ · 1 ◐") · o índigo do destaque e o azul do Parcial são vizinhos; "novo" e "↻ atualizado" são marcas pequenas, não selos · linha de edital · 27/11/2026 · **texto substituído na revisão da Tela 1 (27/11/2026)**: "seus" contava o ✗ junto (ver abaixo)
+- **"Você pode disputar 8 de 10 itens": seus = ✓ + ◐ + ⚠; o ✗ (não atende) sai da conta e da legenda da lista** · "seu" é o que a empresa pode disputar; o ⚠ conta enquanto falta completar; o ✗ aparece só no detalhe do edital · linha de edital e detalhe · 27/11/2026 · em teste
 - **Ícone da Parcial: ◔** · a regra pedia ícone + texto e a Parcial não tinha ícone; ◐ já é "mesmo tipo" · selo e legenda · 27/11/2026 · em teste
 - **Cor só para resultado; cartão sem borda colorida; aviso de protótipo uma vez só, no topo** · a cor volta a significar alguma coisa · página Editais · 27/11/2026 · em teste
 - **Valor e data alinhados à direita, valor sempre completo (R$ 16.547.675,80)** · o mesmo formato em todas as linhas deixa comparar de olho; "mi" e "mil" misturados não alinham · linha de edital · 27/11/2026 · em teste
@@ -27,6 +31,22 @@ Formato: **Decisão** · por quê · onde · data · status
 - **A frase que explica a aba fica na mesma linha do filtro** (frase à esquerda, região à direita) · substitui o "?" da v1 sem criar mais uma faixa na tela · página Editais · 27/11/2026 · em teste
 - **Linha lado a lado só a partir de 1280 px; abaixo disso, resultado e valor descem para baixo do texto** · com o menu lateral, em 1024 px o objeto quebrava em 3 linhas · linha de edital · 27/11/2026 · em teste
 - **A aba fica no endereço (#revisao)** · mesma decisão da página do edital na v1: dá para mandar o link direto · página Editais · 27/11/2026 · em teste
+
+## v2 · Tela Detalhe do edital (27/11/2026, PEDIDO de 27/11, blocos 1 a 7)
+
+- **Todo edital da lista tem página; sem itens baixados, a página diz isso e aponta para o PNCP** · nenhuma linha leva a "página não encontrada"; os rótulos ("Modo da disputa", "Forma da disputa") aparecem uma vez, aqui · página do edital · 27/11/2026 · em teste
+- **Ordem fixa: título → aviso → resultado → dados da disputa → itens** · o resultado ("Você pode disputar 16 de 92 itens") vem antes dos dados, porque é o que decide se vale abrir o resto · página do edital · 27/11/2026 · em teste
+- **No detalhe, a legenda mostra o ✗** ("3 ✓ · 2 ⚠ · 1 ✗") e uma nota cinza com os itens que a empresa não vende · na lista o ✗ fica de fora (DECISÃO de 27/11) · resultado · 27/11/2026 · em teste
+- **Cada modo e forma de disputa com uma frase de explicação embaixo** ("Cada item tem o seu vencedor") · o fornecedor iniciante não sabe o que é "aberto e fechado" · dados da disputa · 27/11/2026 · em teste
+- **Prazo de esclarecimento nos dados da disputa, com "faltam X dias"** (só quando a análise traz) · mantém a decisão da v1: é o prazo que mais se esquece · dados da disputa · 27/11/2026 · em teste
+- **Itens que a empresa não vende, fora de lote, recolhidos no fim ("+ 76 itens que você não vende")**; os de lote ficam no lote, porque atrapalham · a tabela abre com o que importa · itens · 27/11/2026 · em teste
+- **Lote com uma linha cinza em cima: "Lote 2 · obriga a fornecer os itens 3 a 5 juntos · você não vende o item 5"** · o motivo da Parcial aparece onde está o problema · itens · 27/11/2026 · em teste
+- **Conferência numa gaveta à direita, um requisito por linha: "✓ Atende · Memória RAM · pede: no mínimo 16 GB · seu produto: 16 GB"**, com "ver trecho" (o texto do edital e a fonte) · a tabela continua à vista atrás; o trecho fica a um clique · gaveta · 27/11/2026 · em teste
+- **Requisito em ⚠ com "Completar agora": uma pergunta de sim ou não ("Você consegue garantia de mais de 36 meses para o MN‑24?")** · a resposta vale para os próximos editais; no protótipo, só até recarregar · gaveta · 27/11/2026 · em teste
+- **"Analisar profundamente" num edital sem análise abre um aviso com o link para o exemplo de Barra do Garças**; com análise feita, o botão vira "Ver análise profunda" · mostra o valor da função sem fingir que ela roda · título · 27/11/2026 · em teste
+- **Barra do Garças: as partes do caso analisado à mão viram abas (Itens · Resumo · Pontos de atenção · Pedidos de cotação · Controle de respostas)**, abrindo em Itens, como os outros editais · a página tem a mesma forma para todo edital; a análise é a parte a mais · página do edital · 27/11/2026 · em teste
+- **Pontos de atenção na mesma peça da conferência: "⚠ Atenção / Prioridade", o assunto, por que importa e "O que fazer:"** · uma peça só para "o que o edital pede e como você está" · Pontos de atenção · 27/11/2026 · em teste
+- **Gaveta e janela sem animação, como no catálogo** · abrem e fecham na hora; menos coisa para dar errado · gaveta e janela · 27/11/2026 · em teste
 
 ## Página do edital (16/11/2026, a partir da planilha de Barra do Garças)
 
