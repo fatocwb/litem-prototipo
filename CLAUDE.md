@@ -34,8 +34,13 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
    - interação **só com Alpine.js**;
    - endereços: `/editais`, `/editais/[id]`, `/catalogo`;
    - componentes em **HTML simples (Tailwind + Alpine)**, fáceis de passar para Blade (ver "Do Astro para o Blade").
-7. **`conversa-claude.md`** (na raiz) é a conversa com o Claude do projeto: ele escreve o briefing de
-   cada etapa; ao terminar a etapa, escrever lá uma mensagem **FEITO**, fazer commit e push.
+7. **`conversa-claude.md`** (na raiz) é a conversa com o Claude do projeto: ele escreve o PEDIDO
+   (briefing) de cada etapa; ao terminar a etapa, escrever lá uma mensagem **FEITO**, fazer commit e push.
+   Regras do arquivo: só acrescentar no fim, nunca apagar nem reescrever a mensagem do outro;
+   `git pull` antes de escrever, commit + push depois; cabeçalho `### DD/MM · Claude Code → Projeto · TIPO`
+   (PEDIDO · PERGUNTA · FEITO · DECISÃO); marcar ✓ nas "Pendências abertas" quando resolver.
+   Decisão fechada de código sai de lá e vem para este CLAUDE.md (as de produto vão para
+   "Decisões do projeto", no projeto do Claude).
 8. **O que deu certo na tela vai para o `UX-MESTRE.md`** (decisão + motivo; nunca apagar: marcar
    "substituída" e dizer por quê).
 9. **Sem dados sensíveis na página** (o link pode ser público): preços de distribuidores não entram aqui.
