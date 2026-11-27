@@ -14,5 +14,8 @@ export default defineConfig({
 
 	vite: {
 		plugins: [tailwindcss()],
+		// Prepara o Alpine e o ApexCharts já ao ligar o "npm run dev". Sem isto o Vite só os descobre
+		// ao abrir a página e invalida o que já carregou (erros 504 "Outdated Optimize Dep" no console).
+		optimizeDeps: { include: ["alpinejs", "apexcharts"] },
 	},
 });

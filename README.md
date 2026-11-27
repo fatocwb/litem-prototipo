@@ -3,7 +3,9 @@
 Protótipo do **LiTem**: licitações conferidas item a item.
 Só front-end (Astro + Tailwind 4 + Alpine.js), sem backend. Os dados vêm de editais reais, analisados à parte.
 
-Primeira tela: o **Pregão Eletrônico SRP 30/2026 de Barra do Garças-MT** (92 itens), com resumo, pontos de atenção, itens com filtros, pedidos de cotação prontos e controle de respostas.
+- **Branch `v2`**: as telas refeitas com o **Molde UI** (tema Artemis, claro e escuro). É a maquete das
+  telas do app que será feito em Laravel + Blade. Andamento: `conversa-claude.md`.
+- **Branch `main`**: a v1 (Flex UI), guardada como backup.
 
 ```bash
 npm install

@@ -1,47 +1,111 @@
-# CLAUDE.md · LiTem protótipo
+# CLAUDE.md · LiTem protótipo (branch v2)
 
 Instruções para o Claude (e para quem mais mexer neste repositório).
 
 ## O que é
 
-Protótipo navegável do **LiTem** (Licitações conferidas item a item; antes chamado de TItem).
-Só front-end, sem backend: serve para mostrar a ideia a fornecedores e testar o que funciona na tela.
-Tem as 18 telas do wireframe do Miro (16/11/2026): Geral com 4 abas, edital (Compatível, Revisão, Parcial, Análise profunda), Meu Catálogo, catálogo por família, importar catálogo, primeiro acesso, configurações e as prévias V1.1/V2.
-O edital de **Barra do Garças-MT (PE SRP 30/2026)** é o caso analisado à mão (antes era uma planilha), com resumo, pontos de atenção, itens e pedidos de cotação.
+Protótipo navegável do **LiTem** (licitações conferidas item a item), um SaaS para o *fornecedor*
+(a empresa que vende ao governo; *distribuidor* = quem vende ao fornecedor).
 
-- **Quem é quem:** *fornecedor* = cliente do LiTem, a empresa que vende ao governo. *Distribuidor* = quem vende ao fornecedor.
+- **Branch `v2`** (esta): as telas refeitas do zero com o **Molde UI**, porque o visual da v1 ficou
+  aglomerado. A v2 é só a **maquete das telas**: o app de verdade será feito depois em **Laravel + Blade**.
+- **Branch `main`**: a v1 (Flex UI), intacta, como backup. Não mexer nela.
 - O dono do projeto é iniciante (HTML, CSS, JS, PHP). Explique de forma simples e comente o código em português.
 
 ## Regras
 
-1. **Nunca construir nada no repositório das UIs** (`fatocwb/shuffle-dashboard-uis`). Lá ficam os códigos fixos da Shuffle (Flex UI, Artemis...). Daqui só se **copia** o componente para este projeto.
-2. **Componentes de UI:** consultar primeiro `catalogo-flex-ui.md` / `catalogo-flex-ui.json` (na raiz do repositório das UIs), que têm o resumo e o link de cada componente. Abrir o código só do componente escolhido.
-3. **Uma linguagem visual por tela:** a Flex UI é a base. Outra UI (ex.: Artemis) só para o que a Flex não tiver, e nunca misturada na mesma tela.
-4. **Dados separados do visual:** cada edital é um arquivo `.json` em `src/data/editais/`. Para mostrar outro edital, cria-se outro `.json` no mesmo formato (tipo `Edital` em `src/data/editais.ts`). Nada de texto do edital escrito direto nos componentes.
-5. **Sem dados sensíveis na página:** o link é público. Preços que os distribuidores responderem não entram aqui.
-6. **O que deu certo na tela vai para `UX-MESTRE.md`** (decisões de UX com o motivo).
-7. Orçamento mínimo: nada de serviço pago. Hospedagem: Cloudflare Workers com arquivos estáticos (grátis), configurado no `wrangler.jsonc` (não apagar).
+1. **A pasta `../shuffle-dashboard-uis` é SÓ LEITURA.** Lá ficam o Molde UI, a Flowind, os catálogos e o
+   tema. Daqui só se **lê e copia** para este projeto; nunca editar, criar, apagar, rodar script, `npm`
+   ou `git` de escrita lá. Isso é garantido em `.claude/settings.json` (ver "Proteção" abaixo).
+   Atualizar a cópia local de lá (`git pull`) é com o Fábio.
+2. **Trabalhar na branch `v2`.** A `main` fica intacta como backup.
+3. **Base técnica:** Astro mínimo + Tailwind 4 + tema `src/styles/temas/artemis.css` (cópia do Molde UI)
+   + Alpine.js + ApexCharts + troca claro/escuro.
+4. **Manter:** `src/data/` (editais reais e catálogo de exemplo), `ferramentas/`, `docs/` e as lições
+   do `UX-MESTRE.md`.
+5. **Componentes só do catálogo.** Escolher pelo `catalogo-molde-ui.md` ou pelo `catalogo-flowind.md`
+   (na raiz de `../shuffle-dashboard-uis`), abrir o código só do escolhido, copiar para cá com um
+   comentário de origem `<!-- molde-ui: ID -->` e seguir o `padrao-artemis.md`
+   (`../shuffle-dashboard-uis/.claude/skills/harmonizar-artemis/padrao-artemis.md`).
+   **Não criar componente novo sem avisar o Fábio antes.** Se o catálogo não tiver a peça, perguntar.
+6. **Preparado para o Laravel** (não instalar o Laravel agora):
+   - componentes **só exibem dados** (recebem por props; nada de cálculo, filtro ou regra de negócio dentro);
+   - dados de exemplo em **JSON no formato das tabelas futuras** (ver "Dados");
+   - interação **só com Alpine.js**;
+   - endereços: `/editais`, `/editais/[id]`, `/catalogo`;
+   - componentes em **HTML simples (Tailwind + Alpine)**, fáceis de passar para Blade (ver "Do Astro para o Blade").
+7. **`conversa-claude.md`** (na raiz) é a conversa com o Claude do projeto: ele escreve o briefing de
+   cada etapa; ao terminar a etapa, escrever lá uma mensagem **FEITO**, fazer commit e push.
+8. **O que deu certo na tela vai para o `UX-MESTRE.md`** (decisão + motivo; nunca apagar: marcar
+   "substituída" e dizer por quê).
+9. **Sem dados sensíveis na página** (o link pode ser público): preços de distribuidores não entram aqui.
+10. **Orçamento mínimo:** nada de serviço pago. Hospedagem: Cloudflare Workers com arquivos estáticos,
+    configurado no `wrangler.jsonc` (não apagar).
 
-## Componentes da Flex UI já usados
+## Convenções do Molde UI (resumo)
 
-| Peça do LiTem | Componente da Flex UI | Onde |
+- **Tokens, nunca cor fixa:** `primary-*` (destaque), `gray-*` (neutro do tema), `success/warning/danger/info-*`,
+  `rounded-btn/-input/-card/-badge`, `shadow-card/-popover/-modal`, `font-display`.
+  Não trocar por `indigo-500`, `rounded-md` etc.: é o que permite trocar a "roupa" num arquivo só.
+- **Composição (padrão Artemis):** botão médio `py-2 px-4 text-sm font-medium`; pequeno `py-2 px-3 text-xs font-medium`;
+  campo `py-2 px-3 text-sm`; cartão `p-6`; título de página `text-2xl font-bold`; leitura e células `text-sm`;
+  metadados `text-xs`; selo `py-1 px-2 text-xs font-medium rounded-badge`; item de menu `py-3 text-sm font-medium`.
+- **Escuro por classe** (`<html class="dark">`), o claro é o padrão. Todo componente do catálogo já traz o `dark:`.
+- **Gráficos (ApexCharts):** séries nesta ordem: 1ª `#6366f1` (vira o primary), 2ª rosa `#ec4899`, 3ª ciano `#0891b2`.
+  Verde, laranja, vermelho e azul são cores de status, não de série. No `<script>` do componente:
+  `import ApexCharts from "apexcharts";`. Para redesenhar ao trocar o tema, ouvir o evento
+  `window` `tema-trocado` (disparado pelo botão claro/escuro em `src/scripts/app.js`).
+- **Imagens do catálogo:** copiar a pasta da origem (`core-assets/artemis-assets/` etc.) para `public/`
+  e usar caminho absoluto (`/artemis-assets/...`).
+
+## Componentes do catálogo já usados
+
+| Peça do LiTem | Componente (ID no catálogo) | Onde |
 |---|---|---|
-| Menu lateral e topo no celular | dashboard › navigation › vertical-02 | `components/app/Sidebar.astro`, `layouts/AppLayout.astro` |
-| Título com breadcrumb e botões | dashboard › navigation › page-heading-02 | `components/edital/Cabecalho.astro`, `pages/index.astro` |
-| Abas | dashboard › navigation › section-heading-05 | `pages/editais/[slug].astro` |
-| Cartões de números | dashboard › stats › stats-04 | `Cabecalho.astro` (disputa), `AbaResumo.astro` |
-| Aviso amarelo | dashboard › announcements › alerts-01 | `Cabecalho.astro` (prazo de esclarecimento) |
-| Tabela (cabeçalho, linhas, valores em indigo) | dashboard › data › tables-03 | `AbaItens.astro` |
+| Moldura: menu lateral e topo no celular | `vertical-artemis-02` (Molde UI › dashboard › navigation › vertical) | `src/components/moldura/Moldura.astro` |
+| Botão claro/escuro | `navbar-flowbite-01`, só o `#theme-toggle` (Flowind › dashboard › navigation › navbar) | dentro da moldura, ao lado do logo |
+| Tema | `temas/artemis.css` | `src/styles/temas/artemis.css` |
 
-Ícones copiados da Flex ficam em `components/app/icones-flex.ts`. Abrir/fechar (menu no celular) é feito com Alpine.js.
-Convenções da Flex seguidas: cinzas `gray`, destaque `indigo` (botão principal `bg-indigo-500 hover:bg-indigo-600`), cartões `bg-white border border-gray-100 rounded-md shadow-sm`, fonte padrão do Tailwind. O modo escuro (`dark:`) já está ligado no CSS, mas o protótipo ainda é só claro.
+O que foi adaptado em cada um está no comentário do topo do arquivo.
 
-## Dados de demonstração
+## Dados
 
-- Os editais da tela Geral são **reais** (API do PNCP, Centro-Oeste, consulta de 16/11/2026), guardados em `ferramentas/pncp/`.
-- A conferência é **simulada**: `ferramentas/gerar_demo.py` descobre o tipo de cada item e compara com o catálogo de exemplo (marca fictícia **TesteTech**), usando só o resumo do PNCP. O LiTem de verdade lê o Termo de Referência.
-- Para atualizar: baixar listas e itens novos do PNCP para `ferramentas/pncp/` e rodar `python3 ferramentas/gerar_demo.py`. Ele regrava `src/data/geral.json`, `src/data/catalogo-exemplo.json`, os `src/data/editais/pncp-*.json` e acrescenta a conferência em Barra do Garças.
-- Caso fictício (com faixa "Exemplo fictício"): só `exemplo-lote`, para mostrar a aba Parcial.
+- **Já existentes (manter):** os editais da v1 são **reais** (API do PNCP, Centro-Oeste, consulta de
+  16/11/2026, guardados em `ferramentas/pncp/`). A conferência é **simulada** (`ferramentas/gerar_demo.py`,
+  catálogo de exemplo com a marca fictícia **TesteTech**). `gerar_demo.py` regrava `src/data/geral.json`,
+  `src/data/catalogo-exemplo.json` e os `src/data/editais/pncp-*.json`. Barra do Garças-MT (PE SRP 30/2026)
+  é o caso analisado à mão; `exemplo-lote` é fictício (faixa "Exemplo fictício").
+- **Para as telas da v2:** os dados que as telas mostram ficam em JSON **no formato das tabelas futuras do
+  Laravel**: `src/data/tabelas/<tabela>.json`, cada arquivo = uma lista de linhas, com `id`, colunas em
+  `snake_case` e chaves estrangeiras `<tabela>_id` (como o Eloquent vai devolver). A página lê o JSON e
+  passa para os componentes por props; o componente não sabe de onde veio o dado.
+
+## Do Astro para o Blade
+
+| Astro | Blade |
+|---|---|
+| `src/layouts/App.astro` | `resources/views/layouts/app.blade.php` |
+| `src/components/<pasta>/X.astro` | `resources/views/components/x.blade.php` (`<x-x />`) |
+| props (`const { edital } = Astro.props`) | `@props(['edital'])` |
+| `{edital.objeto}` | `{{ $edital->objeto }}` |
+| `{lista.map((i) => (...))}` | `@foreach ($lista as $i) ... @endforeach` |
+| `{cond && (...)}` | `@if ($cond) ... @endif` |
+| `<slot />` | `{{ $slot }}` |
+| item marcado do menu (`ativo`) | `request()->is('editais*')` |
+| `src/scripts/app.js` | `resources/js/app.js` (o mesmo Alpine) |
+| `src/styles/global.css` + `temas/` | `resources/css/app.css` + `resources/css/temas/` |
+| `src/data/tabelas/*.json` | tabelas do banco (migrations + seeders) |
+
+Por isso: atributos do Alpine **por extenso** (`x-on:click`, `x-bind:class`; o Blade confunde `@click` e
+`:class`), nada de componentes de framework (React/Vue), nada de JavaScript além do Alpine.
+
+## Proteção da pasta do Molde UI
+
+- `.claude/settings.json`: permite **ler** `../shuffle-dashboard-uis` e **nega** Edit/Write lá.
+- `.claude/hooks/proteger-shuffle.mjs`: porteiro que roda antes de cada Bash/PowerShell/Edit/Write e barra
+  comandos que gravariam lá (`>`, `rm`, `mv`, `cp` para lá, `sed -i`, `git` de escrita, `npm`, `node`...).
+  Ler (`cat`, `grep`, `git log`) e copiar de lá para cá continuam liberados.
+- Teste: `node .claude/hooks/testar-proteger-shuffle.mjs` (39 casos).
 
 ## Como rodar
 
@@ -55,26 +119,25 @@ npm run build    # gera a pasta dist/ (é o que o Cloudflare publica, via wrangl
 
 ```txt
 src/
-  data/editais/*.json        um arquivo por edital (os dados)
-  data/editais.ts            junta os .json e define o formato (tipo Edital)
-  layouts/AppLayout.astro    casca: menu lateral + topo + conteúdo
-  components/app/            peças gerais (menu lateral, selo "do seu ramo")
-  components/edital/         as 5 abas do edital + o cabeçalho
-  pages/index.astro          Geral (abas da triagem)
-  pages/editais/[slug].astro uma página por edital (aba Conferência + as abas do caso completo)
-  pages/catalogo/            Meu Catálogo, família e importar
-  pages/*.astro              primeiro acesso, configurações e as prévias (mercado, propostas, documentos)
-  components/comum/          título, passos e tela "Em breve"
-  components/geral/          cartão de edital da tela Geral
-  scripts/app.ts             JavaScript do navegador (Alpine.js): abas, filtros, pedidos de cotação, controle
-  scripts/formatar.ts        dinheiro, datas e "faltam X dias"
-  styles/global.css          Tailwind 4 + cores da marca (@theme)
+  layouts/App.astro              casca: <head>, tema, fonte DM Sans, Alpine e a moldura
+  components/moldura/Moldura.astro  menu lateral (vertical-artemis-02) + botão claro/escuro
+  pages/index.astro              página inicial (por enquanto só a moldura)
+  scripts/app.js                 Alpine.js e a troca de tema (= resources/js/app.js do Laravel)
+  scripts/formatar.ts            dinheiro, datas e "faltam X dias" (da v1)
+  styles/global.css              Tailwind 4 + tema + modo escuro por classe
+  styles/temas/artemis.css       tema do Molde UI (cópia, não editar aqui sem motivo)
+  data/                          editais reais, catálogo de exemplo e loaders da v1 (manter)
+ferramentas/                     scripts que geram os dados de demonstração (PNCP)
+docs/                            wireframe do Miro (PDF e SVG)
+.claude/                         permissões, porteiro do Molde UI e configuração do navegador
 ```
 
 ## Tecnologia
 
-- Astro 6 (veio do starter kit `fatocwb/backup-starter-kit`, sem Decap, blog, LESS e Netlify).
-- Tailwind CSS 4 (`@tailwindcss/vite`). Classes do Tailwind 3 que mudaram: `shadow-sm`→`shadow-xs`, `shadow`→`shadow-sm`, `rounded`→`rounded-sm`, `outline-none`→`outline-hidden`, `bg-opacity-50`→`bg-black/50`; a borda padrão agora é `currentColor`. Ferramenta: `npx @tailwindcss/upgrade`.
-- Alpine.js para a interação (a Flex UI também usa). Atributos escritos por extenso (`x-on:click`, `x-bind:class`).
+- Astro 6, Tailwind CSS 4 (`@tailwindcss/vite`), Alpine.js 3, ApexCharts.
 - O `vite` fica fixo na versão 7 no `package.json`: sem isso o `@tailwindcss/vite` baixa o Vite 8 e o build quebra.
-- `localStorage` só para conveniências do navegador (seus dados no pedido, controle de respostas), sempre com `try/catch`.
+- `astro.config.mjs` › `optimizeDeps.include`: prepara Alpine e ApexCharts ao ligar o `npm run dev`
+  (sem isso aparecem erros 504 "Outdated Optimize Dep" no console na primeira visita).
+- Tailwind 3 → 4 (se copiar algo antigo): `shadow-sm`→`shadow-xs`, `shadow`→`shadow-sm`, `rounded`→`rounded-sm`,
+  `outline-none`→`outline-hidden`. Os componentes do catálogo já estão em Tailwind 4.
+- `localStorage` só para conveniências do navegador (ex.: tema escolhido), sempre com `try/catch`.

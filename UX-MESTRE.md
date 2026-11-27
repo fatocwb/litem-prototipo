@@ -7,8 +7,12 @@ Formato: **Decisão** · por quê · onde · data · status
 
 ## Visual geral
 
-- **Base visual: Flex UI (Shuffle), modo claro** · uma linguagem só em todas as telas; cinzas gray, destaque indigo, cartões brancos sobre faixa cinza · todo o protótipo · 16/11/2026 · em teste
-- **Menu lateral fixo no computador (a partir de 1280 px) e gaveta no celular** · padrão da Flex (vertical-02) · menu lateral · 16/11/2026 · em teste
+- **Base visual: Flex UI (Shuffle), modo claro** · uma linguagem só em todas as telas; cinzas gray, destaque indigo, cartões brancos sobre faixa cinza · todo o protótipo · 16/11/2026 · **substituída na v2 (27/11/2026)**: o visual ficou aglomerado; a v2 usa o Molde UI com o tema Artemis (ver abaixo)
+- **Menu lateral fixo no computador (a partir de 1280 px) e gaveta no celular** · padrão da Flex (vertical-02) · menu lateral · 16/11/2026 · **substituída na v2 (27/11/2026)**: menu do Artemis, fixo a partir de 1024 px
+- **v2: Molde UI com o tema Artemis, claro e escuro** · uma UI só, com tokens (a "roupa" troca num arquivo); DM Sans, indigo #382CDD, cinza azulado, raio 4px; escuro como opção, claro como padrão · todo o protótipo · 27/11/2026 · em teste
+- **v2: menu lateral claro do Artemis (vertical-artemis-02), fixo a partir de 1024 px, gaveta no celular** · menu limpo, item marcado em destaque sólido; Esc ou clique fora fecha a gaveta · moldura · 27/11/2026 · em teste
+- **v2: menu com duas seções, "Principal" (Editais, Meu Catálogo) e "Em breve" (Inteligência de Mercado V1.1, Minhas Propostas V2, Documentos V2), e Configurações embaixo** · mantém a decisão de mostrar para onde o produto vai, mas separa o que já funciona do que ainda não existe (os itens "Em breve" não são links) · moldura · 27/11/2026 · em teste
+- **v2: botão claro/escuro ao lado do logo, escolha lembrada no navegador** · fica no mesmo lugar no computador e na gaveta do celular; a página não "pisca" ao abrir no escuro · moldura · 27/11/2026 · em teste
 
 ## Página do edital (16/11/2026, a partir da planilha de Barra do Garças)
 

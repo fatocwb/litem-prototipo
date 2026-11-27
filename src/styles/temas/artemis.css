@@ -1,0 +1,123 @@
+/* molde-ui: temas/artemis.css — copiado de fatocwb/shuffle-dashboard-uis em 27/11/2026, sem mudanças.
+ * Para atualizar: copie de novo o arquivo de lá (nunca edite lá). Para o Laravel: resources/css/temas/artemis.css. */
+/* fonte: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap */
+/*
+ * Molde UI — tema "Artemis" (padrão)
+ *
+ * Paleta, fonte, raios e sombra do Artemis UI, com os ajustes de contraste da avaliação
+ * (relatorios/avaliacao-artemis.md). A linha "fonte:" acima é lida pelo editor; no projeto,
+ * coloque o mesmo link no <head> do layout.
+ *
+ * Uso no projeto (Astro + Vite):   @import "tailwindcss";
+ *                                   @import "./temas/artemis.css";
+ *                                   @custom-variant dark (&:where(.dark, .dark *));
+ */
+@theme static {
+  /* ── Cor primária (indigo do Artemis) ────────────────────────────────────── */
+  --color-primary-50: #ebeafc;
+  --color-primary-100: #d7d5f8;
+  --color-primary-200: #afabf1;
+  --color-primary-300: #8880eb;
+  --color-primary-400: #6056e4;
+  --color-primary-500: #382cdd;
+  --color-primary-600: #2d23b1;
+  --color-primary-700: #221a85;
+  --color-primary-800: #161258;
+  --color-primary-900: #0b092c;
+  --color-primary-950: #060518;
+  /* série principal dos gráficos no modo escuro: o primary-500 some no fundo escuro (1,6:1).
+     Validado (guia de visualização de dados): faixa de luminosidade, contraste ≥ 3:1 no
+     gray-800 e separação para daltonismo com a 2ª série (rosa #ec4899). */
+  --color-chart-primary-dark: #8079e9;
+
+  /* ── Neutro: cinza azulado do Artemis (fundo da página = gray-50) ────────── */
+  --color-gray-50: #f1f5fb;
+  --color-gray-100: #e1e4e8;
+  --color-gray-200: #c2c9d2;
+  --color-gray-300: #a4afbb;
+  --color-gray-400: #8594a5;
+  --color-gray-500: #617286; /* Artemis: #67798e — escurecido para 4,5:1 no branco e no fundo */
+  --color-gray-600: #526172;
+  --color-gray-700: #3e4955;
+  --color-gray-800: #293039;
+  --color-gray-900: #15181c;
+  --color-gray-950: #0b0d10;
+
+  /* ── Estados ─────────────────────────────────────────────────────────────── */
+  /* sucesso (verde do Artemis) — para texto use 700 (#0e704f), o 500 é para fundo e ícone */
+  --color-success-50: #e8f8f3;
+  --color-success-100: #d1f1e6;
+  --color-success-200: #a2e4ce;
+  --color-success-300: #74d6b5;
+  --color-success-400: #45c99d;
+  --color-success-500: #17bb84;
+  --color-success-600: #12966a;
+  --color-success-700: #0e704f;
+  --color-success-800: #094b35;
+  --color-success-900: #05251a;
+  --color-success-950: #03130d;
+  /* atenção (laranja do Artemis — ele não tem amarelo) */
+  --color-warning-50: #fef2ea;
+  --color-warning-100: #fde4d4;
+  --color-warning-200: #fbcaa9;
+  --color-warning-300: #faaf7e;
+  --color-warning-400: #f89553;
+  --color-warning-500: #f67a28;
+  --color-warning-600: #c56220;
+  --color-warning-700: #944918;
+  --color-warning-800: #623110;
+  --color-warning-900: #311808;
+  --color-warning-950: #190c04;
+  /* erro / perigo (vermelho do Artemis) — para texto use 600 (#ba4336) ou mais escuro */
+  --color-danger-50: #fdeeec;
+  --color-danger-100: #faddda;
+  --color-danger-200: #f6bbb4;
+  --color-danger-300: #f1988f;
+  --color-danger-400: #ed7669;
+  --color-danger-500: #e85444;
+  --color-danger-600: #ba4336;
+  --color-danger-700: #8b3229;
+  --color-danger-800: #5d221b;
+  --color-danger-900: #2e110e;
+  --color-danger-950: #170907;
+  /* informação (azul do Artemis) */
+  --color-info-50: #eaf1fe;
+  --color-info-100: #d5e2fd;
+  --color-info-200: #abc6fb;
+  --color-info-300: #81a9f9;
+  --color-info-400: #578df7;
+  --color-info-500: #2d70f5;
+  --color-info-600: #245ac4;
+  --color-info-700: #1b4393;
+  --color-info-800: #122d62;
+  --color-info-900: #091631;
+  --color-info-950: #050b19;
+
+  /* ── Fontes ──────────────────────────────────────────────────────────────── */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* ── Arredondamento por papel: discreto (4px), selos em pílula ───────────── */
+  --radius-btn: 0.25rem;
+  --radius-input: 0.25rem;
+  --radius-card: 0.25rem;
+  --radius-badge: calc(infinity * 1px);
+
+  /* ── Sombra por papel: só cartões e camadas flutuantes têm sombra ────────── */
+  --shadow-btn: 0 0 #0000;
+  --shadow-input: 0 0 #0000;
+  --shadow-badge: 0 0 #0000;
+  --shadow-card: 0 4px 8px -4px rgb(21 24 28 / 0.08);
+  --shadow-popover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
+}
+
+/* Modo escuro: o Artemis original não tem. Sobre os fundos escuros dele (gray-800 #293039), o
+   texto secundário (gray-400) e o texto de destaque (primary-300) sobem um tom para passar no
+   contraste WCAG AA (4,5:1). */
+@layer base {
+  .dark {
+    --color-gray-400: #99a5b3; /* 5,32:1 sobre gray-800 (era #8594a5, 4,30:1) */
+    --color-primary-300: #9993ee; /* 4,93:1 sobre gray-800 (era #8880eb, 4,02:1) */
+  }
+}
