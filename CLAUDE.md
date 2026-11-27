@@ -9,7 +9,9 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
 
 - **Branch `v2`** (esta): as telas refeitas do zero com o **Molde UI**, porque o visual da v1 ficou
   aglomerado. A v2 é só a **maquete das telas**: o app de verdade será feito depois em **Laravel + Blade**.
-- **Branch `main`**: a v1 (Flex UI), intacta, como backup. Não mexer nela.
+- **Branch `main`** (desde 27/11/2026): a versão **publicada**, o que o litem.picowebdesign.com mostra.
+  Recebe a `v2` só quando o Fábio aprovar.
+- **Branch `v1-backup`**: a v1 (Flex UI), guardada. Não mexer nela.
 - O dono do projeto é iniciante (HTML, CSS, JS, PHP). Explique de forma simples e comente o código em português.
 
 ## Regras
@@ -18,7 +20,8 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
    tema. Daqui só se **lê e copia** para este projeto; nunca editar, criar, apagar, rodar script, `npm`
    ou `git` de escrita lá. Isso é garantido em `.claude/settings.json` (ver "Proteção" abaixo).
    Atualizar a cópia local de lá (`git pull`) é com o Fábio.
-2. **Trabalhar na branch `v2`.** A `main` fica intacta como backup.
+2. **Trabalhar na branch `v2`.** Publicar = juntar a `v2` na `main`, só com o aprovo do Fábio.
+   A v1 fica na branch `v1-backup`.
 3. **Base técnica:** Astro mínimo + Tailwind 4 + tema `src/styles/temas/artemis.css` (cópia do Molde UI)
    + Alpine.js + ApexCharts + troca claro/escuro.
 4. **Manter:** `src/data/` (editais reais e catálogo de exemplo), `ferramentas/`, `docs/` e as lições
@@ -32,7 +35,7 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
    - componentes **só exibem dados** (recebem por props; nada de cálculo, filtro ou regra de negócio dentro);
    - dados de exemplo em **JSON no formato das tabelas futuras** (ver "Dados");
    - interação **só com Alpine.js**;
-   - endereços: `/editais`, `/editais/[id]`, `/catalogo`;
+   - endereços: `/editais`, `/editais/[id]`, `/catalogo`, `/configuracoes` (`/` redireciona para `/editais/`);
    - componentes em **HTML simples (Tailwind + Alpine)**, fáceis de passar para Blade (ver "Do Astro para o Blade").
 7. **`conversa-claude.md`** (na raiz) é a conversa com o Claude do projeto: ele escreve o PEDIDO
    (briefing) de cada etapa; ao terminar a etapa, escrever lá uma mensagem **FEITO**, fazer commit e push.

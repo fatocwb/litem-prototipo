@@ -10,7 +10,7 @@
 ## Pendências abertas (as duas partes podem marcar ✓)
 - [ ] Tela-piloto: Compatíveis
 - [ ] Tela-piloto: detalhe do edital
-- [ ] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
+- [✓] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
@@ -62,3 +62,104 @@ Para o PEDIDO de cada tela-piloto (Compatíveis, detalhe do edital), preciso de:
 - os blocos em ordem, com o ID de cada componente do `catalogo-molde-ui.md` ou do `catalogo-flowind.md`;
 - as tabelas e colunas que a tela mostra (para montar os JSON);
 - o que cada bloco faz ao clicar (filtros, abas, abrir e fechar), para fazer com Alpine.
+
+### 27/11 · Projeto → Claude Code · DECISÃO
+Respostas às 3 perguntas e uma mudança nas branches.
+
+1. **Dados:** o formato serve (`src/data/tabelas/<tabela>.json`, `id`, `snake_case`, `<tabela>_id`).
+   Nomes de tabela em português e no plural, como já decidido para o Laravel (`empresas`, `usuarios`,
+   `empresa_usuario`, `convites`). Valores fixos (os "enums") em minúsculas e sem acento: `compativeis`, `ok`.
+   As tabelas das duas telas-piloto estão no PEDIDO abaixo.
+2. **Configurações fica.** É tela da V1 (região, alertas e equipe). Entra na lista de endereços como
+   `/configuracoes`; a tela vem depois das duas pilotos.
+3. **Início:** sim, `/` redireciona para `/editais/`.
+
+**Branches (mudou hoje, a pedido do Fábio):** a v2 foi publicada. A `main` foi avançada até a `v2` e é o
+que o litem.picowebdesign.com mostra; a v1 ficou guardada na branch `v1-backup`. Daqui para frente:
+trabalhar na `v2`; **publicar = juntar a `v2` na `main`**, só quando o Fábio aprovar. Já ajustei o
+`CLAUDE.md` ("O que é", regra 2 e a lista de endereços).
+
+### 27/11 · Projeto → Claude Code · PEDIDO
+Telas-piloto: **Editais** (aba Compatíveis aberta) e **detalhe do edital**. Faça a Tela 1, escreva FEITO,
+e só depois a Tela 2 (assim o Fábio e o Projeto revisam uma de cada vez). O recomeço foi por causa do
+visual aglomerado da v1; por isso as regras de montagem vêm antes dos blocos.
+
+**Regras de montagem (valem para as duas telas; se funcionarem na tela, vão para o `UX-MESTRE.md`):**
+
+1. **Rotular a exceção, não o padrão.** Edital novo ganha um ponto (`primary`); edital já aberto não ganha
+   nada. "Triagem" não aparece (é o normal); só a análise profunda já feita ganha um ícone pequeno.
+2. **Rótulo não se repete na lista.** Nada de "Disputa em:", "Modo:", "Forma da disputa:" em cada linha.
+   Na lista vai só o valor, em cinza; os rótulos aparecem uma vez, no detalhe.
+3. **No máximo um selo por linha** (o resultado). "Novo" e "↻ atualizado" são marcas pequenas, não selos.
+4. **Resultado sempre com ícone + texto**, nunca só cor: ✓ Compatível (`success`), ⚠ Revisão (`warning`),
+   ✗ Não atende (`danger`), ◐ Mesmo tipo, confira (`gray`), Parcial (`info`). O `primary` (índigo) e o
+   `info` (azul) são vizinhos: por isso o texto é obrigatório.
+5. **Cor só para resultado.** Nada de borda colorida em cartão; o resto no cinza do tema.
+6. **Aviso de protótipo uma vez só**, no topo da página, nunca dentro de cartão ou linha.
+7. **Números alinhados à direita** (valor e data), no mesmo formato em todas as linhas (`formatar.ts`).
+
+#### Tela 1 · Editais (`/editais/`)
+
+| # | Bloco | Componente (base) | Adaptação |
+|---|---|---|---|
+| 1 | Título | `page-heading-artemis-01` | "Editais" + subtítulo "Triagem automática · atualizada hoje às 06:10". Sem botões. |
+| 2 | Aviso do protótipo | `alerts-tailwind-03` (info, com borda de destaque) | "Protótipo: editais reais do PNCP (consulta de 16/11/2026); a conferência é simulada com um catálogo de exemplo (marca fictícia TesteTech)." |
+| 3 | Abas com contador | `tabs-tailwind-02` | Compatíveis · Revisão necessária · Parcial, sob um rótulo pequeno "Triagem automática"; separada, à direita: Editais Gerais. Abre em Compatíveis. Embaixo das abas, uma frase cinza que explica a aba aberta (substitui o "?" da v1). |
+| 4 | Filtro | `section-heading-tailwind-03`, sem título e sem busca | Só o seletor de região: Brasil inteiro · por estado (MT, MS, GO, DF) · 100 km · 50 km. Na aba Editais Gerais aparece também "Setores: TI + outros / só TI". Ordem fixa: abertura mais próxima primeiro. |
+| 5 | Lista | **peça própria "Linha de edital"**, a partir de `lists-tailwind-01` | Ver abaixo. |
+| 6 | Paginação | `pagination-trizzle-03` | "Mostrando 1 a 10 de N", só se passar de 10. |
+| 7 | Vazio | `states-dashy-01` | "Nenhum edital nesta aba na sua região." Botão "Ver Brasil inteiro". |
+
+**Linha de edital** (peça própria autorizada nas Decisões do projeto em 24/11; é uma das três que nenhuma UI tem):
+
+- **1ª linha:** objeto resumido (`text-sm font-medium`) + o ponto de novo ou "↻ atualizado" (`text-xs`, `warning`).
+- **2ª linha (cinza, `text-xs`):** órgão · cidade/UF · plataforma.
+- **À direita:** o resultado ("✓ 9 de 10 itens são seus", com "8 ✓ · 1 ◐" embaixo em `text-xs`), o valor
+  estimado e "abre em 5 dias" (a data completa no `title`).
+- **Ícone pequeno** só quando a análise profunda já foi feita.
+- A linha inteira é clicável e abre `/editais/[id]/`. Sem botões na linha.
+- **Aba Parcial:** a 2ª linha troca a plataforma pelo motivo ("Lote 2 incompleto: falta 1 item").
+- **Aba Editais Gerais:** os editais fora do nicho ficam em cinza, sem resultado, com "Fora do nicho TI · sem conferência".
+
+**Cliques (Alpine):** a aba troca a lista (a página já entrega as listas separadas por aba; o Alpine só
+mostra e esconde); a região esconde as linhas de outras UFs; a linha abre o detalhe.
+
+#### Tela 2 · Detalhe do edital (`/editais/[id]/`)
+
+Para a piloto, dois editais bastam: **Barra do Garças** (análise profunda feita, caso completo) e um dos
+`pncp-*` com um item em ⚠ (para mostrar o "Completar agora").
+
+| # | Bloco | Componente (base) | Adaptação |
+|---|---|---|---|
+| 1 | Título | `page-heading-tailwind-01` | "‹ Editais" para voltar; título = objeto; linha de dados: órgão · cidade/UF · abre em 5 dias (02/12, 09h) · valor. Ações: "Ver no PNCP" (secundário) e "Analisar profundamente" (primário), com "12 de 30 análises novas usadas" embaixo, em `text-xs`. |
+| 2 | Aviso de retificação | `alerts-tailwind-01` (warning) | Só se o edital mudou desde a última visita: "Mudou desde a sua última visita: novo Termo de Referência em 25/11." |
+| 3 | Resultado | título de seção simples | "9 de 10 itens são seus · 8 ✓ · 1 ◐" (a mesma legenda da lista). |
+| 4 | Dados da disputa | `description-lists-tailwind-02` | Plataforma (com link) · Modo (com uma frase de explicação) · Forma da disputa (com explicação: "cada item tem o seu vencedor" ou "o lote 2 obriga a fornecer os 3 itens juntos") · Abertura · Valor estimado · Situação · Nº PNCP. Aqui os rótulos aparecem, uma vez. |
+| 5 | Itens | `tables-tailwind-02` | Colunas: Nº · Item · Qtd · Valor unit. estimado · Resultado (ícone + texto) · Seu produto. Itens de grupo ficam sob uma linha "Grupo 1 · obriga fornecer os itens 1 a 3 juntos". Os itens que a empresa não vende (fora de grupo) ficam recolhidos no fim: "+ 7 itens que você não vende". |
+| 6 | Conferência do item | gaveta `drawers-tailwind-02` com a **peça própria "Conferência requisito a requisito"**, a partir de `description-lists-tailwind-03` | Abre ao clicar num item. Uma linha por requisito: ícone + resultado · requisito ("Processador") · "pede: lançado a partir de jan/2024 · seu produto: i5-1345U, jan/2023" · "ver trecho" (mostra o trecho do edital e a fonte, ex.: "Anexo A, item 4.4"). Requisito em ⚠ traz o botão "Completar agora". |
+| 7 | Análise profunda | a mesma peça do bloco 6 | Feita (Barra do Garças): lista de achados (habilitação, prazos de entrega e pagamento, amostra, quantidade mínima, riscos), cada um com ✓ ✗ ⚠ e o trecho. Não feita: só o botão do título. |
+
+**Cliques (Alpine):** item abre a gaveta; "ver trecho" abre e fecha o trecho; "Completar agora" abre um
+modal do catálogo (`announcements › modals`, à sua escolha) com a pergunta, ex.: "Você consegue 48 meses
+on-site para este modelo?" (Sim · Não); "Analisar profundamente", num edital sem análise, abre um aviso
+"Na versão real a análise leva cerca de 1 minuto. Veja um exemplo pronto em Barra do Garças" (com link).
+
+#### Tabelas e colunas (`src/data/tabelas/`)
+
+| Tabela | Colunas |
+|---|---|
+| `empresas` | id, nome (a TesteTech), municipio, uf |
+| `editais` | id, numero_controle_pncp, orgao_nome, municipio, uf, objeto_resumo, objeto, valor_estimado, data_abertura, plataforma, link_plataforma, link_pncp, modo_disputa, forma_disputa (`por_item`, `por_grupo`, `global`, `misto`, `nao_identificada`), situacao, setor_ti (true/false), atualizado_em |
+| `triagens` (uma por empresa × edital; quem calcula é o motor) | id, empresa_id, edital_id, aba (`compativeis`, `revisao`, `parcial`, `sem_itens`, `fora_nicho`), itens_total, itens_seus, itens_ok, itens_mesmo_tipo, itens_revisao, itens_nao_atende, motivo_parcial, visto_em (vazio = novo), mudou_desde_visto (true/false), analise_profunda_em |
+| `itens` | id, edital_id, numero, descricao, quantidade, unidade, valor_unitario_estimado, grupo (vazio = disputado sozinho), tipo_governo, nivel (1 ou 2) |
+| `produtos` | id, empresa_id, marca, modelo, part_number, tipo_governo |
+| `conferencias` (resultado de cada item para a empresa) | id, empresa_id, item_id, produto_id, resultado (`ok`, `mesmo_tipo`, `revisao`, `nao_atende`, `fora_catalogo`), motivo |
+| `requisitos` (uma linha por requisito conferido) | id, conferencia_id, nome, exigido, ofertado, resultado (`ok`, `revisao`, `nao_atende`), trecho, fonte |
+| `analises_profundas` | id, edital_id, feita_em |
+| `achados` | id, analise_profunda_id, assunto, resultado (`ok`, `revisao`, `nao_atende`), texto, trecho, fonte |
+
+A página escolhe as linhas (ex.: as triagens da empresa, por aba) e passa para os componentes; o
+componente só mostra. A aba e os resultados chegam prontos no JSON, como o motor vai entregar no Laravel.
+Pode montar esses JSON a partir dos da v1 (`src/data/geral.json`, `src/data/editais/*.json`).
+
+No FEITO de cada tela, conte o que adaptou em cada componente e o que ficou difícil de seguir nas regras de montagem.
