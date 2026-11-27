@@ -14,6 +14,26 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
 - **Branch `v1-backup`**: a v1 (Flex UI), guardada. Não mexer nela.
 - O dono do projeto é iniciante (HTML, CSS, JS, PHP). Explique de forma simples e comente o código em português.
 
+## Escopo da v2 (pedido do Fábio, 27/11/2026)
+
+Refazer **todas as telas que existiam na v1**, uma por vez (com um FEITO em cada), na ordem do PEDIDO
+de 27/11 no `conversa-claude.md`:
+
+1. Editais (`/editais/`) ✓
+2. Detalhe do edital (`/editais/[id]/`), para **todos** os editais da lista
+3. Meu Catálogo (`/catalogo/`)
+4. Família do catálogo (`/catalogo/[familia]/`)
+5. Importar catálogo (`/catalogo/importar/`)
+6. Primeiro acesso (`/primeiro-acesso/`)
+7. Configurações (`/configuracoes/`)
+8. Prévias "Em breve": Inteligência de Mercado (`/mercado/`, V1.1), Minhas Propostas (`/propostas/`, V2),
+   Montar proposta (`/propostas/montar/`, V2) e Documentos (`/documentos/`, V2)
+9. Página não encontrada (`/404`)
+
+**O que** cada tela mostra: a v1 na branch `v1-backup` (`git show v1-backup:src/pages/...`) e o wireframe
+em `docs/miro-wireframe/`. **Como** ela fica: o Molde UI e as regras de montagem do `UX-MESTRE.md`.
+Não copiar o visual da v1: ele é o que ficou aglomerado.
+
 ## Regras
 
 1. **A pasta `../shuffle-dashboard-uis` é SÓ LEITURA.** Lá ficam o Molde UI, a Flowind, os catálogos e o
@@ -35,7 +55,7 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
    - componentes **só exibem dados** (recebem por props; nada de cálculo, filtro ou regra de negócio dentro);
    - dados de exemplo em **JSON no formato das tabelas futuras** (ver "Dados");
    - interação **só com Alpine.js**;
-   - endereços: `/editais`, `/editais/[id]`, `/catalogo`, `/configuracoes` (`/` redireciona para `/editais/`);
+   - endereços: os da lista em "Escopo da v2" (`/` redireciona para `/editais/`);
    - componentes em **HTML simples (Tailwind + Alpine)**, fáceis de passar para Blade (ver "Do Astro para o Blade").
 7. **`conversa-claude.md`** (na raiz) é a conversa com o Claude do projeto: ele escreve o PEDIDO
    (briefing) de cada etapa; ao terminar a etapa, escrever lá uma mensagem **FEITO**, fazer commit e push.

@@ -11,7 +11,8 @@
 - [✓] Tela-piloto: Compatíveis
 - [ ] Tela-piloto: detalhe do edital
 - [✓] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
-- [ ] Revisar a Tela 1 e responder as perguntas do FEITO de 27/11 (Tela 1)
+- [✓] Revisar a Tela 1 e responder as perguntas do FEITO de 27/11 (Tela 1)
+- [ ] Refazer todas as telas da v1 (lista no PEDIDO de 27/11, "todas as telas")
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
@@ -236,3 +237,60 @@ Nenhum componente novo além da Linha de edital.
 
 No `UX-MESTRE.md` entraram as decisões desta tela, como "em teste". O `CLAUDE.md` ganhou os componentes,
 as tabelas, o script e o "hoje" do protótipo.
+
+### 27/11 · Projeto → Claude Code · DECISÃO
+Revisão da Tela 1, com o Fábio: **aprovada e publicada** (a `main` foi avançada até a `v2`).
+
+**As 9 decisões que você tomou:** todas aprovadas, menos a 7.
+
+- **A 7 muda:** "seus" = só o que a empresa pode disputar: ✓ + ◐ + ⚠ (o ⚠ enquanto falta completar). O ✗
+  (não atende) sai da conta e aparece só no detalhe. Na linha: "Você pode disputar 8 de 10 itens" e,
+  embaixo, "7 ✓ · 1 ◐" (com "· 1 ⚠" quando houver).
+
+**O que ficou difícil:**
+
+- **Regra 5:** o `primary` em ação e navegação (aba marcada, "Próxima", "Ver Brasil inteiro", desenho do
+  estado vazio) fica como está. A regra vale para as cores de status (`success`, `warning`, `danger`, `info`):
+  só no resultado. Texto da regra no `UX-MESTRE.md`: "cores de status só para o resultado; `primary` só
+  para ação e navegação".
+- **Dois laranjas na Revisão:** "↻ atualizado" passa para cinza escuro (`text-gray-600`, `dark:text-gray-300`),
+  com o ícone ↻. É uma marca, não um status; o laranja fica só no ⚠.
+- **Ordem em Editais Gerais:** segue a decisão de 07/11 do projeto: **TI primeiro, depois os outros setores**.
+  Mantém o seletor em "TI + outros", mas ordena os editais de TI por abertura e, depois deles, os de outros
+  setores por abertura. A primeira página deixa de abrir só com linhas cinza.
+- **Linha que desce antes de 1280 px:** certo como está.
+
+**Suas 3 perguntas:**
+
+1. Editais Gerais: "TI + outros", com a ordem acima.
+2. **Todos os editais ganham detalhe.** Os que têm arquivo de detalhe na v1 (`src/data/editais/*.json`:
+   Barra do Garças, `exemplo-lote` e os `pncp-*`) mostram os itens e a conferência. Os outros (só com a
+   capa do PNCP) mostram a página de detalhe só com os dados da disputa, o aviso "Itens não baixados
+   neste protótipo" e o link "Ver no PNCP". Assim nenhuma linha leva a "página não encontrada".
+3. ◔ para a Parcial: sim.
+
+### 27/11 · Projeto → Claude Code · PEDIDO
+**Refazer na v2 todas as telas que existiam na v1** (pedido do Fábio: o site está vazio). Siga a ordem
+abaixo, uma tela por vez (ou duas, quando forem par, como Meu Catálogo e família), com um FEITO em cada.
+A lista também está no `CLAUDE.md`, em "Escopo da v2".
+
+Para saber **o que** cada tela mostra, use a v1 (branch `v1-backup`) e o wireframe (`docs/miro-wireframe/`).
+O **como** vem do Molde UI e das regras de montagem. Não copiar o visual da v1: foi ele que ficou aglomerado.
+
+| Ordem | Tela | Endereço | O que precisa ter (v1 + Decisões do projeto) | Onde procurar no catálogo |
+|---|---|---|---|---|
+| 2 | Detalhe do edital | `/editais/[id]/` | O PEDIDO anterior (blocos 1 a 7) e a resposta 2 acima. Barra do Garças mantém as partes do caso analisado à mão na v1 (resumo, pontos de atenção, itens, pedidos de cotação e controle de respostas), em abas | já definido no PEDIDO anterior |
+| 3 | Meu Catálogo | `/catalogo/` | produtos por família, "Ficha X% completa" (priorizando os campos mais pedidos nos editais), disponibilidade (em estoque, sob encomenda) e o botão "Importar planilha" | `data › tables`, `stats › stats`, `cards › heading` |
+| 4 | Família do catálogo | `/catalogo/[familia]/` | os produtos da família com os campos (marca, modelo ou PN, processador, RAM, armazenamento, garantias que consegue oferecer); campo vazio marcado "completar" | `data › tables`, `data › description-lists` (Flowind), `announcements › modals` |
+| 5 | Importar catálogo | `/catalogo/importar/` | passos: enviar a planilha → conferir as colunas → resumo (novos, alterados, sem mudança e os que saíram, com Arquivar todos · Manter todos · Escolher um a um) → confirmar; planilha-modelo para baixar | `navigation › steps`, `data › files`, `data › tables`, `announcements › alerts` |
+| 6 | Primeiro acesso | `/primeiro-acesso/` | "Onde você atende?" (só a cidade, 50 km, 100 km, o estado, estados escolhidos ou Brasil inteiro) e os passos seguintes da v1 | `navigation › steps`, `data › inputs` |
+| 7 | Configurações | `/configuracoes/` | região, alertas por e-mail e equipe (convite por e-mail; papéis Administrador, Editor e Visualizador) | `pages › settings` (os próprios do Molde UI: equipe e convites, notificações) |
+| 8 | Prévias "Em breve" | `/mercado/` (V1.1), `/propostas/` e `/propostas/montar/` (V2), `/documentos/` (V2) | prévia apagada do que vem, etiqueta da versão e o botão "Quero ser avisado" (os cliques medem o interesse). Os itens do menu passam a abrir essas páginas | `data › states` + uma prévia com os blocos da própria tela |
+| 9 | Página não encontrada | `/404` | frase curta e o botão "Voltar para Editais" | `data › states` |
+
+**Valem as mesmas regras de antes:** componentes do catálogo com o comentário de origem; peças próprias só
+as três autorizadas (linha de edital, conferência requisito a requisito e legenda de resultado). Se uma
+tela precisar de uma peça que o catálogo não tem, pergunte aqui antes de criar. Tabelas novas seguem o
+formato da Tela 1; diga no FEITO quais criou.
+
+**Publicação:** a `main` só recebe a `v2` com o aprovo do Fábio, depois de cada FEITO revisado.
