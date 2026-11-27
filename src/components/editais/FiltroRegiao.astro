@@ -1,0 +1,63 @@
+---
+// Linha do filtro, logo abaixo das abas: à esquerda a frase que explica a aba aberta, à direita os seletores.
+// Origem: molde-ui section-heading-tailwind-03 (Flowind › dashboard › navigation › section-heading).
+// Adaptado:
+//   - sem título e sem busca (pedido de 27/11): no lugar do título entra a frase da aba (<slot />);
+//   - no lugar da busca e do botão "Sort", as caixas de seleção, com o estilo e a seta da caixa de
+//     seleção do tabs-tailwind-02 (o section-heading não tem uma);
+//   - sem a linha de baixo (border-b): a lista logo abaixo já é um cartão.
+// Interação (Alpine): "regiao", "setores" e "aba" do x-data da página (listaEditais, em src/scripts/app.js).
+// Para o Laravel: resources/views/components/filtro-regiao.blade.php (o <slot /> vira {{ $slot }}).
+interface Opcao {
+	valor: string;
+	nome: string;
+}
+interface Props {
+	/** Opções de região em grupos (o grupo sem nome fica solto no topo da lista). */
+	regioes: { grupo?: string; opcoes: Opcao[] }[];
+	/** Opções de setores (só aparecem na aba indicada em abaSetores). */
+	setores: Opcao[];
+	abaSetores: string;
+}
+const { regioes, setores, abaSetores } = Astro.props;
+
+// Caixa de seleção e seta (copiadas do tabs-tailwind-02)
+const CAIXA = "col-start-1 row-start-1 w-full appearance-none rounded-input bg-white py-2 pr-8 pl-3 text-sm text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary-500 dark:bg-gray-800 dark:text-white dark:outline-gray-600";
+const SETA = "pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end fill-gray-500 dark:fill-gray-400";
+const SETA_D = "M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z";
+---
+
+<!-- molde-ui: section-heading-tailwind-03 (sem título e sem busca) -->
+<div class="py-4 sm:flex sm:items-center sm:justify-between text-gray-900 dark:text-white">
+	<div class="text-sm text-gray-500 dark:text-gray-400">
+		<slot />
+	</div>
+	<div class="mt-3 flex flex-wrap gap-3 sm:mt-0 sm:ml-4 sm:flex-none">
+		<div class="grid grid-cols-1" x-show={`aba === '${abaSetores}'`} x-cloak>
+			<label for="filtro-setores" class="sr-only">Setores</label>
+			<select id="filtro-setores" x-model="setores" class={CAIXA}>
+				{setores.map((o) => <option value={o.valor}>{o.nome}</option>)}
+			</select>
+			<svg class={SETA} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d={SETA_D} clip-rule="evenodd"></path></svg>
+		</div>
+		<div class="grid grid-cols-1">
+			<label for="filtro-regiao" class="sr-only">Região</label>
+			<select id="filtro-regiao" x-model="regiao" class={CAIXA}>
+				{
+					regioes.map((g) =>
+						g.grupo ? (
+							<optgroup label={g.grupo}>
+								{g.opcoes.map((o) => (
+									<option value={o.valor}>{o.nome}</option>
+								))}
+							</optgroup>
+						) : (
+							g.opcoes.map((o) => <option value={o.valor}>{o.nome}</option>)
+						),
+					)
+				}
+			</select>
+			<svg class={SETA} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d={SETA_D} clip-rule="evenodd"></path></svg>
+		</div>
+	</div>
+</div>

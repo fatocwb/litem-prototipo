@@ -12,6 +12,10 @@ export default defineConfig({
 	// Gera /editais/barra-do-garcas-pe30-2026/index.html (links sempre terminam em /).
 	trailingSlash: "always",
 
+	// Início: vai direto para a lista de editais (no Laravel: Route::redirect('/', '/editais')).
+	// No site estático, o Astro gera um index.html que redireciona.
+	redirects: { "/": "/editais/" },
+
 	vite: {
 		plugins: [tailwindcss()],
 		// Prepara o Alpine e o ApexCharts já ao ligar o "npm run dev". Sem isto o Vite só os descobre

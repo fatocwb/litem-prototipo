@@ -1,0 +1,27 @@
+---
+// Estado vazio: aparece no lugar da lista quando não há nada para mostrar.
+// Origem: molde-ui states-dashy-01 (Molde UI › dashboard › data › states).
+// Adaptado:
+//   - imagem empty2.svg (lista + lupa, "nada encontrado") no lugar da empty.svg (que tem um "+" de
+//     "adicionar"); as duas são da mesma pasta do Dashy, copiadas para public/dashy-assets/images/;
+//   - sem o fundo cinza e o container próprios: fica dentro do cartão da lista;
+//   - título por prop; o botão vem pelo <slot /> (cada tela decide o que ele faz).
+// Para o Laravel: resources/views/components/vazio.blade.php (@props(['titulo']); o <slot /> vira {{ $slot }}).
+interface Props {
+	titulo: string;
+	texto?: string;
+}
+const { titulo, texto } = Astro.props;
+---
+
+<!-- molde-ui: states-dashy-01 -->
+<section class="py-10 overflow-hidden text-gray-900 dark:text-white">
+	<div class="px-4 mx-auto">
+		<img class="mx-auto" src="/dashy-assets/images/empty2.svg" alt="" width="168" height="124" />
+		<div class="max-w-md mx-auto text-center">
+			<h2 class="mb-3 text-xl font-bold font-display">{titulo}</h2>
+			{texto && <p class="mb-7 text-gray-600 dark:text-gray-300">{texto}</p>}
+			<slot />
+		</div>
+	</div>
+</section>

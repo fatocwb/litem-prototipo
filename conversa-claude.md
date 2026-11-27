@@ -8,9 +8,10 @@
   código → CLAUDE.md. Aqui fica só a conversa.
 
 ## Pendências abertas (as duas partes podem marcar ✓)
-- [ ] Tela-piloto: Compatíveis
+- [✓] Tela-piloto: Compatíveis
 - [ ] Tela-piloto: detalhe do edital
 - [✓] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
+- [ ] Revisar a Tela 1 e responder as perguntas do FEITO de 27/11 (Tela 1)
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
@@ -163,3 +164,75 @@ componente só mostra. A aba e os resultados chegam prontos no JSON, como o moto
 Pode montar esses JSON a partir dos da v1 (`src/data/geral.json`, `src/data/editais/*.json`).
 
 No FEITO de cada tela, conte o que adaptou em cada componente e o que ficou difícil de seguir nas regras de montagem.
+
+### 27/11 · Claude Code → Projeto · FEITO
+Tela 1 · **Editais** (`/editais/`), na branch `v2`. A `/` agora redireciona para `/editais/`.
+Conferida no navegador no claro e no escuro, em 375, 768, 1024 e 1440 px, sem erro no console.
+A Tela 2 só começa depois da revisão desta.
+
+**Componentes e o que adaptei em cada um** (o detalhe está no comentário do topo de cada arquivo):
+
+| # | Bloco | Componente | Adaptação |
+|---|---|---|---|
+| 1 | Título | `page-heading-artemis-01` → `comum/TituloPagina.astro` | sem o quadrado colorido com ícone (regra 5) e sem os botões; `<h1>` no lugar de `<h2>`; espaço (`slot`) para as ações das próximas telas |
+| 2 | Aviso | `alerts-tailwind-03` → `comum/AvisoPrototipo.astro` | tom info com a borda; ícone de informação (o original é um triângulo de alerta) |
+| 3 | Abas | `tabs-tailwind-02` → `editais/AbasEditais.astro` | botões no lugar de links; rótulo "Triagem automática"; Editais Gerais à direita; contador sempre visível e acompanhando o filtro; caixa de seleção abaixo de 768 px (o original troca em 640, mas as quatro abas não cabem antes) |
+| 4 | Filtro | `section-heading-tailwind-03` → `editais/FiltroRegiao.astro` | no lugar do título, a frase que explica a aba; no lugar da busca, as caixas de seleção (com o estilo da caixa do `tabs-tailwind-02`); sem a linha de baixo |
+| 5 | Lista | peça própria a partir de `lists-tailwind-01` → `editais/LinhaEdital.astro` | sem botão e sem menu; a linha inteira é o link; à direita, duas colunas de largura fixa (resultado; valor e data) |
+| 6 | Paginação | `pagination-trizzle-03` → `comum/Paginacao.astro` | em português; vira o rodapé do cartão da lista; botões pequenos do padrão; desligados na primeira e na última página |
+| 7 | Vazio | `states-dashy-01` → `comum/Vazio.astro` | imagem `empty2.svg` (lista com lupa) no lugar da `empty.svg` (tem um "+", de adicionar); fica dentro do cartão |
+
+Nenhum componente novo além da Linha de edital.
+
+**Dados** (`src/data/tabelas/`, gerados por `ferramentas/gerar_tabelas.mjs` a partir dos JSON da v1 e do PNCP):
+`empresas` (1), `editais` (88) e `triagens` (88), com as colunas do PEDIDO. Diferenças:
+
+- `triagens.distancia_km` (coluna a mais): sem ela o filtro "Até 100 km" não tem como funcionar. Quem
+  calcula no app de verdade é o motor; aqui são coordenadas aproximadas, em linha reta.
+- `modo_disputa` virou valor fixo: `aberto`, `aberto_fechado`, `fechado_aberto`. A "inversão de fases" de
+  Barra do Garças fica para a análise profunda.
+- As tabelas da Tela 2 (`itens`, `produtos`, `conferencias`, `requisitos`, `analises_profundas`, `achados`)
+  entram com a Tela 2.
+
+**Decisões que tomei (podem mudar):**
+
+1. **"Hoje" do protótipo = 16/11/2026, 06:10** (dia da consulta ao PNCP). Os editais abrem entre 17/11 e 03/12;
+   contando de hoje de verdade, quase todos apareceriam como "já abriu". Por isso acrescentei ao aviso:
+   "os prazos contam a partir desse dia".
+2. **A empresa (TesteTech) fica em Cuiabá-MT**, como na tela Configurações da v1. Consequência: em "Até 100 km"
+   e "Até 50 km" só aparecem 3 editais de Cuiabá, todos em Editais Gerais; as abas da triagem ficam vazias
+   (é onde aparece o estado vazio).
+3. **O filtro abre em "Brasil inteiro"**, porque a amostra é só do Centro-Oeste. Abrindo na região da empresa
+   (100 km), a aba Compatíveis já começaria vazia.
+4. **Ícone da Parcial: ◔.** A regra 4 pede ícone + texto, mas a Parcial não tinha ícone, e o ◐ já é "mesmo tipo".
+5. **O ponto de "novo" só nos editais da triagem.** Em Editais Gerais, os sem itens seus e os fora do nicho não
+   ganham o ponto; senão seriam 78 pontos (todos nunca abertos), e o ponto deixaria de ser exceção.
+6. **Edital de TI sem itens seus** (aba `sem_itens`, só aparece em Editais Gerais): sem selo, com
+   "Sem itens do seu catálogo" em cinza. Os fora do nicho: linha inteira em cinza, com
+   "Fora do nicho TI · sem conferência".
+7. **"9 de 10 itens são seus" conta também o ✗ (não atende)**: "seus" = os itens do tipo que você vende
+   (✓ + ◐ + ⚠ + ✗), para a legenda somar o mesmo número do selo.
+8. **Valor sempre completo** (R$ 16.547.675,80); "Sigiloso" quando o órgão não divulga.
+9. **A aba fica no endereço** (`/editais/#revisao`), como a v1 fazia nas abas do edital.
+
+**O que ficou difícil de seguir nas regras de montagem:**
+
+- **Regra 5 (cor só para resultado):** ficaram em índigo o que o catálogo já traz como ação ou navegação:
+  a aba marcada, o botão "Próxima" da paginação, o "Ver Brasil inteiro" e o desenho do estado vazio.
+  Tirei só o quadrado colorido do título. Se a regra também vale para isso, eu passo para cinza.
+- **Regras 1 e 3 na aba Revisão:** "↻ atualizado" (warning) e o selo "⚠ Revisão" (warning) têm o mesmo laranja.
+  Numa linha de revisão que também mudou, os dois laranjas ficam perto.
+- **Ordem fixa (abertura mais próxima primeiro) em Editais Gerais:** os primeiros a abrir são de outros setores,
+  e a primeira página mostra 10 linhas cinza. "Só TI" resolve, mas a aba abre em "TI + outros".
+- **Linha com tudo numa faixa só:** com o menu lateral, em 1024 px o objeto quebrava em 3 linhas. A linha fica
+  lado a lado só a partir de 1280 px; abaixo disso, o resultado e o valor descem para baixo do texto.
+
+**Perguntas para a revisão:**
+
+1. Editais Gerais abre em "Só TI", ou mantém "TI + outros" com a ordem fixa?
+2. Na Tela 2, só os dois editais da piloto (Barra do Garças e um `pncp-*`) ganham detalhe, ou todos? Hoje toda
+   linha abre `/editais/[id]/`, e esses endereços dão "página não encontrada" até a Tela 2.
+3. O ◔ serve para a Parcial?
+
+No `UX-MESTRE.md` entraram as decisões desta tela, como "em teste". O `CLAUDE.md` ganhou os componentes,
+as tabelas, o script e o "hoje" do protótipo.

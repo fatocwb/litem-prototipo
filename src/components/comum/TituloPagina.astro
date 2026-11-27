@@ -1,0 +1,36 @@
+---
+// Título da página.
+// Origem: molde-ui page-heading-artemis-01 (Molde UI › dashboard › navigation › page-heading).
+// Adaptado:
+//   - sem o quadrado colorido com ícone (no LiTem, cor só para resultado);
+//   - título em <h1> (era <h2>), porque é o título da página;
+//   - sem os três botões do original: no lugar deles, um espaço (<slot />) para as telas que tiverem ações;
+//   - sem o px-6 do original: o respiro lateral vem da página.
+// Para o Laravel: resources/views/components/titulo-pagina.blade.php
+//   (<x-titulo-pagina titulo="Editais" subtitulo="…">botões</x-titulo-pagina>; o <slot /> vira {{ $slot }}).
+interface Props {
+	titulo: string;
+	subtitulo?: string;
+}
+const { titulo, subtitulo } = Astro.props;
+const temAcoes = Astro.slots.has("default");
+---
+
+<!-- molde-ui: page-heading-artemis-01 -->
+<section class="py-8 text-gray-900 dark:text-white">
+	<div class="flex flex-wrap -mx-3 items-center">
+		<div class="w-full lg:w-1/2 flex items-center mb-5 lg:mb-0 px-3">
+			<div>
+				<h1 class="mb-1 text-2xl font-bold font-display">{titulo}</h1>
+				{subtitulo && <p class="text-sm text-gray-500 font-medium dark:text-gray-400">{subtitulo}</p>}
+			</div>
+		</div>
+		{
+			temAcoes && (
+				<div class="w-full lg:w-auto ml-auto px-3">
+					<slot />
+				</div>
+			)
+		}
+	</div>
+</section>

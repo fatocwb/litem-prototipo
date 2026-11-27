@@ -1,0 +1,145 @@
+---
+// Linha de edital: uma linha da lista da página Editais. A linha inteira é um link para o detalhe.
+// Peça própria (autorizada nas Decisões do projeto em 24/11), feita a partir do
+// molde-ui lists-tailwind-01 (Flowind › dashboard › data › lists): mesma estrutura de linha
+// (título + selo em cima, dados em cinza embaixo, separados por "·"), sem o botão e sem o menu "⋮".
+//
+// Regras de montagem do PEDIDO de 27/11 que valem aqui:
+//   - só a exceção ganha marca: o ponto de "novo" (primary), "↻ atualizado" (warning, texto pequeno)
+//     e a lupa da análise profunda; edital já aberto e triagem comum não ganham nada;
+//   - nenhum rótulo repetido ("Disputa em:", "Modo:"...): só os valores, em cinza;
+//   - no máximo um selo (o resultado), sempre com ícone + texto;
+//   - valor e data alinhados à direita, no mesmo formato em todas as linhas.
+//
+// O componente só mostra: a página já entrega os textos prontos (valor formatado, "abre em 5 dias"...).
+// Para o Laravel: resources/views/components/linha-edital.blade.php (@props(['linha'])).
+
+export interface ResultadoLinha {
+	/** Tom do selo: success (Compatível), warning (Revisão), info (Parcial). */
+	tom: "success" | "warning" | "info";
+	icone: string;
+	/** "9 de 10 itens são seus" */
+	texto: string;
+	/** Legenda embaixo do selo: "8 ✓ · 1 ◐" (só os que têm itens). */
+	legenda: { quantidade: number; icone: string; tom: "success" | "gray" | "warning" | "danger"; nome: string }[];
+}
+
+export interface Linha {
+	href: string;
+	objeto_resumo: string;
+	/** Objeto completo, mostrado ao parar o mouse em cima. */
+	objeto: string;
+	novo: boolean;
+	atualizado: boolean;
+	/** Data da análise profunda, já formatada; vazio se não foi feita. */
+	analise_profunda: string | null;
+	orgao: string;
+	local: string;
+	/** Plataforma, ou o motivo na aba Parcial. */
+	detalhe: string | null;
+	resultado: ResultadoLinha | null;
+	/** Texto no lugar do resultado quando não há conferência ("Fora do nicho TI · sem conferência"). */
+	sem_resultado: string | null;
+	/** Linha em cinza (edital fora do nicho). */
+	apagada: boolean;
+	valor: string;
+	abre: string;
+	/** Data e hora completas, mostradas ao parar o mouse em "abre em X dias". */
+	abre_completo: string;
+}
+
+interface Props {
+	linha: Linha;
+}
+const { linha } = Astro.props;
+
+// Cores do selo e dos ícones da legenda (texto colorido sobre o próprio tom claro, como no padrão)
+const SELO = {
+	success: "bg-success-50 text-success-700 dark:bg-success-500/10 dark:text-success-300",
+	warning: "bg-warning-50 text-warning-700 dark:bg-warning-500/10 dark:text-warning-300",
+	info: "bg-info-50 text-info-700 dark:bg-info-500/10 dark:text-info-300",
+};
+const ICONE = {
+	success: "text-success-600 dark:text-success-400",
+	gray: "text-gray-500 dark:text-gray-400",
+	warning: "text-warning-600 dark:text-warning-400",
+	danger: "text-danger-600 dark:text-danger-400",
+};
+const corTexto = linha.apagada ? "text-gray-500 dark:text-gray-400" : "text-gray-900 dark:text-white";
+---
+
+<!-- peça própria: linha de edital, a partir de molde-ui lists-tailwind-01 -->
+<a
+	href={linha.href}
+	class="block px-6 py-4 hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 xl:flex xl:items-center xl:justify-between xl:gap-x-6 dark:hover:bg-gray-700/40"
+>
+	<!-- Esquerda: o que é e de quem é -->
+	<div class="min-w-0 xl:flex-1">
+		<p class={`text-sm font-medium ${corTexto}`} title={linha.objeto}>
+			{linha.objeto_resumo}
+			{
+				linha.novo && (
+					<span class="ml-1.5 inline-block size-2 rounded-full bg-primary-500 align-middle dark:bg-primary-300" title="Novo: você ainda não abriu este edital">
+						<span class="sr-only">(novo)</span>
+					</span>
+				)
+			}
+			{linha.atualizado && <span class="ml-2 text-xs font-medium whitespace-nowrap text-warning-600 dark:text-warning-400" title="O edital mudou desde a última vez que você abriu">↻ atualizado</span>}
+			{
+				linha.analise_profunda && (
+					<span class="ml-1.5 inline-block align-text-bottom text-gray-400 dark:text-gray-500" title={`Análise profunda feita em ${linha.analise_profunda}`}>
+						<svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+							<path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+						</svg>
+						<span class="sr-only">(análise profunda feita)</span>
+					</span>
+				)
+			}
+		</p>
+		<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+			{linha.orgao}
+			<span aria-hidden="true">·</span>
+			{linha.local}
+			{
+				linha.detalhe && (
+					<>
+						<span aria-hidden="true">·</span> {linha.detalhe}
+					</>
+				)
+			}
+		</p>
+	</div>
+
+	<!-- Direita: resultado, valor e data (colunas de largura fixa, para alinhar de uma linha para outra) -->
+	<div class="mt-3 flex items-start justify-between gap-x-6 xl:mt-0 xl:flex-none">
+		<div class="xl:w-44">
+			{
+				linha.resultado ? (
+					<>
+						<span class={`inline-flex items-center gap-x-1 py-1 px-2 text-xs font-medium whitespace-nowrap rounded-badge ${SELO[linha.resultado.tom]}`}>
+							<span aria-hidden="true">{linha.resultado.icone}</span>
+							{linha.resultado.texto}
+						</span>
+						<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+							{linha.resultado.legenda.map((l, i) => (
+								<>
+									{i > 0 && <span aria-hidden="true"> · </span>}
+									<span class="whitespace-nowrap">
+										{l.quantidade} <span class={ICONE[l.tom]} aria-hidden="true">{l.icone}</span>
+										<span class="sr-only">{l.nome}</span>
+									</span>
+								</>
+							))}
+						</p>
+					</>
+				) : (
+					<p class="text-xs text-gray-500 dark:text-gray-400">{linha.sem_resultado}</p>
+				)
+			}
+		</div>
+		<div class="text-right xl:w-32">
+			<p class={`text-sm font-medium tabular-nums whitespace-nowrap ${corTexto}`}>{linha.valor}</p>
+			<p class="mt-1 text-xs whitespace-nowrap text-gray-500 dark:text-gray-400" title={linha.abre_completo}>{linha.abre}</p>
+		</div>
+	</div>
+</a>

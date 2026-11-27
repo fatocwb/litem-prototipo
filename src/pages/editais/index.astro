@@ -1,0 +1,173 @@
+---
+// Tela 1 · Editais (/editais/), PEDIDO de 27/11 no conversa-claude.md.
+//
+// A página faz o papel do controller do Laravel: lê as tabelas (src/data/tabelas/), escolhe as linhas
+// da empresa, junta triagem + edital, formata os textos e entrega tudo pronto para os componentes,
+// que só mostram. No Laravel: EditalController@index + resources/views/editais/index.blade.php.
+import App from "@layouts/App.astro";
+import TituloPagina from "@components/comum/TituloPagina.astro";
+import AvisoPrototipo from "@components/comum/AvisoPrototipo.astro";
+import AbasEditais from "@components/editais/AbasEditais.astro";
+import FiltroRegiao from "@components/editais/FiltroRegiao.astro";
+import LinhaEdital, { type Linha, type ResultadoLinha } from "@components/editais/LinhaEdital.astro";
+import Paginacao from "@components/comum/Paginacao.astro";
+import Vazio from "@components/comum/Vazio.astro";
+import empresas from "@data/tabelas/empresas.json";
+import editais from "@data/tabelas/editais.json";
+import triagens from "@data/tabelas/triagens.json";
+import { reais, dataBR, dataHoraBR, textoAbre } from "@scripts/formatar";
+
+// "Hoje", no protótipo, é o dia e a hora da consulta ao PNCP (16/11/2026, 06:10). Sem isso, como os
+// editais abrem entre 17/11 e 03/12/2026, todos apareceriam como "já abriu". No Laravel: now().
+const HOJE = new Date("2026-11-16T06:10:00-03:00");
+
+// A empresa de quem está usando (no Laravel: auth()->user()->empresa)
+const empresa = empresas[0];
+const editalPorId = new Map(editais.map((e) => [e.id, e]));
+
+// Triagens da empresa, cada uma com o seu edital, na ordem fixa: abertura mais próxima primeiro
+const minhas = triagens
+	.filter((t) => t.empresa_id === empresa.id)
+	.map((t) => ({ t, e: editalPorId.get(t.edital_id)! }))
+	.sort((a, b) => a.e.data_abertura.localeCompare(b.e.data_abertura));
+type Par = (typeof minhas)[number];
+
+// ---------- Abas ----------
+const INICIAL = "compativeis";
+const TRIAGEM = [
+	{ id: "compativeis", nome: "Compatíveis", frase: "Você tem produto para os itens que importam. Item que você não vende, disputado sozinho, não atrapalha." },
+	{ id: "revisao", nome: "Revisão necessária", frase: "Falta um dado para decidir (ex.: a garantia que você consegue). Você responde uma vez e a resposta fica salva." },
+	{ id: "parcial", nome: "Parcial", frase: "Um lote obriga a fornecer vários itens juntos, e você não tem todos." },
+];
+const GERAL = { id: "gerais", nome: "Editais Gerais", frase: "Todos os pregões abertos na região: os de TI, conferidos, e os de outros setores, só com os dados do PNCP." };
+
+// A página entrega uma lista por aba; o Alpine só mostra e esconde
+const listas: Record<string, Par[]> = {
+	compativeis: minhas.filter((p) => p.t.aba === "compativeis"),
+	revisao: minhas.filter((p) => p.t.aba === "revisao"),
+	parcial: minhas.filter((p) => p.t.aba === "parcial"),
+	gerais: minhas,
+};
+const conta = (id: string) => ({ total: listas[id].length });
+
+// O mínimo que o Alpine precisa para filtrar cada linha: estado, distância e se é de TI
+const paraFiltro = Object.fromEntries(Object.entries(listas).map(([aba, pares]) => [aba, pares.map(({ t, e }) => ({ uf: e.uf, km: t.distancia_km, ti: e.setor_ti }))]));
+
+// ---------- Filtro ----------
+const REGIOES = [
+	{ opcoes: [{ valor: "brasil", nome: "Brasil inteiro" }] },
+	{ grupo: "Por estado", opcoes: ["MT", "MS", "GO", "DF"].map((uf) => ({ valor: uf, nome: `Só ${uf}` })) },
+	{
+		grupo: `Perto de ${empresa.municipio}`,
+		opcoes: [
+			{ valor: "100", nome: `Até 100 km de ${empresa.municipio}` },
+			{ valor: "50", nome: `Até 50 km de ${empresa.municipio}` },
+		],
+	},
+];
+const SETORES = [
+	{ valor: "todos", nome: "TI + outros setores" },
+	{ valor: "ti", nome: "Só TI" },
+];
+
+// ---------- Linha de edital: os textos prontos para o componente ----------
+// Resultado de cada aba: sempre ícone + texto (o índigo do "primary" e o azul do "info" são vizinhos)
+const RESULTADO = {
+	compativeis: { tom: "success", icone: "✓" },
+	revisao: { tom: "warning", icone: "⚠︎" }, // ︎: mostra o ⚠ como texto, não como emoji colorido
+	parcial: { tom: "info", icone: "◔" },
+} as const;
+
+function paraLinha({ t, e }: Par): Linha {
+	const daTriagem = t.aba in RESULTADO;
+	let resultado: ResultadoLinha | null = null;
+	if (daTriagem && t.itens_total) {
+		const legenda: ResultadoLinha["legenda"] = [
+			{ quantidade: t.itens_ok ?? 0, icone: "✓", tom: "success" as const, nome: "compatíveis" },
+			{ quantidade: t.itens_mesmo_tipo ?? 0, icone: "◐", tom: "gray" as const, nome: "do mesmo tipo, confira" },
+			{ quantidade: t.itens_revisao ?? 0, icone: "⚠︎", tom: "warning" as const, nome: "em revisão" },
+			{ quantidade: t.itens_nao_atende ?? 0, icone: "✗", tom: "danger" as const, nome: "não atendem" },
+		].filter((l) => l.quantidade > 0);
+		resultado = { ...RESULTADO[t.aba as keyof typeof RESULTADO], texto: `${t.itens_seus} de ${t.itens_total} itens são seus`, legenda };
+	}
+	return {
+		href: `/editais/${e.id}/`,
+		objeto_resumo: e.objeto_resumo,
+		objeto: e.objeto,
+		// O ponto de "novo" só vale para a triagem: edital sem itens seus não pede a sua atenção
+		novo: daTriagem && !t.visto_em,
+		atualizado: t.mudou_desde_visto,
+		analise_profunda: t.analise_profunda_em ? dataBR(t.analise_profunda_em) : null,
+		orgao: e.orgao_nome,
+		local: `${e.municipio}/${e.uf}`,
+		detalhe: t.motivo_parcial ?? e.plataforma,
+		resultado,
+		sem_resultado: resultado ? null : t.aba === "fora_nicho" ? "Fora do nicho TI · sem conferência" : "Sem itens do seu catálogo",
+		apagada: t.aba === "fora_nicho",
+		valor: e.valor_estimado === null ? "Sigiloso" : reais(e.valor_estimado),
+		abre: textoAbre(e.data_abertura, HOJE),
+		abre_completo: dataHoraBR(e.data_abertura),
+	};
+}
+---
+
+<App titulo="Editais" ativo="editais">
+	<main class="max-w-6xl px-6 pb-12" x-data={`listaEditais(${JSON.stringify(paraFiltro)}, '${INICIAL}')`}>
+		<!-- 1. Título -->
+		<TituloPagina titulo="Editais" subtitulo="Triagem automática · atualizada hoje às 06:10" />
+
+		<!-- 2. Aviso do protótipo (uma vez só, no topo) -->
+		<AvisoPrototipo>
+			<span class="font-medium">Protótipo:</span> editais reais do PNCP (consulta de 16/11/2026; os prazos contam a partir desse dia);
+			a conferência é simulada com um catálogo de exemplo (marca fictícia TesteTech).
+		</AvisoPrototipo>
+
+		<div class="mt-8">
+			<!-- 3. Abas com contador -->
+			<AbasEditais triagem={TRIAGEM.map((a) => ({ ...a, ...conta(a.id) }))} geral={{ ...GERAL, ...conta(GERAL.id) }} inicial={INICIAL} />
+
+			<!-- 4. Filtro, com a frase que explica a aba aberta -->
+			<FiltroRegiao regioes={REGIOES} setores={SETORES} abaSetores={GERAL.id}>
+				{
+					[...TRIAGEM, GERAL].map((a) => (
+						<p x-show={`aba === '${a.id}'`} x-cloak={a.id !== INICIAL}>
+							{a.frase}
+						</p>
+					))
+				}
+			</FiltroRegiao>
+
+			<!-- 5. Lista (uma por aba), 6. paginação e 7. vazio, no mesmo cartão -->
+			<div class="overflow-hidden bg-white rounded-card shadow-card dark:bg-gray-800">
+				{
+					Object.entries(listas).map(([aba, pares]) => (
+						<ul role="list" class="divide-y divide-gray-100 dark:divide-gray-700" x-show={`aba === '${aba}'`} x-cloak={aba !== INICIAL}>
+							{pares.map((par, i) => (
+								<li x-show={`mostra('${aba}', ${i})`}>
+									<LinhaEdital linha={paraLinha(par)} />
+								</li>
+							))}
+						</ul>
+					))
+				}
+
+				<div x-show="total === 0" x-cloak>
+					<Vazio titulo="Nenhum edital nesta aba na sua região">
+						<button
+							type="button"
+							x-show="regiao !== 'brasil'"
+							x-on:click="regiao = 'brasil'"
+							class="inline-flex px-4 py-2 text-sm text-gray-50 font-medium bg-primary-500 hover:bg-primary-600 rounded-btn transition duration-300"
+						>
+							Ver Brasil inteiro
+						</button>
+					</Vazio>
+				</div>
+
+				<div x-show="total > porPagina" x-cloak>
+					<Paginacao />
+				</div>
+			</div>
+		</div>
+	</main>
+</App>

@@ -28,6 +28,21 @@ export function diasAte(iso: string, hoje = new Date()) {
 	return Math.round((umDia(iso.slice(0, 10)) - umDia(hojeSP)) / 86_400_000);
 }
 
+/** "26/11/2026, 08h00" a partir de "2026-11-26 08:00:00" (o horário já vem no horário de Brasília) */
+export function dataHoraBR(iso: string) {
+	const hora = iso.slice(11, 16).replace(":", "h");
+	return hora ? `${dataBR(iso)}, ${hora}` : dataBR(iso);
+}
+
+/** Lista de editais: "abre hoje", "abre amanhã", "abre em 5 dias". */
+export function textoAbre(iso: string, hoje = new Date()) {
+	const d = diasAte(iso, hoje);
+	if (d < 0) return "já abriu";
+	if (d === 0) return "abre hoje";
+	if (d === 1) return "abre amanhã";
+	return `abre em ${d} dias`;
+}
+
 export function textoFaltam(iso: string) {
 	const d = diasAte(iso);
 	if (d < 0) return "já passou";

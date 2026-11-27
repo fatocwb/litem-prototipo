@@ -1,0 +1,42 @@
+---
+// Paginação no pé de uma lista: "Mostrando 1 a 10 de 88" e os botões Anterior e Próxima.
+// Origem: molde-ui pagination-trizzle-03 (Molde UI › dashboard › data › pagination).
+// Adaptado:
+//   - texto em português;
+//   - sem a caixa branca e o container próprios: vira o rodapé do cartão da lista (com border-t);
+//   - <button> no lugar de <a href="#">, desligado na primeira e na última página;
+//   - botões no tamanho pequeno do padrão Artemis (py-2 px-3 text-xs);
+//   - as contas saíram do x-data do original e vêm do x-data da página (de, ate, total, pagina,
+//     paginas, anterior(), proxima()), porque a lista também é filtrada.
+// Para o Laravel: resources/views/components/paginacao.blade.php.
+---
+
+<!-- molde-ui: pagination-trizzle-03 -->
+<div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-6 py-4 text-gray-500 dark:border-gray-700 dark:text-gray-400">
+	<p class="text-sm font-medium text-gray-700 dark:text-gray-400">
+		<span>Mostrando</span>
+		<span x-text="de" class="text-gray-600 dark:text-gray-300">1</span>
+		<span>a</span>
+		<span x-text="ate" class="text-gray-600 dark:text-gray-300">10</span>
+		<span>de</span>
+		<span x-text="total" class="text-gray-600 dark:text-gray-300"></span>
+	</p>
+	<div class="flex gap-3">
+		<button
+			type="button"
+			x-on:click="anterior()"
+			x-bind:disabled="pagina === 1"
+			class="py-2 px-3 text-xs text-center font-medium leading-normal text-gray-700 bg-gray-50 hover:bg-gray-100 rounded-btn transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-900 dark:hover:bg-gray-700 dark:text-gray-400"
+		>
+			Anterior
+		</button>
+		<button
+			type="button"
+			x-on:click="proxima()"
+			x-bind:disabled="pagina === paginas"
+			class="py-2 px-3 text-xs text-center font-medium leading-normal text-primary-50 bg-primary-500 hover:bg-primary-600 rounded-btn transition duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+		>
+			Próxima
+		</button>
+	</div>
+</div>

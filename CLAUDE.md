@@ -73,6 +73,13 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
 | Moldura: menu lateral e topo no celular | `vertical-artemis-02` (Molde UI › dashboard › navigation › vertical) | `src/components/moldura/Moldura.astro` |
 | Botão claro/escuro | `navbar-flowbite-01`, só o `#theme-toggle` (Flowind › dashboard › navigation › navbar) | dentro da moldura, ao lado do logo |
 | Tema | `temas/artemis.css` | `src/styles/temas/artemis.css` |
+| Título da página | `page-heading-artemis-01` (Molde UI › dashboard › navigation › page-heading) | `src/components/comum/TituloPagina.astro` |
+| Aviso de protótipo (uma vez, no topo) | `alerts-tailwind-03`, tom info (Flowind › dashboard › announcements › alerts) | `src/components/comum/AvisoPrototipo.astro` |
+| Abas da página Editais | `tabs-tailwind-02` (Flowind › dashboard › navigation › tabs) | `src/components/editais/AbasEditais.astro` |
+| Filtro de região e setores | `section-heading-tailwind-03`, sem título e sem busca (Flowind › dashboard › navigation › section-heading) | `src/components/editais/FiltroRegiao.astro` |
+| **Linha de edital** (peça própria, autorizada em 24/11) | a partir de `lists-tailwind-01` (Flowind › dashboard › data › lists) | `src/components/editais/LinhaEdital.astro` |
+| Paginação | `pagination-trizzle-03` (Molde UI › dashboard › data › pagination) | `src/components/comum/Paginacao.astro` |
+| Estado vazio | `states-dashy-01`, com a imagem `empty2.svg` (Molde UI › dashboard › data › states) | `src/components/comum/Vazio.astro` |
 
 O que foi adaptado em cada um está no comentário do topo do arquivo.
 
@@ -87,6 +94,19 @@ O que foi adaptado em cada um está no comentário do topo do arquivo.
   Laravel**: `src/data/tabelas/<tabela>.json`, cada arquivo = uma lista de linhas, com `id`, colunas em
   `snake_case` e chaves estrangeiras `<tabela>_id` (como o Eloquent vai devolver). A página lê o JSON e
   passa para os componentes por props; o componente não sabe de onde veio o dado.
+  - Nomes de tabela em português e no plural; valores fixos (enums) em minúsculas e sem acento
+    (`compativeis`, `ok`, `por_item`). Desenho das tabelas: PEDIDO de 27/11 no `conversa-claude.md`.
+  - **`ferramentas/gerar_tabelas.mjs`** (`node ferramentas/gerar_tabelas.mjs`) regrava as tabelas a partir
+    dos JSON da v1 e da resposta do PNCP. Hoje gera `empresas`, `editais` e `triagens`. Não editar os JSON
+    à mão: mudar o script e rodar de novo.
+  - Coluna a mais em `triagens`: `distancia_km` (sede da empresa até a cidade do edital, para o filtro
+    "Até 100 km"). Coordenadas aproximadas, em linha reta, no script.
+  - O que é simulado no script: a empresa (TesteTech, Cuiabá-MT), os editais já abertos (`visto_em`),
+    "mudou desde a visita", a análise profunda (só Barra do Garças) e os resumos dos editais da triagem.
+- **"Hoje" do protótipo:** as páginas usam 16/11/2026 06:10 (dia da consulta ao PNCP) para contar
+  "abre em X dias"; senão todos os editais apareceriam como "já abriu". No Laravel: `now()`.
+- **A página faz o papel do controller:** escolhe as linhas, junta as tabelas e formata os textos
+  (`src/scripts/formatar.ts`); o componente recebe tudo pronto.
 
 ## Do Astro para o Blade
 
@@ -129,13 +149,17 @@ npm run build    # gera a pasta dist/ (é o que o Cloudflare publica, via wrangl
 src/
   layouts/App.astro              casca: <head>, tema, fonte DM Sans, Alpine e a moldura
   components/moldura/Moldura.astro  menu lateral (vertical-artemis-02) + botão claro/escuro
-  pages/index.astro              página inicial (por enquanto só a moldura)
-  scripts/app.js                 Alpine.js e a troca de tema (= resources/js/app.js do Laravel)
-  scripts/formatar.ts            dinheiro, datas e "faltam X dias" (da v1)
+  components/comum/              peças de qualquer tela (título, aviso, paginação, vazio)
+  components/editais/            peças da página Editais (abas, filtro, linha de edital)
+  pages/editais/index.astro      Tela 1 · Editais (/ redireciona para cá: astro.config.mjs › redirects)
+  scripts/app.js                 Alpine.js: troca de tema e a lista de editais (= resources/js/app.js)
+  scripts/formatar.ts            dinheiro, datas, "abre em X dias" e "faltam X dias"
+  data/tabelas/                  dados das telas da v2, no formato das tabelas do Laravel (gerados)
   styles/global.css              Tailwind 4 + tema + modo escuro por classe
   styles/temas/artemis.css       tema do Molde UI (cópia, não editar aqui sem motivo)
   data/                          editais reais, catálogo de exemplo e loaders da v1 (manter)
-ferramentas/                     scripts que geram os dados de demonstração (PNCP)
+ferramentas/                     scripts que geram os dados de demonstração (PNCP) e as tabelas da v2
+public/dashy-assets/             imagem do estado vazio (cópia do Molde UI)
 docs/                            wireframe do Miro (PDF e SVG)
 .claude/                         permissões, porteiro do Molde UI e configuração do navegador
 ```

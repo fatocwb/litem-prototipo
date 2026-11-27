@@ -14,6 +14,20 @@ Formato: **Decisão** · por quê · onde · data · status
 - **v2: menu com duas seções, "Principal" (Editais, Meu Catálogo) e "Em breve" (Inteligência de Mercado V1.1, Minhas Propostas V2, Documentos V2), e Configurações embaixo** · mantém a decisão de mostrar para onde o produto vai, mas separa o que já funciona do que ainda não existe (os itens "Em breve" não são links) · moldura · 27/11/2026 · em teste
 - **v2: botão claro/escuro ao lado do logo, escolha lembrada no navegador** · fica no mesmo lugar no computador e na gaveta do celular; a página não "pisca" ao abrir no escuro · moldura · 27/11/2026 · em teste
 
+## v2 · Tela Editais (27/11/2026, regras de montagem do PEDIDO de 27/11)
+
+- **Rotular a exceção, não o padrão** · edital novo ganha um ponto (primary); já aberto não ganha nada; só a análise profunda feita ganha um ícone (lupa cinza) · linha de edital · 27/11/2026 · em teste
+- **O ponto de "novo" só nos editais da triagem** (Compatíveis, Revisão, Parcial) · edital sem itens seus ou fora do nicho não pede atenção; com o ponto, a aba Editais Gerais ficaria cheia de pontos · linha de edital · 27/11/2026 · em teste
+- **Na lista, só os valores, sem rótulos** (órgão · cidade/UF · plataforma, em cinza) · rótulo repetido em cada linha era o que aglomerava a v1; os rótulos aparecem uma vez, no detalhe · linha de edital · 27/11/2026 · em teste
+- **Um selo por linha, o resultado, sempre com ícone + texto** ("✓ 9 de 10 itens são seus") e a legenda embaixo ("8 ✓ · 1 ◐") · o índigo do destaque e o azul do Parcial são vizinhos; "novo" e "↻ atualizado" são marcas pequenas, não selos · linha de edital · 27/11/2026 · em teste
+- **Ícone da Parcial: ◔** · a regra pedia ícone + texto e a Parcial não tinha ícone; ◐ já é "mesmo tipo" · selo e legenda · 27/11/2026 · em teste
+- **Cor só para resultado; cartão sem borda colorida; aviso de protótipo uma vez só, no topo** · a cor volta a significar alguma coisa · página Editais · 27/11/2026 · em teste
+- **Valor e data alinhados à direita, valor sempre completo (R$ 16.547.675,80)** · o mesmo formato em todas as linhas deixa comparar de olho; "mi" e "mil" misturados não alinham · linha de edital · 27/11/2026 · em teste
+- **"abre em 5 dias" na linha, data e hora completas ao parar o mouse** · o prazo relativo é o que decide; a data exata está a um gesto · linha de edital · 27/11/2026 · em teste
+- **A frase que explica a aba fica na mesma linha do filtro** (frase à esquerda, região à direita) · substitui o "?" da v1 sem criar mais uma faixa na tela · página Editais · 27/11/2026 · em teste
+- **Linha lado a lado só a partir de 1280 px; abaixo disso, resultado e valor descem para baixo do texto** · com o menu lateral, em 1024 px o objeto quebrava em 3 linhas · linha de edital · 27/11/2026 · em teste
+- **A aba fica no endereço (#revisao)** · mesma decisão da página do edital na v1: dá para mandar o link direto · página Editais · 27/11/2026 · em teste
+
 ## Página do edital (16/11/2026, a partir da planilha de Barra do Garças)
 
 - **Duas datas no topo: disputa e prazo de esclarecimento, com "faltam X dias"** · são os dois prazos que fazem o fornecedor perder o edital; o de esclarecimento é o que mais se esquece · Cabeçalho · 16/11/2026 · em teste
