@@ -1,0 +1,136 @@
+---
+// Tela 7 · Configurações (/configuracoes/), PEDIDO de 27/11 ("todas as telas").
+// Região, alertas por e-mail e equipe (convite por e-mail; papéis Administrador, Editor e Visualizador).
+// No protótipo nada é gravado ("Salvar" só confirma na tela). No Laravel: ConfiguracoesController
+// (empresas.atende_em/atende_ufs, alertas do usuário, empresa_usuario e convites).
+import App from "@layouts/App.astro";
+import TituloPagina from "@components/comum/TituloPagina.astro";
+import AvisoPrototipo from "@components/comum/AvisoPrototipo.astro";
+import OpcoesCartao from "@components/comum/OpcoesCartao.astro";
+import EscolherEstados from "@components/comum/EscolherEstados.astro";
+import Chave from "@components/comum/Chave.astro";
+import Equipe, { type Pessoa } from "@components/configuracoes/Equipe.astro";
+import empresas from "@data/tabelas/empresas.json";
+import usuarios from "@data/tabelas/usuarios.json";
+import empresaUsuario from "@data/tabelas/empresa_usuario.json";
+import convites from "@data/tabelas/convites.json";
+import { opcoesRegiao, UFS } from "@scripts/regiao";
+import { dataBR } from "@scripts/formatar";
+
+const empresa = empresas[0];
+const eu = usuarios[0]; // no Laravel: auth()->user()
+
+const PAPEIS = [
+	{ valor: "administrador", nome: "Administrador", descricao: "gerencia a equipe, a região e o plano." },
+	{ valor: "editor", nome: "Editor", descricao: "mexe no catálogo, responde as revisões e manda pedidos de cotação." },
+	{ valor: "visualizador", nome: "Visualizador", descricao: "só consulta." },
+];
+const iniciais = (nome: string) =>
+	nome
+		.split(" ")
+		.map((p) => p[0])
+		.slice(0, 2)
+		.join("")
+		.toUpperCase();
+const usuarioPorId = new Map(usuarios.map((u) => [u.id, u]));
+const membros = empresaUsuario.filter((v) => v.empresa_id === empresa.id);
+const pendentes = convites.filter((c) => c.empresa_id === empresa.id);
+const pessoas: Pessoa[] = [
+	...membros.map((v) => {
+		const u = usuarioPorId.get(v.usuario_id)!;
+		return { chave: `u${u.id}`, nome: u.id === eu.id ? `${u.nome} (você)` : u.nome, detalhe: u.email, iniciais: iniciais(u.nome), papel: v.papel, situacao: "Ativo", voce: u.id === eu.id };
+	}),
+	...pendentes.map((c) => ({
+		chave: `c${c.id}`,
+		nome: c.email,
+		detalhe: `Enviado em ${dataBR(c.enviado_em)} · expira em ${dataBR(c.expira_em)}`,
+		iniciais: c.email.slice(0, 2).toUpperCase(),
+		papel: c.papel,
+		situacao: "Convite pendente",
+		voce: false,
+	})),
+];
+// Plano de exemplo: cobrança por CNPJ, com 3 pessoas incluídas (v1: "2 a 3 usuários incluídos")
+const LUGARES = 3;
+
+const inicial = {
+	regiao: empresa.atende_em,
+	ufs: empresa.atende_ufs,
+	cidade: `${empresa.municipio}/${empresa.uf}`,
+	email: eu.email,
+	alertaNovo: eu.alerta_edital_novo,
+	alertaRetificacao: eu.alerta_retificacao,
+	papeis: Object.fromEntries(PAPEIS.map((p) => [p.valor, p.nome])),
+};
+
+const CARTAO = "p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white";
+const ROTULO = "block text-sm font-semibold text-gray-900 dark:text-white font-display";
+const CAMPO =
+	"mt-1 block w-full py-2 px-3 text-sm text-gray-900 placeholder-gray-500 bg-white border border-gray-200 rounded-input focus:outline-hidden focus:ring-2 focus:ring-primary-500/50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-900 dark:border-gray-700";
+const PRIMARIO = "inline-flex items-center justify-center py-2 px-4 text-sm font-medium rounded-btn shadow-btn text-white bg-primary-500 hover:bg-primary-400";
+const H2 = "text-xl font-bold font-display text-gray-900 dark:text-white";
+const SUB = "mt-1 mb-4 text-sm text-gray-500 dark:text-gray-400";
+---
+
+<App titulo="Configurações" ativo="configuracoes">
+	<main class="max-w-5xl px-6 pb-12" x-data={`configuracoes(${JSON.stringify(inicial)})`}>
+		<TituloPagina titulo="Configurações" subtitulo="A região e os alertas filtram os editais e recalculam a compatibilidade." />
+
+		<AvisoPrototipo>
+			<span class="font-medium">Protótipo:</span> nada é gravado. As pessoas e os e-mails são fictícios (domínio .example).
+		</AvisoPrototipo>
+
+		<div class="mt-8 space-y-10">
+			<!-- Região -->
+			<section>
+				<h2 class={H2}>Região</h2>
+				<p class={SUB}>Onde você atende. A lista de editais e os alertas seguem esta região.</p>
+				<div class={CARTAO}>
+					<label class={`${ROTULO} max-w-sm`}>
+						Sua cidade
+						<input x-model="cidade" type="text" class={CAMPO} />
+					</label>
+					<div class="mt-6">
+						<OpcoesCartao nome="regiao" modelo="regiao" opcoes={opcoesRegiao(empresa.municipio, empresa.uf)} rotulo="Onde você atende" colunas={2} />
+					</div>
+					<div class="mt-6" x-show="regiao === 'estados'" x-cloak>
+						<EscolherEstados ufs={UFS} modelo="ufs" />
+					</div>
+					<div class="mt-6 flex flex-wrap items-center gap-4">
+						<button type="button" class={PRIMARIO} x-on:click="salvar('regiao')">Salvar região</button>
+						<span class="text-sm text-gray-500 dark:text-gray-400" x-show="salvo === 'regiao'" x-cloak>Salvo (simulação).</span>
+						<a href="/primeiro-acesso/" class="ml-auto text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300">Refazer o primeiro acesso</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Alertas -->
+			<section>
+				<h2 class={H2}>Alertas por e-mail</h2>
+				<p class={SUB}>Seguem a região salva aqui, não o filtro do momento na lista de editais.</p>
+				<div class={CARTAO}>
+					<label class={`${ROTULO} max-w-sm`}>
+						E-mail
+						<input x-model="email" type="email" class={CAMPO} />
+					</label>
+					<div class="mt-6 space-y-4">
+						<Chave id="cfg-novo" modelo="alertaNovo" nome="Edital novo compatível" descricao="Um e-mail por dia, só com os editais novos da sua região." />
+						<Chave id="cfg-retificacao" modelo="alertaRetificacao" nome="Retificação em edital que você abriu" descricao="Quando a data, o Termo de Referência ou um anexo mudar." />
+						<Chave id="cfg-whatsapp" modelo="alertaWhatsapp" nome="Resumo pelo WhatsApp (V2)" descricao="Em breve." desligada />
+					</div>
+					<div class="mt-6 flex items-center gap-4">
+						<button type="button" class={PRIMARIO} x-on:click="salvar('alertas')">Salvar alertas</button>
+						<span class="text-sm text-gray-500 dark:text-gray-400" x-show="salvo === 'alertas'" x-cloak>Salvo (simulação).</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- Equipe -->
+			<section>
+				<h2 class={H2}>Equipe</h2>
+				<p class={SUB}>Convide pessoas e defina o que cada uma pode fazer. A cobrança é por CNPJ, com {LUGARES} pessoas incluídas.</p>
+				<Equipe pessoas={pessoas} papeis={PAPEIS} lugares={`${pessoas.length} de ${LUGARES} lugares do plano usados`} />
+			</section>
+		</div>
+	</main>
+</App>

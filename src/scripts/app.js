@@ -350,5 +350,33 @@ Alpine.data("primeiroAcesso", (inicial) => ({
 	},
 }));
 
+// ---------- Configurações (/configuracoes/) ----------
+// Região, alertas e equipe. No protótipo nada é gravado: "Salvar" só confirma na tela.
+Alpine.data("configuracoes", (inicial) => ({
+	regiao: inicial.regiao,
+	ufs: inicial.ufs,
+	cidade: inicial.cidade,
+	email: inicial.email,
+	alertaNovo: inicial.alertaNovo,
+	alertaRetificacao: inicial.alertaRetificacao,
+	alertaWhatsapp: false,
+	salvo: null, // "regiao" · "alertas"
+	novoEmail: "",
+	novoPapel: "editor",
+	convitesNovos: [],
+	removidos: [],
+
+	salvar(parte) {
+		this.salvo = parte;
+		setTimeout(() => (this.salvo = null), 2500);
+	},
+	convidar() {
+		const email = this.novoEmail.trim();
+		if (!email || this.convitesNovos.some((c) => c.email === email)) return;
+		this.convitesNovos.push({ email, papelNome: inicial.papeis[this.novoPapel] });
+		this.novoEmail = "";
+	},
+}));
+
 window.Alpine = Alpine;
 Alpine.start();
