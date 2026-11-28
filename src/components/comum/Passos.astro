@@ -1,0 +1,61 @@
+---
+// Indicador de passos (1 Enviar · 2 Conferir · 3 Resumo...). Usado em Importar catálogo e Primeiro acesso.
+// Origem: molde-ui steps-tailwind-01 (Flowind › dashboard › navigation › steps).
+// Adaptado:
+//   - os passos vêm por prop e o passo atual vem da variável "passo" do x-data da página (Alpine):
+//     passo feito ganha o círculo cheio com ✓, o atual a borda primary e o número, o seguinte fica cinza;
+//   - os passos não são links (só se avança pelos botões de cada passo), por isso <div> no lugar de <a>;
+//   - sem o container max-w-7xl e o px do original (o respiro vem da página).
+// Para o Laravel: resources/views/components/passos.blade.php (@props(['passos'])).
+interface Passo {
+	nome: string;
+	descricao: string;
+}
+interface Props {
+	passos: Passo[];
+}
+const { passos } = Astro.props;
+
+const CIRCULO = "flex size-10 shrink-0 items-center justify-center rounded-full";
+---
+
+<!-- molde-ui: steps-tailwind-01 -->
+<div class="lg:border-t lg:border-b lg:border-gray-200 bg-white rounded-card shadow-card lg:shadow-none lg:bg-white text-gray-900 dark:bg-gray-800 dark:lg:border-gray-700 dark:text-white">
+	<nav aria-label="Passos">
+		<ol role="list" class="overflow-hidden rounded-card lg:flex lg:border-r lg:border-l lg:border-gray-200 dark:lg:border-gray-700">
+			{
+				passos.map((p, i) => {
+					const n = i + 1;
+					return (
+						<li class="relative overflow-hidden lg:flex-1" x-bind:aria-current={`passo === ${n} ? 'step' : null`}>
+							<div class="overflow-hidden border border-gray-200 lg:border-0 dark:border-gray-700">
+								<span class="absolute top-0 left-0 h-full w-1 lg:top-auto lg:bottom-0 lg:h-1 lg:w-full" x-bind:class={`passo === ${n} ? 'bg-primary-500' : 'bg-transparent'`} aria-hidden="true" />
+								<span class="flex items-start px-6 py-5 text-sm font-medium">
+									<span class={`${CIRCULO} bg-primary-500`} x-show={`passo > ${n}`} x-cloak>
+										<svg class="size-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+											<path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd"></path>
+										</svg>
+										<span class="sr-only">(feito)</span>
+									</span>
+									<span
+										class={`${CIRCULO} border-2`}
+										x-show={`passo <= ${n}`}
+										x-bind:class={`passo === ${n} ? 'border-primary-500 text-primary-500 dark:text-primary-300' : 'border-gray-300 text-gray-500 dark:border-gray-600 dark:text-gray-400'`}
+									>
+										{String(n).padStart(2, "0")}
+									</span>
+									<span class="mt-0.5 ml-4 flex min-w-0 flex-col">
+										<span class="text-sm font-medium" x-bind:class={`passo === ${n} ? 'text-primary-500 dark:text-primary-300' : ''`}>
+											{p.nome}
+										</span>
+										<span class="text-sm font-medium text-gray-500 dark:text-gray-400">{p.descricao}</span>
+									</span>
+								</span>
+							</div>
+						</li>
+					);
+				})
+			}
+		</ol>
+	</nav>
+</div>

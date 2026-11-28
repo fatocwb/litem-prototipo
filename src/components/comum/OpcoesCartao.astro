@@ -1,0 +1,44 @@
+---
+// Escolha de uma opção entre poucas, em cartões (ex.: "Onde você atende?", "Arquivar todos · Manter todos").
+// Origem: molde-ui inputs-tailwind-01 (Flowind › dashboard › data › inputs), cartões de rádio.
+// Adaptado:
+//   - opções por prop, cada uma com nome e uma explicação curta embaixo; sem o preço à direita;
+//   - ligadas ao Alpine com x-model (a variável vem por prop: "modelo"), por isso o input não é sr-only
+//     só de enfeite: ele guarda a escolha;
+//   - em grade de 2 colunas a partir de 640 px quando "colunas" = 2 (o original é uma coluna);
+//   - raio e sombra do tema (rounded-card e shadow-btn), borda cinza do tema.
+// Para o Laravel: resources/views/components/opcoes-cartao.blade.php (@props(['nome', 'modelo', 'opcoes'])).
+interface Opcao {
+	valor: string;
+	nome: string;
+	descricao?: string;
+}
+interface Props {
+	/** name do grupo de rádio */
+	nome: string;
+	/** variável do Alpine que guarda a escolha */
+	modelo: string;
+	opcoes: Opcao[];
+	rotulo: string;
+	colunas?: 1 | 2;
+}
+const { nome, modelo, opcoes, rotulo, colunas = 1 } = Astro.props;
+---
+
+<!-- molde-ui: inputs-tailwind-01 -->
+<fieldset aria-label={rotulo} class="text-gray-900 dark:text-white">
+	<div class={colunas === 2 ? "grid gap-4 sm:grid-cols-2" : "space-y-4"}>
+		{
+			opcoes.map((o) => (
+				<label class="relative block cursor-pointer rounded-card border border-gray-200 bg-white px-6 py-4 shadow-btn focus:outline-hidden group dark:bg-gray-800 dark:border-gray-700">
+					<input type="radio" name={nome} value={o.valor} class="sr-only" x-model={modelo} />
+					<span class="flex flex-col text-sm">
+						<span class="font-medium text-gray-900 dark:text-white">{o.nome}</span>
+						{o.descricao && <span class="text-gray-500 dark:text-gray-400">{o.descricao}</span>}
+					</span>
+					<span class="pointer-events-none absolute -inset-px rounded-card border-2 border-transparent group-has-checked:border-primary-500 group-has-focus-visible:outline-2 group-has-focus-visible:outline-primary-500" aria-hidden="true" />
+				</label>
+			))
+		}
+	</div>
+</fieldset>

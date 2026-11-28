@@ -1,0 +1,56 @@
+---
+// Resumo da importação: os produtos que entram, mudam ou saem do catálogo com a planilha nova.
+// Origem: molde-ui lists-tailwind-01 (Flowind › dashboard › data › lists), sem o botão e sem o menu "⋮".
+// Adaptado:
+//   - um cartão com um grupo por situação (Novos, Alterados, Não estão na planilha nova), cada um com
+//     o título e a contagem; o que mudou vai em cinza embaixo do nome;
+//   - no grupo "saíram", quando a página pede ("escolher"), cada linha ganha uma caixa de marcar
+//     ("Manter este produto"), ligada ao Alpine (manter[modelo]).
+// Para o Laravel: resources/views/components/resumo-importacao.blade.php (@props(['grupos'])).
+interface Linha {
+	modelo: string;
+	nome: string;
+	mudanca: string | null;
+}
+interface Grupo {
+	titulo: string;
+	linhas: Linha[];
+	/** Mostra a caixa "Manter este produto" quando a expressão do Alpine for verdadeira */
+	escolherX?: string;
+}
+interface Props {
+	grupos: Grupo[];
+}
+const { grupos } = Astro.props;
+---
+
+<!-- molde-ui: lists-tailwind-01 -->
+<section class="bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+	{
+		grupos.map((g) => (
+			<div class="border-b border-gray-100 last:border-0 dark:border-gray-700">
+				<h3 class="px-6 pt-5 text-sm font-semibold font-display">
+					{g.titulo} <span class="font-normal text-gray-500 dark:text-gray-400">({g.linhas.length})</span>
+				</h3>
+				<ul role="list" class="divide-y divide-gray-100 dark:divide-gray-700">
+					{g.linhas.map((l) => (
+						<li class="flex items-center justify-between gap-x-6 px-6 py-4">
+							<div class="min-w-0">
+								<p class="text-sm/6 font-semibold text-gray-900 dark:text-white">
+									{l.modelo} <span class="font-normal text-gray-500 dark:text-gray-400">· {l.nome}</span>
+								</p>
+								{l.mudanca && <p class="mt-1 text-xs/5 text-gray-500 dark:text-gray-400">{l.mudanca}</p>}
+							</div>
+							{g.escolherX && (
+								<label class="flex flex-none items-center gap-2 text-sm text-gray-700 dark:text-gray-200" x-show={g.escolherX} x-cloak>
+									<input type="checkbox" class="size-4 rounded-sm border-gray-300 accent-primary-500" x-model={`manter['${l.modelo}']`} />
+									Manter este produto
+								</label>
+							)}
+						</li>
+					))}
+				</ul>
+			</div>
+		))
+	}
+</section>

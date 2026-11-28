@@ -1,0 +1,41 @@
+---
+// Aviso na página com título e texto (ex.: "Catálogo salvo").
+// Origem: molde-ui alerts-tailwind-01 (Flowind › dashboard › announcements › alerts), o mesmo do aviso
+// "mudou desde a sua última visita", aqui com o tom por prop: success (deu certo) ou warning (atenção).
+// Adaptado: título por prop, texto pelo <slot />; ícone de ✓ no tom success; raio do tema (rounded-card).
+// Para o Laravel: resources/views/components/alerta.blade.php (@props(['titulo', 'tom'])).
+interface Props {
+	titulo: string;
+	tom?: "success" | "warning";
+}
+const { titulo, tom = "success" } = Astro.props;
+const CORES = {
+	success: { fundo: "bg-success-50 dark:bg-success-500/10", icone: "text-success-400", titulo: "text-success-800 dark:text-success-300", texto: "text-success-700 dark:text-success-300" },
+	warning: { fundo: "bg-warning-50 dark:bg-warning-500/10", icone: "text-warning-400", titulo: "text-warning-800 dark:text-warning-300", texto: "text-warning-700 dark:text-warning-300" },
+}[tom];
+---
+
+<!-- molde-ui: alerts-tailwind-01 -->
+<div class={`rounded-card p-4 text-gray-900 dark:text-white ${CORES.fundo}`} role="status">
+	<div class="flex">
+		<div class="shrink-0">
+			{
+				tom === "success" ? (
+					<svg class={`size-5 ${CORES.icone}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+						<path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+					</svg>
+				) : (
+					<svg class={`size-5 ${CORES.icone}`} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+						<path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd" />
+					</svg>
+				)
+			}
+		</div>
+		<div class="ml-3">
+			<h3 class={`text-sm font-medium font-display ${CORES.titulo}`}>{titulo}</h3>
+			<div class={`mt-2 text-sm ${CORES.texto}`}>
+				<slot />
+			</div>
+		</div>
+	</div>
+</div>

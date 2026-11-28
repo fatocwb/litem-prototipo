@@ -1,0 +1,65 @@
+---
+// "Conferir as colunas" da importação: cada coluna da planilha, um exemplo e o campo do LiTem sugerido.
+// Origem: molde-ui tables-tailwind-02 (Flowind › dashboard › data › tables), o mesmo da tabela de itens.
+// Adaptado: dentro de um cartão, com título e explicação; a última coluna é uma caixa de seleção (o campo
+// do LiTem), já com a sugestão escolhida; sem ordenação e sem o botão "Add user".
+// Para o Laravel: resources/views/components/tabela-colunas.blade.php (@props(['colunas', 'campos'])).
+interface Coluna {
+	id: number;
+	coluna_planilha: string;
+	exemplo: string;
+	/** coluna do LiTem sugerida (vazio = ignorar) */
+	campo: string | null;
+}
+interface Props {
+	titulo: string;
+	descricao: string;
+	colunas: Coluna[];
+	campos: { valor: string; nome: string }[];
+}
+const { titulo, descricao, colunas, campos } = Astro.props;
+const TH = "px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white";
+const SELECT =
+	"py-2 pl-3 pr-8 text-sm text-gray-900 bg-white border border-gray-200 rounded-input focus:outline-hidden focus:ring-2 focus:ring-primary-500/50 dark:text-white dark:bg-gray-900 dark:border-gray-700";
+---
+
+<!-- molde-ui: tables-tailwind-02 -->
+<section class="bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+	<div class="px-6 pt-6">
+		<h2 class="text-base font-semibold font-display">{titulo}</h2>
+		<p class="mt-1 text-sm text-gray-700 dark:text-gray-200">{descricao}</p>
+	</div>
+	<div class="mt-4 overflow-x-auto">
+		<table class="min-w-full divide-y divide-gray-300 dark:divide-gray-600">
+			<thead>
+				<tr>
+					<th scope="col" class={`${TH} pl-6`}>Coluna da planilha</th>
+					<th scope="col" class={TH}>Exemplo (1ª linha)</th>
+					<th scope="col" class={`${TH} pr-6`}>Campo no LiTem</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+				{
+					colunas.map((c) => (
+						<tr>
+							<td class="py-4 pr-3 pl-6 text-sm font-medium whitespace-nowrap text-gray-900 dark:text-white">{c.coluna_planilha}</td>
+							<td class="px-3 py-4 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">{c.exemplo}</td>
+							<td class="py-4 pr-6 pl-3 text-sm">
+								<label class="sr-only" for={`campo-${c.id}`}>
+									Campo para a coluna {c.coluna_planilha}
+								</label>
+								<select id={`campo-${c.id}`} class={SELECT}>
+									{campos.map((o) => (
+										<option value={o.valor} selected={o.valor === (c.campo ?? "")}>
+											{o.nome}
+										</option>
+									))}
+								</select>
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</section>

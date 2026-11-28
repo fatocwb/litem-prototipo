@@ -306,5 +306,29 @@ Alpine.data("familiaCatalogo", (disponibilidades) => ({
 	},
 }));
 
+// ---------- Importar catálogo (/catalogo/importar/) ----------
+// Só os passos e as escolhas; no protótipo o arquivo não é lido.
+Alpine.data("importarCatalogo", (exemplo) => ({
+	exemplo,
+	passo: 1,
+	arquivo: "",
+	modo: "completa", // completa · adicionar
+	saida: "arquivar", // arquivar · manter · escolher
+	manter: {}, // modelo → true (no "escolher um a um")
+	salvo: false,
+
+	escolher(nome) {
+		if (!nome) return;
+		this.arquivo = nome;
+		this.passo = 2;
+	},
+	textoConfirmar() {
+		if (this.modo === "adicionar") return "Entram os produtos novos e as mudanças. O resto do catálogo fica como está.";
+		const fica = Object.values(this.manter).filter(Boolean).length;
+		const saida = { arquivar: "os que não estão na planilha nova serão arquivados", manter: "os que não estão na planilha nova continuam no catálogo", escolher: `dos que não estão na planilha nova, ${fica} ${fica === 1 ? "fica" : "ficam"} e o resto é arquivado` }[this.saida];
+		return `Entram os produtos novos e as mudanças; ${saida}.`;
+	},
+}));
+
 window.Alpine = Alpine;
 Alpine.start();
