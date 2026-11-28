@@ -1,0 +1,39 @@
+---
+// Chave liga/desliga com nome e explicação (ex.: "Edital novo compatível", nos alertas por e-mail).
+// Origem: molde-ui inputs-dashy-08 (Molde UI › dashboard › data › inputs), o mesmo da chave
+// "Mostrar o nome do órgão" dos pedidos de cotação.
+// Adaptado:
+//   - sem o cartão e os textos "Off/On" do original: a chave fica à esquerda do nome e da explicação;
+//   - role="switch" e aria-checked (para leitor de tela); primary quando ligada;
+//   - ligada ao Alpine pela variável que a página passa ("modelo"); "desligada" mostra a chave apagada
+//     e sem clique (ex.: WhatsApp, que é da V2).
+// Para o Laravel: resources/views/components/chave.blade.php (@props(['modelo', 'nome', 'descricao'])).
+interface Props {
+	modelo: string;
+	nome: string;
+	descricao?: string;
+	desligada?: boolean;
+	id: string;
+}
+const { modelo, nome, descricao, desligada = false, id } = Astro.props;
+---
+
+<!-- molde-ui: inputs-dashy-08 -->
+<div class={`flex items-start gap-3 ${desligada ? "opacity-60" : ""}`}>
+	<button
+		type="button"
+		role="switch"
+		class="mt-0.5 flex shrink-0 items-center justify-start p-0.5 w-9 h-5 rounded-full transition-colors disabled:cursor-not-allowed"
+		x-bind:class={`${modelo} ? 'bg-primary-500' : 'bg-gray-200 dark:bg-gray-700'`}
+		x-bind:aria-checked={`${modelo} ? 'true' : 'false'`}
+		aria-labelledby={`${id}-nome`}
+		disabled={desligada}
+		x-on:click={`${modelo} = !${modelo}`}
+	>
+		<span class="relative inline-block w-4 h-4 bg-white rounded-full transition-all dark:bg-gray-800" x-bind:class={`${modelo} ? 'left-4' : 'left-0'`}></span>
+	</button>
+	<div class="text-sm">
+		<p id={`${id}-nome`} class="font-semibold text-gray-900 dark:text-white">{nome}</p>
+		{descricao && <p class="text-gray-500 dark:text-gray-400">{descricao}</p>}
+	</div>
+</div>

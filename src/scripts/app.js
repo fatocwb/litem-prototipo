@@ -330,5 +330,25 @@ Alpine.data("importarCatalogo", (exemplo) => ({
 	},
 }));
 
+// ---------- Primeiro acesso (/primeiro-acesso/) e região em Configurações ----------
+// "inicial" chega da página: { regiao, ufs, cidade, email }. No protótipo nada é gravado.
+const NOME_REGIAO = { cidade: "só da sua cidade", raio_50: "de até 50 km da sua cidade", raio_100: "de até 100 km da sua cidade", estado: "de todo o seu estado", brasil: "do Brasil inteiro" };
+Alpine.data("primeiroAcesso", (inicial) => ({
+	passo: 1,
+	pronto: false,
+	regiao: inicial.regiao,
+	ufs: inicial.ufs,
+	cidade: inicial.cidade,
+	email: inicial.email,
+	alertaNovo: true,
+	alertaRetificacao: true,
+	alertaWhatsapp: false,
+
+	resumo() {
+		const onde = this.regiao === "estados" ? (this.ufs.length ? `dos estados ${this.ufs.join(", ")}` : "dos estados que você escolher") : NOME_REGIAO[this.regiao];
+		return `Você vai ver os editais ${onde} (${this.cidade}). Os alertas vão para ${this.email || "o seu e-mail"}.`;
+	},
+}));
+
 window.Alpine = Alpine;
 Alpine.start();

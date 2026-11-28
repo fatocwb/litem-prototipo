@@ -1,0 +1,107 @@
+---
+// Tela 6 · Primeiro acesso (/primeiro-acesso/), PEDIDO de 27/11 ("todas as telas").
+// Três passos, como na v1: 1 "Onde você atende?" (só a cidade, 50 km, 100 km, o estado, estados
+// escolhidos ou Brasil inteiro) · 2 Catálogo (importar agora ou depois) · 3 Alertas por e-mail.
+// No protótipo nada é gravado; no Laravel: PrimeiroAcessoController (salva em empresas.atende_em,
+// empresas.atende_ufs e nos alertas do usuário).
+import App from "@layouts/App.astro";
+import TituloPagina from "@components/comum/TituloPagina.astro";
+import AvisoPrototipo from "@components/comum/AvisoPrototipo.astro";
+import Passos from "@components/comum/Passos.astro";
+import OpcoesCartao from "@components/comum/OpcoesCartao.astro";
+import EscolherEstados from "@components/comum/EscolherEstados.astro";
+import Chave from "@components/comum/Chave.astro";
+import Alerta from "@components/comum/Alerta.astro";
+import empresas from "@data/tabelas/empresas.json";
+import usuarios from "@data/tabelas/usuarios.json";
+import { opcoesRegiao, UFS } from "@scripts/regiao";
+
+const empresa = empresas[0];
+const usuario = usuarios[0]; // no Laravel: auth()->user()
+const inicial = { regiao: empresa.atende_em, ufs: empresa.atende_ufs, cidade: `${empresa.municipio}/${empresa.uf}`, email: usuario.email };
+
+const PASSOS = [
+	{ nome: "Região", descricao: "onde você atende" },
+	{ nome: "Catálogo", descricao: "o que você vende" },
+	{ nome: "Alertas", descricao: "quando avisar" },
+];
+
+const BOTAO = "inline-flex items-center justify-center py-2 px-4 text-sm font-medium rounded-btn shadow-btn";
+const PRIMARIO = `${BOTAO} text-white bg-primary-500 hover:bg-primary-400`;
+const SECUNDARIO = `${BOTAO} text-gray-900 bg-white ring-1 ring-gray-300 ring-inset hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-700`;
+const CARTAO = "p-6 bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white";
+const ROTULO = "block text-sm font-semibold text-gray-900 dark:text-white font-display";
+const CAMPO =
+	"mt-1 block w-full py-2 px-3 text-sm text-gray-900 placeholder-gray-500 bg-white border border-gray-200 rounded-input focus:outline-hidden focus:ring-2 focus:ring-primary-500/50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-900 dark:border-gray-700";
+---
+
+<App titulo="Primeiro acesso">
+	<main class="max-w-4xl px-6 pb-12" x-data={`primeiroAcesso(${JSON.stringify(inicial)})`}>
+		<TituloPagina titulo="Bem-vindo ao LiTem" subtitulo="Três perguntas rápidas para mostrar só os editais que fazem sentido para você." />
+
+		<AvisoPrototipo>
+			<span class="font-medium">Protótipo:</span> as respostas não são gravadas. A empresa de exemplo é a TesteTech, de {empresa.municipio}/{empresa.uf}.
+		</AvisoPrototipo>
+
+		<div class="mt-8 space-y-8">
+			<Passos passos={PASSOS} />
+
+			<!-- 1. Onde você atende? -->
+			<section class={CARTAO} x-show="passo === 1">
+				<h2 class="text-lg font-semibold font-display">Onde você atende?</h2>
+				<label class={`${ROTULO} mt-4 max-w-sm`}>
+					Sua cidade
+					<input x-model="cidade" type="text" class={CAMPO} />
+				</label>
+				<div class="mt-6">
+					<OpcoesCartao nome="regiao" modelo="regiao" opcoes={opcoesRegiao(empresa.municipio, empresa.uf)} rotulo="Onde você atende" colunas={2} />
+				</div>
+				<div class="mt-6" x-show="regiao === 'estados'" x-cloak>
+					<EscolherEstados ufs={UFS} modelo="ufs" />
+				</div>
+				<p class="mt-6 text-xs text-gray-500 dark:text-gray-400">
+					Edital sem cidade informada aparece sempre, com "local não informado". Os alertas por e-mail seguem esta região. Você muda quando quiser em Configurações.
+				</p>
+				<button type="button" class={`${PRIMARIO} mt-6`} x-on:click="passo = 2">Continuar</button>
+			</section>
+
+			<!-- 2. Catálogo -->
+			<section class={CARTAO} x-show="passo === 2" x-cloak>
+				<h2 class="text-lg font-semibold font-display">Seu catálogo</h2>
+				<p class="mt-1 text-sm text-gray-700 dark:text-gray-200">
+					Com o catálogo, o LiTem confere cada edital item por item. Sem ele, você vê os editais, mas sem a conferência.
+				</p>
+				<div class="mt-6 flex flex-wrap gap-3">
+					<button type="button" class={SECUNDARIO} x-on:click="passo = 1">Voltar</button>
+					<a href="/catalogo/importar/" class={PRIMARIO}>Importar planilha agora</a>
+					<button type="button" class={SECUNDARIO} x-on:click="passo = 3">Fazer depois</button>
+				</div>
+			</section>
+
+			<!-- 3. Alertas -->
+			<section class={CARTAO} x-show="passo === 3 && !pronto" x-cloak>
+				<h2 class="text-lg font-semibold font-display">Alertas por e-mail</h2>
+				<label class={`${ROTULO} mt-4 max-w-sm`}>
+					E-mail para os alertas
+					<input x-model="email" type="email" class={CAMPO} />
+				</label>
+				<div class="mt-6 space-y-4">
+					<Chave id="alerta-novo" modelo="alertaNovo" nome="Edital novo compatível" descricao="Um e-mail por dia, só com os editais novos da sua região." />
+					<Chave id="alerta-retificacao" modelo="alertaRetificacao" nome="Retificação em edital que você abriu" descricao="Quando a data, o Termo de Referência ou um anexo mudar." />
+					<Chave id="alerta-whatsapp" modelo="alertaWhatsapp" nome="Resumo pelo WhatsApp (V2)" descricao="Em breve." desligada />
+				</div>
+				<div class="mt-6 flex flex-wrap gap-3">
+					<button type="button" class={SECUNDARIO} x-on:click="passo = 2">Voltar</button>
+					<button type="button" class={PRIMARIO} x-on:click="pronto = true">Concluir</button>
+				</div>
+			</section>
+
+			<div x-show="pronto" x-cloak>
+				<Alerta titulo="Pronto!">
+					<p x-text="resumo()"></p>
+					<p class="mt-3"><a href="/editais/" class="font-medium underline">Ver os editais</a></p>
+				</Alerta>
+			</div>
+		</div>
+	</main>
+</App>

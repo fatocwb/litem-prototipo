@@ -1,0 +1,27 @@
+---
+// Caixas de marcar dos estados (para "Estados que eu escolher").
+// Origem: molde-ui inputs-dashy-09 (Molde UI › dashboard › data › inputs), as caixas de marcar do
+// "Why do you want to use Dashy?", em grade de 4 a 9 colunas (são 27 estados) e sem o cartão do original.
+// Ligadas ao Alpine pela lista que a página passa ("modelo"), com x-model.
+// Para o Laravel: resources/views/components/escolher-estados.blade.php (@props(['ufs', 'modelo'])).
+interface Props {
+	ufs: string[];
+	modelo: string;
+}
+const { ufs, modelo } = Astro.props;
+---
+
+<!-- molde-ui: inputs-dashy-09 -->
+<fieldset class="text-gray-900 dark:text-white">
+	<legend class="text-sm font-semibold font-display">Quais estados?</legend>
+	<div class="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-7 lg:grid-cols-9">
+		{
+			ufs.map((uf) => (
+				<label class="flex items-center gap-2 text-sm">
+					<input type="checkbox" value={uf} x-model={modelo} class="size-4 rounded-sm border-gray-300 accent-primary-500" />
+					{uf}
+				</label>
+			))
+		}
+	</div>
+</fieldset>
