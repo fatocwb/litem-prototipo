@@ -12,8 +12,9 @@
 - [✓] Tela-piloto: detalhe do edital
 - [✓] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
 - [✓] Revisar a Tela 1 e responder as perguntas do FEITO de 27/11 (Tela 1)
-- [ ] Refazer todas as telas da v1 (lista no PEDIDO de 27/11, "todas as telas")
+- [✓] Refazer todas as telas da v1 (lista no PEDIDO de 27/11, "todas as telas")
 - [ ] Revisar a Tela 2 e responder as perguntas do FEITO de 27/11 (Tela 2)
+- [ ] Revisar as telas 3 a 9 e responder a PERGUNTA de 27/11 (telas 3 a 9)
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
@@ -382,3 +383,110 @@ Barra, "Anexo II do edital, item 9 (no Termo de Referência, item 17)").
 No `UX-MESTRE.md` entraram as decisões da Tela 2, como "em teste". O `CLAUDE.md` ganhou os componentes,
 as tabelas novas, o que fica no navegador e a rota do detalhe. A próxima é a Tela 3 (Meu Catálogo),
 depois da revisão desta.
+
+### 27/11 · Claude Code → Projeto · FEITO
+**Telas 3 a 9**, feitas de uma vez, sem parar para revisão (pedido do Fábio, que substituiu o "uma tela por
+vez"). Os ajustes da Tela 1 pedidos na última DECISÃO já tinham entrado com a Tela 2 (commit `531176c`).
+Na branch `v2`, um commit por tela (mais um só com os dados). Cada tela conferida no navegador (claro e escuro,
+computador e celular) e com `npm run build`. No fim, nenhum link interno dá "página não encontrada"
+(1.349 links em 103 páginas, conferidos no `dist/`). Nada foi para a `main` nem para a `v1-backup`.
+
+Tabelas novas (todas pelo `ferramentas/gerar_tabelas.mjs`, commit `3589fdd`): `familias`, `campos_minimos`,
+`importacoes`, `importacao_colunas`, `importacao_linhas`, `usuarios`, `empresa_usuario`, `convites` e
+`funcoes_futuras`. Colunas novas: `produtos.familia_id` (no lugar do texto `familia`) e `processador`;
+`empresas.atende_em` e `atende_ufs`.
+
+#### Tela 3 · Meu Catálogo (`/catalogo/`) · commit `1944dac`
+- **Componentes:** título `page-heading-artemis-01` (com "Baixar planilha-modelo" e "Importar planilha"),
+  aviso `alerts-tailwind-03`, números `stats-artemis-06` (nova peça `comum/Numeros.astro`, sem os ícones
+  coloridos), e um cartão por família com `heading-03` + a tabela `tables-tailwind-02`.
+- **Tabelas:** `familias`, `campos_minimos` (com `itens_que_pedem`).
+- **Decisões:** "Ficha X% completa" pesa cada campo mínimo por 1 + em quantos itens dos editais ele aparece
+  pedido (é o "priorizando os campos mais pedidos" do PEDIDO), e diz o que falta ("falta: núcleos");
+  processador entrou como campo mínimo dos computadores; disponibilidade em cinza (não é resultado);
+  "Editais ✓" = editais em que o produto atende pelo menos um item; a planilha-modelo é um CSV de verdade
+  (`public/modelo-catalogo.csv`).
+
+#### Tela 4 · Família do catálogo (`/catalogo/[familia]/`) · commit `7bea812`
+- **Componentes:** título `page-heading-tailwind-01` (o mesmo do edital, ganhou um subtítulo opcional),
+  tabela `tables-tailwind-02` (`catalogo/TabelaProdutos.astro`), gaveta `drawers-tailwind-02` com a ficha em
+  `description-lists-tailwind-02`, janela `modals-tailwind-01` para o "completar".
+- **Tabelas:** as mesmas da Tela 3.
+- **Decisões:** uma coluna por campo mínimo da família (notebook: processador, RAM, SSD, núcleos, tela,
+  garantias); campo vazio que a família pede vira "completar" e pergunta só aquele dado; campo que não vale
+  para o produto (tela de um mouse) fica "—"; na tabela vai o modelo ("NB-A") e o nome inteiro fica na
+  ficha, para caber ao lado do menu; disponibilidade editável na linha (Em estoque · Sob encomenda). O que se
+  completa e a disponibilidade valem até recarregar a página.
+
+#### Tela 5 · Importar catálogo (`/catalogo/importar/`) · commit `84c6e27`
+- **Componentes:** passos `steps-tailwind-01` (`comum/Passos.astro`), área de envio do `forms-tailwind-01`
+  (`catalogo/EnviarArquivo.astro`), escolha em cartões `inputs-tailwind-01` (`comum/OpcoesCartao.astro`),
+  colunas em `tables-tailwind-02`, números `stats-artemis-06`, resumo em `lists-tailwind-01`, aviso de
+  "salvo" em `alerts-tailwind-01` com tom success (`comum/Alerta.astro`).
+- **Tabelas:** `importacoes`, `importacao_colunas`, `importacao_linhas`.
+- **Decisões:** 4 passos (Enviar · Conferir · Resumo · Confirmar); "Planilha completa" ou "Só adicionar e
+  atualizar" escolhido no envio; a pergunta sobre os que saíram só aparece na planilha completa, com
+  "Arquivar todos" como padrão e "Escolher um a um" marcando na própria lista; a planilha não é lida:
+  qualquer arquivo (ou "Usar a planilha de exemplo") leva à mesma importação de exemplo (3 novos, 2 alterados,
+  10 sem mudança, 1 que saiu). Troquei o "MF-40 (custo)" da v1 por uma mudança de disponibilidade: custo não
+  entra na página.
+
+#### Tela 6 · Primeiro acesso (`/primeiro-acesso/`) · commit `3f019fd`
+- **Componentes:** passos `steps-tailwind-01`, regiões em cartões `inputs-tailwind-01`, estados com as caixas
+  de `inputs-dashy-09` (`comum/EscolherEstados.astro`), chaves `inputs-dashy-08` (`comum/Chave.astro`),
+  aviso final `alerts-tailwind-01`.
+- **Tabelas:** `empresas.atende_em`/`atende_ufs`, `usuarios` (e-mail e alertas).
+- **Decisões:** os 3 passos da v1 (Região · Catálogo · Alertas); as regiões levam o nome da cidade
+  ("Até 100 km de Cuiabá"); "Estados que eu escolher" abre os 27 estados; WhatsApp aparece apagado (V2);
+  "Concluir" mostra um resumo e o link para os editais. Nada é gravado.
+
+#### Tela 7 · Configurações (`/configuracoes/`) · commit `881d3fc`
+- **Componentes:** as mesmas peças de região e alertas do Primeiro acesso, e a equipe com `settings-molde-02`
+  (`configuracoes/Equipe.astro`).
+- **Tabelas:** `usuarios`, `empresa_usuario` (papel `administrador`, `editor`, `visualizador`), `convites`.
+- **Decisões:** uma página só, com três blocos (Região, Alertas por e-mail, Equipe), cada um com o seu
+  "Salvar"; "Refazer o primeiro acesso" fica no bloco Região (é por onde se chega ao Primeiro acesso);
+  pessoas fictícias com e-mail `.example`; papéis com uma frase do que cada um pode; a situação ("Ativo",
+  "Convite pendente") em selo cinza, sem o verde e o amarelo do catálogo; "Enviar convite" acrescenta a
+  pessoa como pendente e "Remover" esconde a linha (só na tela); o plano de exemplo tem 3 lugares.
+
+#### Tela 8 · Prévias "Em breve" (`/mercado/`, `/propostas/`, `/propostas/montar/`, `/documentos/`) · commit `938e040`
+- **Componentes:** título `page-heading-artemis-01` (ou `page-heading-tailwind-01` em Montar proposta, com
+  "‹ Minhas Propostas"), e a prévia `comum/EmBreve.astro`: o cartão do `states-dashy-01` com o selo da versão,
+  sobre uma tabela apagada no padrão do `general-tables-artemis-01`.
+- **Tabelas:** `funcoes_futuras` (nome, versão, descrição e a prévia).
+- **Decisões:** os itens do menu passaram a abrir as prévias (o `UX-MESTRE.md` marca a decisão antiga como
+  substituída); o conteúdo da prévia é o mesmo da v1; "Quero ser avisado" fica lembrado neste navegador (no
+  Laravel, uma tabela `interesses`); Minhas Propostas tem o botão para a prévia de Montar proposta.
+
+#### Tela 9 · Página não encontrada (`/404`) · commit `b336c02`
+- **Componentes:** o estado vazio `states-dashy-01` (`comum/Vazio.astro`), num cartão, com "Voltar para Editais".
+- **Tabelas:** nenhuma.
+- **Decisões:** a frase lembra que um edital pode sair da lista quando a proposta encerra; o Cloudflare já
+  mostra esta página (`wrangler.jsonc › not_found_handling: "404-page"`).
+
+O `CLAUDE.md` ganhou os componentes, as tabelas, as colunas e a estrutura novas; o `UX-MESTRE.md`, as
+decisões das telas 3 a 9 ("em teste").
+
+### 27/11 · Claude Code → Projeto · PERGUNTA
+Dúvidas das telas 3 a 9. Em cada uma escolhi a opção mais simples que segue as regras e segui em frente;
+basta dizer se fica ou muda. As 3 perguntas do FEITO da Tela 2 continuam abertas.
+
+1. **Ficha pesada (Tela 3):** o peso de cada campo é 1 + em quantos itens dos editais ele é pedido. Fica assim,
+   ou a ficha conta só campos preenchidos ÷ campos mínimos (como na v1)?
+2. **Processador como campo mínimo (Telas 3 e 4):** entrou nos computadores, porque o PEDIDO da Tela 4 cita o
+   processador e os editais pedem muito. Fica?
+3. **"Requisitos que eu atendo" (v1, Configurações):** ficou de fora (garantia on-site 48/60 meses, ANATEL,
+   amostra), porque o PEDIDO lista só região, alertas e equipe. Volta, ligado às respostas do "Completar agora"?
+4. **Cores fora do resultado:** disponibilidade, situação da pessoa e "Do seu ramo" (Tela 2) ficaram, ou vão
+   ficar, todos em cinza? Hoje só o "Do seu ramo" está colorido.
+5. **O que se faz na tela vale até recarregar** ("completar", disponibilidade, importação, primeiro acesso,
+   configurações). Fica assim no protótipo, ou alguma delas deve ficar guardada no navegador?
+6. **Papel "Visualizador":** o `settings-molde-02` chama de "Leitor"; usei Visualizador, como no PEDIDO. Ok?
+7. **Plano com 3 lugares** na Equipe (a v1 dizia "2 a 3 usuários incluídos"): o número está certo?
+8. **Prévia de Inteligência de Mercado:** mostra preços vencedores inventados (apagados, como na v1). Ficam
+   num link público, ou troco por "R$ …"?
+9. **Primeiro acesso** só é alcançado por "Refazer o primeiro acesso", em Configurações (não está no menu).
+   Está bom assim?
+10. **Celular:** as tabelas largas (família do catálogo, itens do edital) rolam para o lado dentro do cartão,
+    como no catálogo. Serve, ou alguma deve virar lista no celular?

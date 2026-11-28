@@ -16,19 +16,20 @@ Protótipo navegável do **LiTem** (licitações conferidas item a item), um Saa
 
 ## Escopo da v2 (pedido do Fábio, 27/11/2026)
 
-Refazer **todas as telas que existiam na v1**, uma por vez (com um FEITO em cada), na ordem do PEDIDO
-de 27/11 no `conversa-claude.md`:
+Refazer **todas as telas que existiam na v1**, na ordem do PEDIDO de 27/11 no `conversa-claude.md`.
+As telas 3 a 9 foram feitas de uma vez, sem revisão entre elas (pedido do Fábio de 27/11), com um commit
+por tela e um FEITO só. **Todas feitas; esperando a revisão** (nenhum link interno dá "página não encontrada").
 
 1. Editais (`/editais/`) ✓
-2. Detalhe do edital (`/editais/[id]/`), para **todos** os editais da lista ✓ (esperando revisão)
-3. Meu Catálogo (`/catalogo/`)
-4. Família do catálogo (`/catalogo/[familia]/`)
-5. Importar catálogo (`/catalogo/importar/`)
-6. Primeiro acesso (`/primeiro-acesso/`)
-7. Configurações (`/configuracoes/`)
+2. Detalhe do edital (`/editais/[id]/`), para **todos** os editais da lista ✓
+3. Meu Catálogo (`/catalogo/`) ✓
+4. Família do catálogo (`/catalogo/[familia]/`) ✓
+5. Importar catálogo (`/catalogo/importar/`) ✓
+6. Primeiro acesso (`/primeiro-acesso/`) ✓
+7. Configurações (`/configuracoes/`) ✓
 8. Prévias "Em breve": Inteligência de Mercado (`/mercado/`, V1.1), Minhas Propostas (`/propostas/`, V2),
-   Montar proposta (`/propostas/montar/`, V2) e Documentos (`/documentos/`, V2)
-9. Página não encontrada (`/404`)
+   Montar proposta (`/propostas/montar/`, V2) e Documentos (`/documentos/`, V2) ✓ (o menu abre cada uma)
+9. Página não encontrada (`/404`) ✓
 
 **O que** cada tela mostra: a v1 na branch `v1-backup` (`git show v1-backup:src/pages/...`) e o wireframe
 em `docs/miro-wireframe/`. **Como** ela fica: o Molde UI e as regras de montagem do `UX-MESTRE.md`.
@@ -114,6 +115,19 @@ Não copiar o visual da v1: ele é o que ficou aglomerado.
 | "O que o edital diz" (Resumo) | `description-lists-tailwind-03` | `src/components/edital/ListaResumo.astro` |
 | Pedidos de cotação | `inputs-dashy-01` + `inputs-dashy-08` (Molde UI › dashboard › data › inputs) + `lists-tailwind-01` | `src/components/edital/PedidosCotacao.astro` |
 | Controle de respostas | `stats-artemis-06` (Molde UI › dashboard › stats › stats) + `inputs-dashy-01` + `lists-tailwind-01` | `src/components/edital/ControleRespostas.astro` |
+| Números em cartões | `stats-artemis-06` | `src/components/comum/Numeros.astro` |
+| Família na página Meu Catálogo | `heading-03` (Molde UI › dashboard › cards › heading) + `tables-tailwind-02` | `src/components/catalogo/FamiliaResumo.astro` |
+| Produtos da família ("completar", disponibilidade) | `tables-tailwind-02` | `src/components/catalogo/TabelaProdutos.astro` |
+| Indicador de passos | `steps-tailwind-01` (Flowind › dashboard › navigation › steps) | `src/components/comum/Passos.astro` |
+| Enviar a planilha | área de envio do `forms-tailwind-01` (Flowind › dashboard › data › forms) | `src/components/catalogo/EnviarArquivo.astro` |
+| Escolha em cartões (rádio) | `inputs-tailwind-01` (Flowind › dashboard › data › inputs) | `src/components/comum/OpcoesCartao.astro` |
+| Conferir as colunas da planilha | `tables-tailwind-02` | `src/components/catalogo/TabelaColunas.astro` |
+| Resumo da importação | `lists-tailwind-01` | `src/components/catalogo/ResumoImportacao.astro` |
+| Aviso com tom (sucesso ou atenção) | `alerts-tailwind-01` | `src/components/comum/Alerta.astro` |
+| Chave liga/desliga | `inputs-dashy-08` (Molde UI › dashboard › data › inputs) | `src/components/comum/Chave.astro` |
+| Escolher estados | `inputs-dashy-09` | `src/components/comum/EscolherEstados.astro` |
+| Equipe e convites | `settings-molde-02` (Molde UI › dashboard › pages › settings) | `src/components/configuracoes/Equipe.astro` |
+| Prévia "Em breve" | `states-dashy-01` + `general-tables-artemis-01` | `src/components/comum/EmBreve.astro` |
 
 O que foi adaptado em cada um está no comentário do topo do arquivo.
 
@@ -133,15 +147,22 @@ O que foi adaptado em cada um está no comentário do topo do arquivo.
   - **`ferramentas/gerar_tabelas.mjs`** (`node ferramentas/gerar_tabelas.mjs`) regrava as tabelas a partir
     dos JSON da v1 e da resposta do PNCP. Gera `empresas`, `editais`, `triagens` (Tela 1) e `produtos`,
     `itens`, `conferencias`, `requisitos`, `analises_profundas`, `resumos`, `achados`, `pedidos_cotacao`
-    (Tela 2). Não editar os JSON à mão: mudar o script e rodar de novo.
+    (Tela 2), `familias`, `campos_minimos` (Telas 3 e 4), `importacoes`, `importacao_colunas`,
+    `importacao_linhas` (Tela 5), `usuarios`, `empresa_usuario`, `convites` (Telas 6 e 7) e
+    `funcoes_futuras` (Tela 8). Não editar os JSON à mão: mudar o script e rodar de novo.
   - Colunas a mais (além do PEDIDO de 27/11): `triagens.distancia_km` (sede da empresa até a cidade do edital,
-    para o filtro "Até 100 km"; coordenadas aproximadas, em linha reta); `empresas.analises_mes_usadas/_limite`;
-    `editais.numero`, `registro_precos` e `esclarecimento_ate`; `produtos.nome`, `familia`, `descricao`,
+    para o filtro "Até 100 km"; coordenadas aproximadas, em linha reta); `empresas.analises_mes_usadas/_limite`,
+    `atende_em` (`cidade`, `raio_50`, `raio_100`, `estado`, `estados`, `brasil`) e `atende_ufs`;
+    `editais.numero`, `registro_precos` e `esclarecimento_ate`; `produtos.familia_id`, `nome`, `processador`, `descricao`,
     `disponibilidade` e as medidas (`ram_gb`, `ssd_gb`, `nucleos`, `tela_pol`, `taxa_hz`, `ppm`,
     `garantias_meses`); `itens.numero_tr`, `participacao`, `atencoes` e `critico`; `achados.numero`,
     `prioridade` e `o_que_fazer`. Colunas com lista (`garantias_meses`, `atencoes`, `numeros_itens`,
     `perguntas`) viram JSON no banco (`$casts = ['x' => 'array']`).
   - **`itens_seus` = ✓ + ◐ + ⚠** (o que a empresa pode disputar; DECISÃO de 27/11). O ✗ fica só no detalhe.
+  - **"Ficha X% completa"** (`src/scripts/catalogo.ts`): cada campo mínimo do tipo pesa 1 + `campos_minimos.itens_que_pedem`
+    (em quantos itens dos editais o campo aparece pedido). Campo vazio que a família pede aparece como "completar".
+  - Pessoas e e-mails fictícios, no domínio reservado `.example` (`ana@testetech.example`).
+  - Planilha-modelo para baixar: `public/modelo-catalogo.csv` (separador ";", com BOM para o Excel abrir os acentos).
   - Requisito a requisito: a v1 só guardou o resultado de cada item; o script refaz a conferência de cada
     requisito com as mesmas regras do `gerar_demo.py` (e avisa se algum item der diferente da v1).
   - O que é simulado no script: a empresa (TesteTech, Cuiabá-MT), os editais já abertos (`visto_em`),
@@ -154,8 +175,9 @@ O que foi adaptado em cada um está no comentário do topo do arquivo.
   (`src/scripts/formatar.ts`; ícones e textos dos resultados em `src/scripts/resultado.ts`, iguais na lista
   e no detalhe); o componente recebe tudo pronto.
 - **O que fica no navegador** (`localStorage`, sempre com `try/catch`): o tema, "Seus dados" dos pedidos de
-  cotação e o controle de respostas de Barra do Garças (no Laravel, esses dois viram tabelas). As respostas
-  do "Completar agora" ficam só até recarregar a página.
+  cotação, o controle de respostas de Barra do Garças e o clique em "Quero ser avisado" (no Laravel, os três
+  últimos viram tabelas; o do aviso, `interesses`). O resto (o "Completar agora", o "completar" do catálogo,
+  a disponibilidade, a importação, o primeiro acesso e as configurações) vale só até recarregar a página.
 
 ## Do Astro para o Blade
 
@@ -199,23 +221,33 @@ npm run build    # gera a pasta dist/ (é o que o Cloudflare publica, via wrangl
 src/
   layouts/App.astro              casca: <head>, tema, fonte DM Sans, Alpine e a moldura
   components/moldura/Moldura.astro  menu lateral (vertical-artemis-02) + botão claro/escuro
-  components/comum/              peças de qualquer tela (títulos, avisos, abas, lista de dados, gaveta,
-                                 janela, paginação, vazio, legenda de resultado e as cores em tons.ts)
+  components/comum/              peças de qualquer tela (títulos, avisos, abas, passos, números, lista de
+                                 dados, gaveta, janela, chave, opções em cartões, estados, paginação,
+                                 vazio, "Em breve", legenda de resultado e as cores em tons.ts)
   components/editais/            peças da página Editais (abas, filtro, linha de edital)
   components/edital/             peças da página do edital (resultado, tabela de itens, conferência,
                                  resumo, pedidos de cotação, controle de respostas)
+  components/catalogo/           peças do catálogo (família, produtos, envio, colunas, resumo da importação)
+  components/configuracoes/      equipe e convites
   pages/editais/index.astro      Tela 1 · Editais (/ redireciona para cá: astro.config.mjs › redirects)
   pages/editais/[id].astro       Tela 2 · Detalhe do edital (uma página por edital: /editais/11/)
-  scripts/app.js                 Alpine.js: tema, lista de editais, página do edital, cotação e controle
-                                 de respostas (= resources/js/app.js)
+  pages/catalogo/                Telas 3, 4 e 5 · Meu Catálogo, família ([familia].astro) e importar
+  pages/primeiro-acesso.astro    Tela 6 · Primeiro acesso
+  pages/configuracoes.astro      Tela 7 · Configurações
+  pages/mercado.astro, propostas/, documentos.astro   Tela 8 · prévias "Em breve"
+  pages/404.astro                Tela 9 · Página não encontrada
+  scripts/app.js                 Alpine.js de todas as telas (= resources/js/app.js)
   scripts/formatar.ts            dinheiro, datas, "abre em X dias", "faltam X dias" e o "hoje" do protótipo
   scripts/resultado.ts           ícones, cores e textos dos resultados (lista e detalhe falam igual)
+  scripts/catalogo.ts            ficha do produto e editais em que ele atende
+  scripts/regiao.ts              opções de "Onde você atende?" e a lista de estados
   data/tabelas/                  dados das telas da v2, no formato das tabelas do Laravel (gerados)
   styles/global.css              Tailwind 4 + tema + modo escuro por classe
   styles/temas/artemis.css       tema do Molde UI (cópia, não editar aqui sem motivo)
   data/                          editais reais, catálogo de exemplo e loaders da v1 (manter)
 ferramentas/                     scripts que geram os dados de demonstração (PNCP) e as tabelas da v2
 public/dashy-assets/             imagem do estado vazio (cópia do Molde UI)
+public/modelo-catalogo.csv       planilha-modelo do catálogo (botão "Baixar planilha-modelo")
 docs/                            wireframe do Miro (PDF e SVG)
 .claude/                         permissões, porteiro do Molde UI e configuração do navegador
 ```

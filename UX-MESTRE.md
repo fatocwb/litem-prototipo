@@ -11,7 +11,7 @@ Formato: **Decisão** · por quê · onde · data · status
 - **Menu lateral fixo no computador (a partir de 1280 px) e gaveta no celular** · padrão da Flex (vertical-02) · menu lateral · 16/11/2026 · **substituída na v2 (27/11/2026)**: menu do Artemis, fixo a partir de 1024 px
 - **v2: Molde UI com o tema Artemis, claro e escuro** · uma UI só, com tokens (a "roupa" troca num arquivo); DM Sans, indigo #382CDD, cinza azulado, raio 4px; escuro como opção, claro como padrão · todo o protótipo · 27/11/2026 · em teste
 - **v2: menu lateral claro do Artemis (vertical-artemis-02), fixo a partir de 1024 px, gaveta no celular** · menu limpo, item marcado em destaque sólido; Esc ou clique fora fecha a gaveta · moldura · 27/11/2026 · em teste
-- **v2: menu com duas seções, "Principal" (Editais, Meu Catálogo) e "Em breve" (Inteligência de Mercado V1.1, Minhas Propostas V2, Documentos V2), e Configurações embaixo** · mantém a decisão de mostrar para onde o produto vai, mas separa o que já funciona do que ainda não existe (os itens "Em breve" não são links) · moldura · 27/11/2026 · em teste
+- **v2: menu com duas seções, "Principal" (Editais, Meu Catálogo) e "Em breve" (Inteligência de Mercado V1.1, Minhas Propostas V2, Documentos V2), e Configurações embaixo** · mantém a decisão de mostrar para onde o produto vai, mas separa o que já funciona do que ainda não existe (os itens "Em breve" não são links) · moldura · 27/11/2026 · **substituída na Tela 8 (27/11/2026)**: os itens "Em breve" agora abrem a prévia de cada função
 - **v2: botão claro/escuro ao lado do logo, escolha lembrada no navegador** · fica no mesmo lugar no computador e na gaveta do celular; a página não "pisca" ao abrir no escuro · moldura · 27/11/2026 · em teste
 
 ## v2 · Tela Editais (27/11/2026, regras de montagem do PEDIDO de 27/11)
@@ -47,6 +47,22 @@ Formato: **Decisão** · por quê · onde · data · status
 - **Barra do Garças: as partes do caso analisado à mão viram abas (Itens · Resumo · Pontos de atenção · Pedidos de cotação · Controle de respostas)**, abrindo em Itens, como os outros editais · a página tem a mesma forma para todo edital; a análise é a parte a mais · página do edital · 27/11/2026 · em teste
 - **Pontos de atenção na mesma peça da conferência: "⚠ Atenção / Prioridade", o assunto, por que importa e "O que fazer:"** · uma peça só para "o que o edital pede e como você está" · Pontos de atenção · 27/11/2026 · em teste
 - **Gaveta e janela sem animação, como no catálogo** · abrem e fecham na hora; menos coisa para dar errado · gaveta e janela · 27/11/2026 · em teste
+
+## v2 · Telas 3 a 9 (27/11/2026, feitas de uma vez, PEDIDO de 27/11 "todas as telas")
+
+- **Meu Catálogo: quatro números no topo e um cartão por família, com a lista dos produtos** (disponibilidade, ficha, em quantos editais atende) · a família é a forma como o fornecedor pensa o catálogo · Meu Catálogo · 27/11/2026 · em teste
+- **"Ficha X% completa" pesa mais o campo que os editais mais pedem** (peso = 1 + itens que pedem o campo) e diz o que falta ("falta: núcleos") · faltar o que nenhum edital pede não deve baixar a ficha como faltar o processador · Meu Catálogo e família · 27/11/2026 · em teste
+- **Disponibilidade em cinza, sem cor** · não é resultado (regra 5); é etiqueta e filtro · catálogo · 27/11/2026 · em teste
+- **Família: uma coluna por campo mínimo da família; campo vazio vira "completar", que pergunta só aquele dado** ("Quantos núcleos tem o processador do NB‑B?") · completar na hora, no lugar onde falta · família · 27/11/2026 · em teste
+- **Na tabela da família vai o modelo ("NB-A"); o nome inteiro e a ficha completa ficam na gaveta**, com os editais em que o produto atende · a tabela cabe ao lado do menu · família · 27/11/2026 · em teste
+- **Importar em 4 passos (Enviar · Conferir · Resumo · Confirmar), com o indicador de passos em cima** · o mapeamento de colunas é onde a importação costuma dar errado: merece um passo só dele · Importar · 27/11/2026 · em teste
+- **"Planilha completa" ou "Só adicionar e atualizar" escolhido no envio; "Arquivar todos" é o padrão para o que saiu**, com "Escolher um a um" marcando na própria lista · arquivar não apaga e dá para desfazer · Importar · 27/11/2026 · em teste
+- **Planilha-modelo de verdade para baixar (CSV com ";")** · abre direto no Excel em português · Meu Catálogo e Importar · 27/11/2026 · em teste
+- **Primeiro acesso em 3 passos (Região · Catálogo · Alertas), as regiões em cartões, com a cidade no nome** ("Até 100 km de Cuiabá") · o fornecedor reconhece a própria cidade, não um raio abstrato · Primeiro acesso · 27/11/2026 · em teste
+- **Configurações numa página só, em três blocos (Região, Alertas por e-mail, Equipe), cada um com o seu "Salvar"** · poucas opções; abas esconderiam o que existe · Configurações · 27/11/2026 · em teste
+- **Situação da pessoa ("Ativo", "Convite pendente") em selo cinza** · não é resultado (regra 5); o catálogo usava verde e amarelo · Equipe · 27/11/2026 · em teste
+- **Os itens "Em breve" do menu passaram a abrir a prévia**, com a etiqueta da versão; a prévia fica apagada atrás de um cartão com "Quero ser avisado" · substitui a decisão "os itens Em breve não são links": a prévia mostra o que vem e o clique mede o interesse · menu e prévias · 27/11/2026 · em teste
+- **Página não encontrada com o estado vazio e "Voltar para Editais"** · a mesma imagem e o mesmo jeito do "Nenhum edital nesta aba" · 404 · 27/11/2026 · em teste
 
 ## Página do edital (16/11/2026, a partir da planilha de Barra do Garças)
 
