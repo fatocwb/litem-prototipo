@@ -1,0 +1,18 @@
+[
+	{
+		"id": 1,
+		"nome": "Ana Souza",
+		"email": "ana@testetech.example",
+		"alerta_edital_novo": true,
+		"alerta_retificacao": true,
+		"alerta_resumo_whatsapp": false
+	},
+	{
+		"id": 2,
+		"nome": "Bruno Lima",
+		"email": "bruno@testetech.example",
+		"alerta_edital_novo": true,
+		"alerta_retificacao": false,
+		"alerta_resumo_whatsapp": false
+	}
+]

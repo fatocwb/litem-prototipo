@@ -1,0 +1,146 @@
+[
+	{
+		"id": 1,
+		"importacao_id": 1,
+		"produto_id": null,
+		"modelo": "NB-C",
+		"nome": "Notebook TesteTech NB-C",
+		"situacao": "novo",
+		"mudanca": "Core i7, 32 GB, SSD 1 TB, 16\""
+	},
+	{
+		"id": 2,
+		"importacao_id": 1,
+		"produto_id": null,
+		"modelo": "MN-32",
+		"nome": "Monitor TesteTech MN-32",
+		"situacao": "novo",
+		"mudanca": "32\" QHD, 75 Hz, regulagem de altura"
+	},
+	{
+		"id": 3,
+		"importacao_id": 1,
+		"produto_id": null,
+		"modelo": "SW-24",
+		"nome": "Switch TesteTech SW-24",
+		"situacao": "novo",
+		"mudanca": "24 portas gigabit, gerenciável"
+	},
+	{
+		"id": 4,
+		"importacao_id": 1,
+		"produto_id": 1,
+		"modelo": "NB-A",
+		"nome": "Notebook TesteTech NB-A",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 5,
+		"importacao_id": 1,
+		"produto_id": 2,
+		"modelo": "NB-B",
+		"nome": "Notebook TesteTech NB-B",
+		"situacao": "saiu",
+		"mudanca": null
+	},
+	{
+		"id": 6,
+		"importacao_id": 1,
+		"produto_id": 3,
+		"modelo": "DT-M",
+		"nome": "Desktop TesteTech DT-M",
+		"situacao": "alterado",
+		"mudanca": "Garantias: 12 e 36 meses → 12, 36 e 60 meses"
+	},
+	{
+		"id": 7,
+		"importacao_id": 1,
+		"produto_id": 4,
+		"modelo": "WS-32",
+		"nome": "Workstation TesteTech WS-32",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 8,
+		"importacao_id": 1,
+		"produto_id": 5,
+		"modelo": "AIO-24",
+		"nome": "All in One TesteTech AIO-24",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 9,
+		"importacao_id": 1,
+		"produto_id": 6,
+		"modelo": "MN-24",
+		"nome": "Monitor TesteTech MN-24",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 10,
+		"importacao_id": 1,
+		"produto_id": 7,
+		"modelo": "MN-27",
+		"nome": "Monitor TesteTech MN-27",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 11,
+		"importacao_id": 1,
+		"produto_id": 8,
+		"modelo": "MS-10",
+		"nome": "Mouse TesteTech MS-10",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 12,
+		"importacao_id": 1,
+		"produto_id": 9,
+		"modelo": "TC-20",
+		"nome": "Teclado TesteTech TC-20",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 13,
+		"importacao_id": 1,
+		"produto_id": 10,
+		"modelo": "WC-1080",
+		"nome": "Webcam TesteTech WC-1080",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 14,
+		"importacao_id": 1,
+		"produto_id": 11,
+		"modelo": "MF-40",
+		"nome": "Multifuncional TesteTech MF-40",
+		"situacao": "alterado",
+		"mudanca": "Disponibilidade: sob encomenda → em estoque"
+	},
+	{
+		"id": 15,
+		"importacao_id": 1,
+		"produto_id": 12,
+		"modelo": "LP-38",
+		"nome": "Impressora TesteTech LP-38",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	},
+	{
+		"id": 16,
+		"importacao_id": 1,
+		"produto_id": 13,
+		"modelo": "NB-1200",
+		"nome": "Nobreak TesteTech 1200 VA",
+		"situacao": "sem_mudanca",
+		"mudanca": null
+	}
+]

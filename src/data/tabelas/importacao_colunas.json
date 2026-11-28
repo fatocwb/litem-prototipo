@@ -1,0 +1,65 @@
+[
+	{
+		"id": 1,
+		"importacao_id": 1,
+		"coluna_planilha": "Descrição",
+		"exemplo": "Notebook TesteTech NB-A",
+		"campo": "nome"
+	},
+	{
+		"id": 2,
+		"importacao_id": 1,
+		"coluna_planilha": "PN",
+		"exemplo": "TT-NBA-16512",
+		"campo": "part_number"
+	},
+	{
+		"id": 3,
+		"importacao_id": 1,
+		"coluna_planilha": "Fabricante",
+		"exemplo": "TesteTech",
+		"campo": "marca"
+	},
+	{
+		"id": 4,
+		"importacao_id": 1,
+		"coluna_planilha": "Processador",
+		"exemplo": "Core Ultra 5 225U",
+		"campo": "processador"
+	},
+	{
+		"id": 5,
+		"importacao_id": 1,
+		"coluna_planilha": "Memória",
+		"exemplo": "16",
+		"campo": "ram_gb"
+	},
+	{
+		"id": 6,
+		"importacao_id": 1,
+		"coluna_planilha": "Disco",
+		"exemplo": "512",
+		"campo": "ssd_gb"
+	},
+	{
+		"id": 7,
+		"importacao_id": 1,
+		"coluna_planilha": "Garantia",
+		"exemplo": "12/36/48",
+		"campo": "garantias_meses"
+	},
+	{
+		"id": 8,
+		"importacao_id": 1,
+		"coluna_planilha": "Qtd",
+		"exemplo": "40",
+		"campo": null
+	},
+	{
+		"id": 9,
+		"importacao_id": 1,
+		"coluna_planilha": "Custo",
+		"exemplo": "(não entra no LiTem)",
+		"campo": null
+	}
+]

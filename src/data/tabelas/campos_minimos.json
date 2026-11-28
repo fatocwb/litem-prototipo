@@ -1,0 +1,254 @@
+[
+	{
+		"id": 1,
+		"tipo_governo": "NOTEBOOK",
+		"coluna": "processador",
+		"nome": "Processador",
+		"unidade": null,
+		"ordem": 1,
+		"itens_que_pedem": 9
+	},
+	{
+		"id": 2,
+		"tipo_governo": "NOTEBOOK",
+		"coluna": "ram_gb",
+		"nome": "Memória RAM",
+		"unidade": "GB",
+		"ordem": 2,
+		"itens_que_pedem": 8
+	},
+	{
+		"id": 3,
+		"tipo_governo": "NOTEBOOK",
+		"coluna": "ssd_gb",
+		"nome": "Armazenamento (SSD)",
+		"unidade": "GB",
+		"ordem": 3,
+		"itens_que_pedem": 8
+	},
+	{
+		"id": 4,
+		"tipo_governo": "NOTEBOOK",
+		"coluna": "nucleos",
+		"nome": "Núcleos",
+		"unidade": null,
+		"ordem": 4,
+		"itens_que_pedem": 6
+	},
+	{
+		"id": 5,
+		"tipo_governo": "NOTEBOOK",
+		"coluna": "tela_pol",
+		"nome": "Tela",
+		"unidade": "pol.",
+		"ordem": 5,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 6,
+		"tipo_governo": "NOTEBOOK",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 6,
+		"itens_que_pedem": 6
+	},
+	{
+		"id": 7,
+		"tipo_governo": "MICROCOMPUTADOR",
+		"coluna": "processador",
+		"nome": "Processador",
+		"unidade": null,
+		"ordem": 1,
+		"itens_que_pedem": 11
+	},
+	{
+		"id": 8,
+		"tipo_governo": "MICROCOMPUTADOR",
+		"coluna": "ram_gb",
+		"nome": "Memória RAM",
+		"unidade": "GB",
+		"ordem": 2,
+		"itens_que_pedem": 10
+	},
+	{
+		"id": 9,
+		"tipo_governo": "MICROCOMPUTADOR",
+		"coluna": "ssd_gb",
+		"nome": "Armazenamento (SSD)",
+		"unidade": "GB",
+		"ordem": 3,
+		"itens_que_pedem": 10
+	},
+	{
+		"id": 10,
+		"tipo_governo": "MICROCOMPUTADOR",
+		"coluna": "nucleos",
+		"nome": "Núcleos",
+		"unidade": null,
+		"ordem": 4,
+		"itens_que_pedem": 10
+	},
+	{
+		"id": 11,
+		"tipo_governo": "MICROCOMPUTADOR",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 5,
+		"itens_que_pedem": 8
+	},
+	{
+		"id": 12,
+		"tipo_governo": "ALL IN ONE",
+		"coluna": "processador",
+		"nome": "Processador",
+		"unidade": null,
+		"ordem": 1,
+		"itens_que_pedem": 1
+	},
+	{
+		"id": 13,
+		"tipo_governo": "ALL IN ONE",
+		"coluna": "ram_gb",
+		"nome": "Memória RAM",
+		"unidade": "GB",
+		"ordem": 2,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 14,
+		"tipo_governo": "ALL IN ONE",
+		"coluna": "ssd_gb",
+		"nome": "Armazenamento (SSD)",
+		"unidade": "GB",
+		"ordem": 3,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 15,
+		"tipo_governo": "ALL IN ONE",
+		"coluna": "nucleos",
+		"nome": "Núcleos",
+		"unidade": null,
+		"ordem": 4,
+		"itens_que_pedem": 1
+	},
+	{
+		"id": 16,
+		"tipo_governo": "ALL IN ONE",
+		"coluna": "tela_pol",
+		"nome": "Tela",
+		"unidade": "pol.",
+		"ordem": 5,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 17,
+		"tipo_governo": "ALL IN ONE",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 6,
+		"itens_que_pedem": 1
+	},
+	{
+		"id": 18,
+		"tipo_governo": "MONITOR",
+		"coluna": "tela_pol",
+		"nome": "Tela",
+		"unidade": "pol.",
+		"ordem": 1,
+		"itens_que_pedem": 8
+	},
+	{
+		"id": 19,
+		"tipo_governo": "MONITOR",
+		"coluna": "taxa_hz",
+		"nome": "Taxa de atualização",
+		"unidade": "Hz",
+		"ordem": 2,
+		"itens_que_pedem": 2
+	},
+	{
+		"id": 20,
+		"tipo_governo": "MONITOR",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 3,
+		"itens_que_pedem": 7
+	},
+	{
+		"id": 21,
+		"tipo_governo": "MOUSE",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 1,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 22,
+		"tipo_governo": "TECLADO",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 1,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 23,
+		"tipo_governo": "WEBCAM",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 1,
+		"itens_que_pedem": 0
+	},
+	{
+		"id": 24,
+		"tipo_governo": "IMPRESSORA MULTIFUNCIONAL",
+		"coluna": "ppm",
+		"nome": "Velocidade",
+		"unidade": "ppm",
+		"ordem": 1,
+		"itens_que_pedem": 7
+	},
+	{
+		"id": 25,
+		"tipo_governo": "IMPRESSORA MULTIFUNCIONAL",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 2,
+		"itens_que_pedem": 4
+	},
+	{
+		"id": 26,
+		"tipo_governo": "IMPRESSORA LASER",
+		"coluna": "ppm",
+		"nome": "Velocidade",
+		"unidade": "ppm",
+		"ordem": 1,
+		"itens_que_pedem": 2
+	},
+	{
+		"id": 27,
+		"tipo_governo": "IMPRESSORA LASER",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 2,
+		"itens_que_pedem": 1
+	},
+	{
+		"id": 28,
+		"tipo_governo": "NOBREAK",
+		"coluna": "garantias_meses",
+		"nome": "Garantias que consegue oferecer",
+		"unidade": "meses",
+		"ordem": 1,
+		"itens_que_pedem": 0
+	}
+]

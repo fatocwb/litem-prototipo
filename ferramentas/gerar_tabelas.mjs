@@ -228,16 +228,25 @@ geral.editais.forEach((v1, i) => {
 // Tela 2 · detalhe do edital
 // =====================================================================================================
 
-// ---------- produtos (o catálogo de exemplo da TesteTech) ----------
-const produtos = lerJson("src/data/catalogo-exemplo.json").map((p, i) => ({
+// ---------- familias e produtos (o catálogo de exemplo da TesteTech) ----------
+const catalogoV1 = lerJson("src/data/catalogo-exemplo.json");
+/** "Notebooks e Desktops" → "notebooks-e-desktops" (o endereço da família: /catalogo/notebooks-e-desktops/) */
+const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const familias = [...new Set(catalogoV1.map((p) => p.familia))].map((nome, i) => ({ id: i + 1, empresa_id: 1, nome, slug: slug(nome) }));
+const familiaPorNome = new Map(familias.map((f) => [f.nome, f]));
+const COMPUTADORES = new Set(["NOTEBOOK", "MICROCOMPUTADOR", "ALL IN ONE"]);
+
+const produtos = catalogoV1.map((p, i) => ({
 	id: i + 1,
 	empresa_id: 1,
+	familia_id: familiaPorNome.get(p.familia).id,
 	marca: "TesteTech",
 	modelo: p.id, // "NB-A"
 	part_number: null, // a marca é fictícia: não há part number
 	nome: p.nome,
 	tipo_governo: p.tipo,
-	familia: p.familia,
+	// o processador vem no começo do resumo da v1 ("Core i5 14ª geração, 16 GB, ...")
+	processador: COMPUTADORES.has(p.tipo) ? p.resumo.split(",")[0].trim() : null,
 	descricao: p.resumo.replace(/\s*\(sem dicionário[^)]*\)/, ""),
 	disponibilidade: p.disp === "em estoque" ? "em_estoque" : "sob_encomenda",
 	ram_gb: p.ram ?? null,
@@ -462,10 +471,199 @@ const pedidos_cotacao = barra.categorias.map((c, i) => ({
 	perguntas: c.perguntas,
 }));
 
+// =====================================================================================================
+// Telas 3 e 4 · Meu Catálogo e família
+// =====================================================================================================
+
+// Campos mínimos de cada tipo de produto (decisão "campos mínimos por família", os mesmos da v1, mais o
+// processador nos computadores). "itens_que_pedem" = em quantos itens dos editais do protótipo o campo
+// aparece pedido: é o peso do campo no "Ficha X% completa" (o campo mais pedido pesa mais).
+const CAMPOS_MINIMOS = {
+	NOTEBOOK: ["processador", "ram_gb", "ssd_gb", "nucleos", "tela_pol", "garantias_meses"],
+	MICROCOMPUTADOR: ["processador", "ram_gb", "ssd_gb", "nucleos", "garantias_meses"],
+	"ALL IN ONE": ["processador", "ram_gb", "ssd_gb", "nucleos", "tela_pol", "garantias_meses"],
+	MONITOR: ["tela_pol", "taxa_hz", "garantias_meses"],
+	"IMPRESSORA MULTIFUNCIONAL": ["ppm", "garantias_meses"],
+	"IMPRESSORA LASER": ["ppm", "garantias_meses"],
+};
+const NOME_CAMPO = {
+	processador: ["Processador", ""],
+	ram_gb: ["Memória RAM", "GB"],
+	ssd_gb: ["Armazenamento (SSD)", "GB"],
+	nucleos: ["Núcleos", ""],
+	tela_pol: ["Tela", "pol."],
+	taxa_hz: ["Taxa de atualização", "Hz"],
+	ppm: ["Velocidade", "ppm"],
+	garantias_meses: ["Garantias que consegue oferecer", "meses"],
+};
+const itensDoTipo = (tipo) => itens.filter((i) => i.tipo_governo === tipo);
+function itensQuePedem(tipo, coluna) {
+	if (coluna === "processador") return itensDoTipo(tipo).filter((i) => /processador/i.test(i.descricao)).length;
+	const atributo = (ATRIBUTOS[tipo] ?? []).find(([c]) => c === coluna);
+	if (!atributo) return 0;
+	return itensDoTipo(tipo).filter((i) => requisito(i.descricao, atributo[1]) || (coluna === "ppm" && ppmTexto(i.descricao))).length;
+}
+const tiposDoCatalogo = [...new Set(produtos.map((p) => p.tipo_governo))];
+const campos_minimos = tiposDoCatalogo
+	.flatMap((tipo) => (CAMPOS_MINIMOS[tipo] ?? ["garantias_meses"]).map((coluna, ordem) => ({ tipo, coluna, ordem })))
+	.map(({ tipo, coluna, ordem }, i) => ({
+		id: i + 1,
+		tipo_governo: tipo,
+		coluna, // a coluna da tabela produtos
+		nome: NOME_CAMPO[coluna][0],
+		unidade: NOME_CAMPO[coluna][1] || null,
+		ordem: ordem + 1,
+		itens_que_pedem: itensQuePedem(tipo, coluna),
+	}));
+
+// =====================================================================================================
+// Tela 5 · Importar catálogo (uma importação de exemplo, já lida pelo LiTem)
+// =====================================================================================================
+const importacoes = [{ id: 1, empresa_id: 1, arquivo: "catalogo-testetech.xlsx", modo: "completa", enviada_em: "2026-11-16 06:30:00", situacao: "aguardando_confirmacao" }];
+
+// As colunas da planilha e o campo do LiTem que o motor sugeriu para cada uma (null = ignorar)
+const importacao_colunas = [
+	["Descrição", "Notebook TesteTech NB-A", "nome"],
+	["PN", "TT-NBA-16512", "part_number"],
+	["Fabricante", "TesteTech", "marca"],
+	["Processador", "Core Ultra 5 225U", "processador"],
+	["Memória", "16", "ram_gb"],
+	["Disco", "512", "ssd_gb"],
+	["Garantia", "12/36/48", "garantias_meses"],
+	["Qtd", "40", null],
+	["Custo", "(não entra no LiTem)", null],
+].map(([coluna_planilha, exemplo, campo], i) => ({ id: i + 1, importacao_id: 1, coluna_planilha, exemplo, campo }));
+
+// O que muda no catálogo com essa planilha (o motor compara linha a linha)
+const novos = [
+	["NB-C", "Notebook TesteTech NB-C", "Core i7, 32 GB, SSD 1 TB, 16\""],
+	["MN-32", "Monitor TesteTech MN-32", "32\" QHD, 75 Hz, regulagem de altura"],
+	["SW-24", "Switch TesteTech SW-24", "24 portas gigabit, gerenciável"],
+];
+const alterados = { "DT-M": "Garantias: 12 e 36 meses → 12, 36 e 60 meses", "MF-40": "Disponibilidade: sob encomenda → em estoque" };
+const saiu = new Set(["NB-B"]);
+const importacao_linhas = [
+	...novos.map(([modelo, nome, descricao]) => ({ produto_id: null, modelo, nome, situacao: "novo", mudanca: descricao })),
+	...produtos.map((p) => ({
+		produto_id: p.id,
+		modelo: p.modelo,
+		nome: p.nome,
+		situacao: saiu.has(p.modelo) ? "saiu" : alterados[p.modelo] ? "alterado" : "sem_mudanca",
+		mudanca: alterados[p.modelo] ?? null,
+	})),
+].map((l, i) => ({ id: i + 1, importacao_id: 1, ...l }));
+
+// =====================================================================================================
+// Telas 6 e 7 · Primeiro acesso e Configurações (região, alertas e equipe)
+// =====================================================================================================
+// Onde a empresa atende: cidade · raio_50 · raio_100 · estado · estados · brasil (atende_ufs só em "estados")
+Object.assign(empresas[0], { atende_em: "raio_100", atende_ufs: [] });
+
+// Pessoas fictícias, com e-mails no domínio reservado .example (não existe de verdade)
+const usuarios = [
+	{ id: 1, nome: "Ana Souza", email: "ana@testetech.example", alerta_edital_novo: true, alerta_retificacao: true, alerta_resumo_whatsapp: false },
+	{ id: 2, nome: "Bruno Lima", email: "bruno@testetech.example", alerta_edital_novo: true, alerta_retificacao: false, alerta_resumo_whatsapp: false },
+];
+// papel: administrador · editor · visualizador
+const empresa_usuario = [
+	{ id: 1, empresa_id: 1, usuario_id: 1, papel: "administrador" },
+	{ id: 2, empresa_id: 1, usuario_id: 2, papel: "editor" },
+];
+const convites = [{ id: 1, empresa_id: 1, email: "carla@testetech.example", papel: "visualizador", enviado_em: "2026-11-14 09:00:00", expira_em: "2026-11-21 09:00:00" }];
+
+// =====================================================================================================
+// Tela 8 · Prévias "Em breve" (funções das próximas versões)
+// =====================================================================================================
+// "previa" = o que aparece apagado atrás do aviso (exemplo ilustrativo). Os cliques em "Quero ser
+// avisado" medem o interesse: no Laravel, uma tabela "interesses" (usuario_id, funcao_futura_id, criado_em).
+const funcoes_futuras = [
+	{
+		id: 1,
+		slug: "mercado",
+		nome: "Inteligência de Mercado",
+		versao: "V1.1",
+		endereco: "/mercado/",
+		descricao: "Quanto venceu a mesma configuração nos últimos 12 meses, com qual marca e modelo, e em quais órgãos. Os dados vêm de graça das APIs do PNCP e do Compras.gov.br.",
+		previa: {
+			filtros: ["Família: todas", "Configuração: notebook 16 GB", "Últimos 12 meses"],
+			colunas: ["Configuração", "Menor preço vencedor", "Preço médio", "Pregões"],
+			linhas: [
+				["Notebook 16 GB · SSD 512 GB", "R$ 4.380", "R$ 4.910", "12"],
+				["Desktop 16 GB · SSD 512 GB", "R$ 3.650", "R$ 4.120", "18"],
+				["Monitor 24\" Full HD", "R$ 690", "R$ 815", "25"],
+				["Multifuncional laser 40 ppm", "R$ 2.150", "R$ 2.640", "9"],
+			],
+		},
+	},
+	{
+		id: 2,
+		slug: "propostas",
+		nome: "Minhas Propostas",
+		versao: "V2",
+		endereco: "/propostas/",
+		descricao: "Os editais em que você decidiu participar, com a situação (em análise, pronta, enviada, aguardando amostra) e o ganhou ou perdeu automático pelo resultado no PNCP.",
+		previa: {
+			filtros: ["Situação: todas", "Disputa: próximos 30 dias"],
+			colunas: ["Edital", "Situação", "Disputa"],
+			linhas: [
+				["Pregão 82/2026 · STF", "Proposta pronta", "23/11"],
+				["Pregão SRP 30/2026 · Barra do Garças", "Em análise", "25/11"],
+				["Pregão 8/2026 · Cachoeira Alta", "Enviada", "17/11"],
+				["Pregão 35/2026 · Novo Horizonte do Norte", "Aguardando amostra", "19/11"],
+			],
+		},
+	},
+	{
+		id: 3,
+		slug: "montar-proposta",
+		nome: "Montar proposta",
+		versao: "V2",
+		endereco: "/propostas/montar/",
+		descricao: "Uma recomendação pronta por item, como um carrinho já montado: primeiro o que atende todos os requisitos, depois o que está em estoque, depois o menor custo. \"Aceitar todas\" e textos para copiar no portal.",
+		previa: {
+			filtros: ["Critério: menor custo que atende", "Aceitar todas as recomendações"],
+			colunas: ["Item", "Recomendação", ""],
+			linhas: [
+				["Item 1 · Microcomputador", "WS-32 (sob encomenda)", "Trocar"],
+				["Item 2 · Microcomputador", "DT-M (sob encomenda)", "Trocar"],
+				["Item 3 · Notebook", "NB-A (em estoque)", "Trocar"],
+				["Item 5 · Notebook 64 GB", "Sem produto: adicionar ou pular", ""],
+			],
+		},
+	},
+	{
+		id: 4,
+		slug: "documentos",
+		nome: "Documentos",
+		versao: "V2",
+		endereco: "/documentos/",
+		descricao: "As certidões da empresa num lugar só, com aviso antes de vencer e a lista do que cada edital pede na habilitação.",
+		previa: {
+			filtros: ["Todos os documentos", "Vencendo em 30 dias"],
+			colunas: ["Documento", "Validade"],
+			linhas: [
+				["Certidão negativa federal", "válida até 02/01/2027"],
+				["FGTS", "vence em 5 dias"],
+				["Certidão trabalhista", "válida até 20/03/2027"],
+				["Balanço patrimonial", "exercício 2025"],
+			],
+		},
+	},
+];
+
 gravarJson("empresas", empresas);
 gravarJson("editais", editais);
 gravarJson("triagens", triagens);
+gravarJson("familias", familias);
 gravarJson("produtos", produtos);
+gravarJson("campos_minimos", campos_minimos);
+gravarJson("importacoes", importacoes);
+gravarJson("importacao_colunas", importacao_colunas);
+gravarJson("importacao_linhas", importacao_linhas);
+gravarJson("usuarios", usuarios);
+gravarJson("empresa_usuario", empresa_usuario);
+gravarJson("convites", convites);
+gravarJson("funcoes_futuras", funcoes_futuras);
 gravarJson("itens", itens);
 gravarJson("conferencias", conferencias);
 gravarJson("requisitos", requisitos);
