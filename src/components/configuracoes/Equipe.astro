@@ -26,7 +26,7 @@ interface Props {
 	pessoas: Pessoa[];
 	/** Os papéis, com o que cada um pode fazer ("gerencia a equipe e o plano") */
 	papeis: { valor: string; nome: string; descricao: string }[];
-	/** "3 de 3 lugares do plano usados" */
+	/** "3 lugares no seu plano · 2 em uso" */
 	lugares: string;
 }
 const { pessoas, papeis, lugares } = Astro.props;

@@ -50,7 +50,8 @@ const pessoas: Pessoa[] = [
 		voce: false,
 	})),
 ];
-// Plano de exemplo: cobrança por CNPJ, com 3 pessoas incluídas (v1: "2 a 3 usuários incluídos")
+// Plano de exemplo: 3 lugares (v1: "2 a 3 usuários incluídos"). Preço e planos ainda não validados
+// (DECISÃO de 28/11): nada de "R$", de nome do plano nem de forma de cobrança neste bloco.
 const LUGARES = 3;
 
 const inicial = {
@@ -128,8 +129,8 @@ const SUB = "mt-1 mb-4 text-sm text-gray-500 dark:text-gray-400";
 			<!-- Equipe -->
 			<section>
 				<h2 class={H2}>Equipe</h2>
-				<p class={SUB}>Convide pessoas e defina o que cada uma pode fazer. A cobrança é por CNPJ, com {LUGARES} pessoas incluídas.</p>
-				<Equipe pessoas={pessoas} papeis={PAPEIS} lugares={`${pessoas.length} de ${LUGARES} lugares do plano usados`} />
+				<p class={SUB}>Convide pessoas e defina o que cada uma pode fazer.</p>
+				<Equipe pessoas={pessoas} papeis={PAPEIS} lugares={`${LUGARES} lugares no seu plano · ${pessoas.length} em uso`} />
 			</section>
 		</div>
 	</main>

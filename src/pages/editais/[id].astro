@@ -220,6 +220,7 @@ const gavetas = itensDoEdital.map((i) => {
 				trecho: q.trecho,
 				fonte: q.fonte,
 				pergunta,
+				modelo: pergunta ? modelo : null,
 			};
 		});
 	return {
@@ -248,9 +249,11 @@ const resumosDaAnalise = analise ? resumos.filter((r) => r.analise_profunda_id =
 const achadosDaAnalise = analise ? achados.filter((a) => a.analise_profunda_id === analise.id).sort((a, b) => a.numero - b.numero) : [];
 const pedidosDoEdital = pedidosCotacao.filter((p) => p.edital_id === edital.id && p.empresa_id === empresa.id);
 
+// Destacar a exceção (DECISÃO de 28/11): só os 3 de prioridade (que vêm primeiro) têm o ⚠ colorido;
+// os outros usam o mesmo ícone em cinza. Se as 13 linhas fossem laranja, nenhuma se destacaria.
 const linhasPontos: LinhaConferencia[] = achadosDaAnalise.map((a) => ({
 	id: `achado-${a.id}`,
-	tom: RESULTADO_ITEM[a.resultado].tom,
+	tom: a.prioridade ? RESULTADO_ITEM[a.resultado].tom : "gray",
 	icone: RESULTADO_ITEM[a.resultado].icone,
 	resultado: "Atenção",
 	marca: a.prioridade ? "Prioridade" : null,
@@ -263,9 +266,11 @@ const linhasPontos: LinhaConferencia[] = achadosDaAnalise.map((a) => ({
 
 const itemPorNumero = new Map(itensDoEdital.map((i) => [i.numero, i]));
 const disputaEm = dataBR(edital.data_abertura);
-const RAMO: Record<string, { texto: string; tom: "success" | "warning" | "gray" }> = {
-	sim: { texto: "Do seu ramo", tom: "success" },
-	talvez: { texto: "Talvez", tom: "warning" },
+// Tudo em cinza (DECISÃO de 28/11): é uma classificação dos distribuidores, não resultado da conferência.
+// A ordem (do seu ramo primeiro) e o texto já dizem o que importa.
+const RAMO: Record<string, { texto: string; tom: "gray" }> = {
+	sim: { texto: "Do seu ramo", tom: "gray" },
+	talvez: { texto: "Talvez", tom: "gray" },
 	nao: { texto: "Fora do ramo", tom: "gray" },
 };
 const dadosCotacao: DadosCotacao = {
@@ -511,7 +516,9 @@ const SECUNDARIO = `${BOTAO} text-gray-900 bg-white ring-1 ring-gray-300 ring-in
 
 		<!-- "Completar agora": a pergunta do requisito em ⚠ -->
 		<Modal id="pergunta" aberto="pergunta !== null" fechar="pergunta = null" tituloX="pergunta ? pergunta.texto : ''">
-			A resposta fica salva no seu catálogo e vale para os próximos editais. (No protótipo, só até recarregar a página.)
+			<!-- a resposta é a mesma informação da ficha do produto (Meu Catálogo) -->
+			<span x-text="pergunta ? `A resposta fica salva na ficha do ${pergunta.modelo} e vale para os próximos editais.` : ''"></span>
+			(No protótipo, só até recarregar a página.)
 			<Fragment slot="botoes">
 				<button type="button" class={`${PRIMARIO} w-full sm:col-start-2`} x-on:click="responder('Sim')">Sim</button>
 				<button type="button" class={`${SECUNDARIO} mt-3 w-full sm:col-start-1 sm:mt-0`} x-on:click="responder('Não')">Não</button>

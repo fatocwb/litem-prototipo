@@ -9,6 +9,11 @@
 //   - os itens que a empresa não vende (fora de lote) ficam recolhidos no fim ("+ 7 itens que você não vende");
 //   - a linha inteira abre a gaveta da conferência (o nome do item é um botão, para quem usa teclado);
 //   - Qtd e valor alinhados à direita (regra de montagem 7).
+// No celular (abaixo de md) a tabela vira lista, um cartão por item (DECISÃO de 28/11: é a tela que prova
+// o produto, e o link é muito aberto no celular). A lista vem do molde-ui lists-tailwind-01 (Flowind ›
+// dashboard › data › lists), o mesmo da linha de edital: número e nome em cima com o resultado à direita
+// (ícone + texto, sem selo), o seu produto embaixo e a quantidade e o valor numa linha de metadados;
+// sem o botão e o menu "⋮" do original (a linha inteira é um botão que abre a gaveta). Os mesmos dados da tabela.
 // Interação (Alpine): chama abrirItem(id) do x-data da página (detalheEdital, em src/scripts/app.js);
 // o "recolhido" tem um x-data pequeno só para abrir e fechar.
 // Para o Laravel: resources/views/components/tabela-itens.blade.php (@props(['blocos', 'recolhidos'])).
@@ -51,6 +56,8 @@ const { titulo, descricao, blocos, recolhidos } = Astro.props;
 
 const TH = "px-3 py-3.5 text-left text-sm font-semibold text-gray-900 dark:text-white";
 const TD = "px-3 py-4 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400";
+// Linha de metadados do cartão do celular: "15 un. · R$ 6.842,63 cada · TR 17"
+const meta = (i: ItemLinha) => [i.quantidade, i.valor_unitario === "Sigiloso" ? "valor sigiloso" : `${i.valor_unitario} cada`, i.numero_extra].filter(Boolean);
 ---
 
 <!-- molde-ui: tables-tailwind-02 -->
@@ -59,7 +66,73 @@ const TD = "px-3 py-4 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400
 		<h2 class="text-base font-semibold text-gray-900 dark:text-white font-display">{titulo}</h2>
 		<p class="mt-1 text-sm text-gray-700 dark:text-gray-200">{descricao}</p>
 	</div>
-	<div class="mt-4 flow-root">
+	<!-- Celular: lista (molde-ui: lists-tailwind-01) -->
+	<ul role="list" class="mt-4 divide-y divide-gray-100 border-t border-gray-100 md:hidden dark:divide-gray-700 dark:border-gray-700">
+		{
+			blocos.map((b) => (
+				<Fragment>
+					{b.titulo && (
+						<li class="py-2 px-6 bg-gray-50 text-sm font-semibold text-gray-900 dark:bg-gray-700/40 dark:text-white">
+							{b.titulo}
+							{b.nota && <span class="block text-xs font-normal text-gray-500 dark:text-gray-400">{b.nota}</span>}
+						</li>
+					)}
+					{b.itens.map((i) => (
+						<li>
+							<button type="button" class="block w-full py-4 px-6 text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 dark:hover:bg-gray-700/40" x-on:click={`abrirItem(${i.id})`}>
+								<span class="flex items-start justify-between gap-x-3">
+									<span class="min-w-0 text-sm/6 font-semibold text-gray-900 dark:text-white">
+										{i.numero} · {i.nome}
+									</span>
+									<span class="shrink-0 text-sm/6 text-gray-700 whitespace-nowrap dark:text-gray-200">
+										<span class={ICONE[i.resultado.tom]} aria-hidden="true">{i.resultado.icone}</span> {i.resultado.texto}
+									</span>
+								</span>
+								{i.produto && (
+									<span class="block text-sm text-gray-700 dark:text-gray-200">
+										Seu produto: <span class="font-medium text-gray-900 dark:text-white">{i.produto}</span>
+										{i.produto_detalhe && <span class="text-gray-500 dark:text-gray-400"> · {i.produto_detalhe}</span>}
+									</span>
+								)}
+								<span class="mt-1 block text-xs/5 text-gray-500 dark:text-gray-400">{meta(i).join(" · ")}</span>
+							</button>
+						</li>
+					))}
+				</Fragment>
+			))
+		}
+		{
+			recolhidos && (
+				<li x-data="{ abertos: false }">
+					<div class="py-3 px-6">
+						<button type="button" class="text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300" x-on:click="abertos = !abertos" x-bind:aria-expanded="abertos ? 'true' : 'false'">
+							<span x-text={`abertos ? 'Esconder os itens que você não vende' : '${recolhidos.texto}'`}>{recolhidos.texto}</span>
+						</button>
+					</div>
+					<ul role="list" class="divide-y divide-gray-100 border-t border-gray-100 dark:divide-gray-700 dark:border-gray-700" x-show="abertos" x-cloak>
+						{recolhidos.itens.map((i) => (
+							<li>
+								<button type="button" class="block w-full py-4 px-6 text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 dark:hover:bg-gray-700/40" x-on:click={`abrirItem(${i.id})`}>
+									<span class="flex items-start justify-between gap-x-3">
+										<span class="min-w-0 text-sm/6 text-gray-700 dark:text-gray-200">
+											{i.numero} · {i.nome}
+										</span>
+										<span class="shrink-0 text-sm/6 text-gray-500 whitespace-nowrap dark:text-gray-400">
+											<span class={ICONE[i.resultado.tom]} aria-hidden="true">{i.resultado.icone}</span> {i.resultado.texto}
+										</span>
+									</span>
+									<span class="mt-1 block text-xs/5 text-gray-500 dark:text-gray-400">{meta(i).join(" · ")}</span>
+								</button>
+							</li>
+						))}
+					</ul>
+				</li>
+			)
+		}
+	</ul>
+
+	<!-- Da tela média para cima: tabela (molde-ui: tables-tailwind-02) -->
+	<div class="mt-4 hidden md:flow-root">
 		<div class="overflow-x-auto">
 			<table class="min-w-full divide-y divide-gray-300 dark:divide-gray-600">
 				<thead>

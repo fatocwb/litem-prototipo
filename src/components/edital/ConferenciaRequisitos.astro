@@ -14,7 +14,7 @@
 //   - coluna do resultado com largura fixa (120 px) e o resto para o texto, em qualquer tela: serve
 //     na gaveta estreita e no cartão largo (o original usa 1/3 + 2/3 a partir de 640 px).
 // Interação (Alpine): "ver trecho" usa um x-data pequeno em cada linha; "Completar agora" chama
-// perguntar(id, pergunta) e lê respostas[id], do x-data da página (detalheEdital, em src/scripts/app.js).
+// perguntar(id, pergunta, modelo) e lê respostas[id], do x-data da página (detalheEdital, em src/scripts/app.js).
 // Para o Laravel: resources/views/components/conferencia-requisitos.blade.php (@props(['linhas'])).
 import { ICONE, type Tom } from "@components/comum/tons";
 
@@ -39,6 +39,8 @@ export interface LinhaConferencia {
 	fonte?: string | null;
 	/** Pergunta do "Completar agora" (só requisito em ⚠) */
 	pergunta?: string | null;
+	/** Modelo do produto da pergunta ("MN‑24"): a resposta fica salva na ficha dele */
+	modelo?: string | null;
 }
 interface Props {
 	linhas: LinhaConferencia[];
@@ -89,8 +91,9 @@ const { linhas } = Astro.props;
 								type="button"
 								class="inline-flex py-2 px-3 text-xs font-medium text-white bg-primary-500 hover:bg-primary-400 rounded-btn shadow-btn"
 								data-pergunta={l.pergunta}
+								data-modelo={l.modelo}
 								x-show={`!respostas['${l.id}']`}
-								x-on:click={`perguntar('${l.id}', $el.dataset.pergunta)`}
+								x-on:click={`perguntar('${l.id}', $el.dataset.pergunta, $el.dataset.modelo)`}
 							>
 								Completar agora
 							</button>

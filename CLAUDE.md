@@ -107,7 +107,7 @@ Não copiar o visual da v1: ele é o que ficou aglomerado.
 | Aviso "mudou desde a sua última visita" | `alerts-tailwind-01`, tom warning (Flowind › dashboard › announcements › alerts) | `src/components/edital/AvisoMudanca.astro` |
 | Resultado do edital (selo + "Você pode disputar…") | `section-heading-tailwind-01` (Flowind › dashboard › navigation › section-heading) | `src/components/edital/ResultadoEdital.astro` |
 | Dados da disputa | `description-lists-tailwind-02` (Flowind › dashboard › data › description-lists) | `src/components/comum/ListaDados.astro` |
-| Tabela de itens | `tables-tailwind-02` (Flowind › dashboard › data › tables) | `src/components/edital/TabelaItens.astro` |
+| Tabela de itens (no celular, lista: um cartão por item) | `tables-tailwind-02` (Flowind › dashboard › data › tables); abaixo de `md`, `lists-tailwind-01` | `src/components/edital/TabelaItens.astro` |
 | Gaveta da conferência do item | `drawers-tailwind-02` (Flowind › dashboard › announcements › drawers) | `src/components/comum/Gaveta.astro` |
 | **Conferência requisito a requisito** (peça própria autorizada; também os pontos de atenção) | a partir de `description-lists-tailwind-03` | `src/components/edital/ConferenciaRequisitos.astro` |
 | Janela "Completar agora" e "Analisar profundamente" | `modals-tailwind-01` (Flowind › dashboard › announcements › modals) | `src/components/comum/Modal.astro` |
@@ -195,6 +195,10 @@ O que foi adaptado em cada um está no comentário do topo do arquivo.
 | `src/styles/global.css` + `temas/` | `resources/css/app.css` + `resources/css/temas/` |
 | `src/data/tabelas/*.json` | tabelas do banco (migrations + seeders) |
 | `src/pages/editais/[id].astro` (`getStaticPaths`, uma página por edital) | `Route::get('/editais/{edital}', [EditalController::class, 'show'])` |
+
+**Gaveta do item no Laravel:** no protótipo, a conferência de todos os itens já vem no HTML da página do edital
+(Barra do Garças fica com 520 a 700 KB, o que serve aqui). No Laravel, carregar a gaveta só ao abrir o item
+(uma rota que devolve o pedaço da gaveta, ex.: `GET /editais/{edital}/itens/{item}`).
 
 Por isso: atributos do Alpine **por extenso** (`x-on:click`, `x-bind:class`; o Blade confunde `@click` e
 `:class`), nada de componentes de framework (React/Vue), nada de JavaScript além do Alpine.

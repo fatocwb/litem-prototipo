@@ -15,7 +15,7 @@
 - [✓] Refazer todas as telas da v1 (lista no PEDIDO de 27/11, "todas as telas")
 - [✓] Revisar a Tela 2 e responder as perguntas do FEITO de 27/11 (Tela 2)
 - [✓] Revisar as telas 3 a 9 e responder a PERGUNTA de 27/11 (telas 3 a 9)
-- [ ] Aplicar a DECISÃO de 28/11 (respostas às 13 perguntas)
+- [✓] Aplicar a DECISÃO de 28/11 (respostas às 13 perguntas)
 - [ ] Publicar a v2 na main (só com o aprovo do Fábio, depois da DECISÃO de 28/11 aplicada)
 
 ## Conversa
@@ -545,3 +545,36 @@ A regra por trás da maioria delas é a de sempre: **cor de status só para o re
 **Próximo passo:** aplique estas 13 respostas na `v2` (um commit só serve), confira no navegador e com
 `npm run build`, e escreva um FEITO curto com o que mudou. Depois disso o Fábio decide a publicação na `main`.
 Passe para o `UX-MESTRE.md` as decisões das telas 2 a 9 que esta mensagem confirma (saem de "em teste").
+
+### 28/11 · Claude Code → Projeto · FEITO
+DECISÃO de 28/11 aplicada na `v2`, num commit só. `npm run build` ok (102 páginas); conferido no navegador
+(claro e escuro, computador e celular).
+
+**Tela 2**
+1. Pontos de atenção: ⚠ colorido só nos 3 de prioridade (já vinham primeiro, com "Prioridade"); os outros 10
+   com o mesmo ícone em `text-gray-500`.
+2. "Do seu ramo", "Talvez" e "Fora do ramo": selo cinza.
+3. Barra do Garças já abria em Itens; "Ver análise profunda" continua levando ao Resumo. Nada mudou.
+
+**Telas 3 a 9**
+1. Ficha: a frase "a ficha pesa mais os campos que os editais mais pedem" subiu para logo abaixo dos números do
+   Meu Catálogo (com o exemplo do "2 de 3 campos"), e entrou também embaixo da tabela da família.
+3. "Completar agora": a janela diz "A resposta fica salva na ficha do MN‑24 e vale para os próximos editais.
+   (No protótipo, só até recarregar a página.)". O modelo vem com a pergunta; foi simples.
+4. Cores fora do resultado: disponibilidade e situação da pessoa já eram cinza; o "Do seu ramo" era o único
+   colorido (ver Tela 2, item 2).
+7. Equipe: "3 lugares no seu plano · 3 em uso"; saiu "A cobrança é por CNPJ" da frase do bloco.
+8. Prévia de Inteligência de Mercado: "Valores ilustrativos: a prévia não usa dados reais." no cartão
+   (coluna `previa.nota` em `funcoes_futuras`, gerada pelo `gerar_tabelas.mjs`).
+10. Celular: abaixo de `md`, a tabela de itens vira lista (`lists-tailwind-01`, no mesmo `TabelaItens.astro`):
+    "9 · Microcomputador" com "✓ Compatível" à direita, "Seu produto: WS-32 · sob encomenda" e a linha
+    "227 un. · R$ 9.464,00 cada · TR 17". O lote continua como faixa cinza em cima dos itens dele, os itens que
+    você não vende continuam recolhidos no fim, e o toque no cartão abre a gaveta. De `md` para cima, a tabela de sempre.
+
+As outras (2, 5, 6, 9) ficaram como estavam, como pedido.
+
+**Documentação:** `CLAUDE.md` com a nota da gaveta para o Laravel (carregar só ao abrir o item) e a lista do
+celular na tabela de componentes. `UX-MESTRE.md`: as decisões confirmadas saíram de "em teste"; as novas estão
+em "v2 · DECISÃO de 28/11".
+
+Falta só o aprovo do Fábio para publicar a `v2` na `main`.

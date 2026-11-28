@@ -16,7 +16,8 @@ interface Funcao {
 	nome: string;
 	versao: string;
 	descricao: string;
-	previa: { filtros: string[]; colunas: string[]; linhas: string[][] };
+	/** nota: aviso curto sobre a prévia ("Valores ilustrativos…"), quando ela mostra números */
+	previa: { filtros: string[]; colunas: string[]; linhas: string[][]; nota?: string | null };
 }
 interface Props {
 	funcao: Funcao;
@@ -59,6 +60,7 @@ const SELO = "inline-block py-1 px-2 text-xs font-medium rounded-badge bg-gray-1
 			<span class={SELO}>{funcao.versao} · Em breve</span>
 			<h2 class="mt-3 mb-3 text-xl font-bold font-display">{funcao.nome}</h2>
 			<p class="mb-6 text-sm text-gray-600 dark:text-gray-300">{funcao.descricao}</p>
+			{funcao.previa.nota && <p class="-mt-4 mb-6 text-xs text-gray-500 dark:text-gray-400">{funcao.previa.nota}</p>}
 			<button type="button" class="inline-flex px-4 py-2 text-sm text-gray-50 font-medium bg-primary-500 hover:bg-primary-600 rounded-btn transition duration-300" x-on:click="avisar()" x-bind:disabled="ok">
 				<span x-text="ok ? 'Pronto, vamos te avisar ✓' : 'Quero ser avisado'">Quero ser avisado</span>
 			</button>

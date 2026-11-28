@@ -75,14 +75,17 @@ const SECUNDARIO = `${BOTAO} text-gray-900 bg-white ring-1 ring-gray-300 ring-in
 		</AvisoPrototipo>
 
 		<div class="mt-8 space-y-8">
-			<Numeros itens={numeros} />
+			<!-- A linha da ficha fica perto dos números (DECISÃO de 28/11): sem ela, "2 de 3 campos = 40%" parece erro de conta -->
+			<div>
+				<Numeros itens={numeros} />
+				<p class="mt-3 text-xs text-gray-500 dark:text-gray-400">
+					A ficha pesa mais os campos que os editais mais pedem (no notebook: processador, memória e SSD), por isso "2 de 3 campos" pode dar menos de 67%. Campo vazio nunca reprova: o edital vai
+					para "Revisão necessária" e você completa quando quiser.
+				</p>
+			</div>
 
 			{lista.map((f) => <FamiliaResumo familia={f} />)}
 
-			<p class="text-xs text-gray-500 dark:text-gray-400">
-				A ficha pesa mais os campos que os editais mais pedem (no notebook: processador, memória e SSD). Campo vazio nunca reprova: o edital vai para "Revisão necessária" e você completa quando
-				quiser.
-			</p>
 		</div>
 	</main>
 </App>

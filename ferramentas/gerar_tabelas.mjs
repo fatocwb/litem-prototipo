@@ -585,6 +585,8 @@ const funcoes_futuras = [
 		endereco: "/mercado/",
 		descricao: "Quanto venceu a mesma configuração nos últimos 12 meses, com qual marca e modelo, e em quais órgãos. Os dados vêm de graça das APIs do PNCP e do Compras.gov.br.",
 		previa: {
+			// os preços são inventados: o cartão avisa (DECISÃO de 28/11)
+			nota: "Valores ilustrativos: a prévia não usa dados reais.",
 			filtros: ["Família: todas", "Configuração: notebook 16 GB", "Últimos 12 meses"],
 			colunas: ["Configuração", "Menor preço vencedor", "Preço médio", "Pregões"],
 			linhas: [

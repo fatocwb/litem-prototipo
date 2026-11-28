@@ -131,7 +131,7 @@ const dataBR = (iso) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") :
 Alpine.data("detalheEdital", (abas, abaInicial) => ({
 	aba: abaInicial,
 	item: null, // id do item aberto na gaveta
-	pergunta: null, // { id, texto } do "Completar agora"
+	pergunta: null, // { id, texto, modelo } do "Completar agora"
 	respostas: {}, // id do requisito → "Sim" / "Não" (no protótipo, só até recarregar a página)
 	analisar: false, // aviso do "Analisar profundamente"
 
@@ -152,8 +152,8 @@ Alpine.data("detalheEdital", (abas, abaInicial) => ({
 		this.aba = aba;
 		this.$nextTick(() => this.$refs.abas?.scrollIntoView({ behavior: "smooth", block: "start" }));
 	},
-	perguntar(id, texto) {
-		this.pergunta = { id, texto };
+	perguntar(id, texto, modelo) {
+		this.pergunta = { id, texto, modelo };
 	},
 	responder(valor) {
 		this.respostas[this.pergunta.id] = valor;

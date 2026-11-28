@@ -42,17 +42,17 @@ Formato: **Decisão** · por quê · onde · data · status
 - **Itens que a empresa não vende, fora de lote, recolhidos no fim ("+ 76 itens que você não vende")**; os de lote ficam no lote, porque atrapalham · a tabela abre com o que importa · itens · 27/11/2026 · em teste
 - **Lote com uma linha cinza em cima: "Lote 2 · obriga a fornecer os itens 3 a 5 juntos · você não vende o item 5"** · o motivo da Parcial aparece onde está o problema · itens · 27/11/2026 · em teste
 - **Conferência numa gaveta à direita, um requisito por linha: "✓ Atende · Memória RAM · pede: no mínimo 16 GB · seu produto: 16 GB"**, com "ver trecho" (o texto do edital e a fonte) · a tabela continua à vista atrás; o trecho fica a um clique · gaveta · 27/11/2026 · em teste
-- **Requisito em ⚠ com "Completar agora": uma pergunta de sim ou não ("Você consegue garantia de mais de 36 meses para o MN‑24?")** · a resposta vale para os próximos editais; no protótipo, só até recarregar · gaveta · 27/11/2026 · em teste
+- **Requisito em ⚠ com "Completar agora": uma pergunta de sim ou não ("Você consegue garantia de mais de 36 meses para o MN‑24?")** · a resposta vale para os próximos editais; no protótipo, só até recarregar · gaveta · 27/11/2026 · **confirmada (DECISÃO de 28/11/2026)**
 - **"Analisar profundamente" num edital sem análise abre um aviso com o link para o exemplo de Barra do Garças**; com análise feita, o botão vira "Ver análise profunda" · mostra o valor da função sem fingir que ela roda · título · 27/11/2026 · em teste
-- **Barra do Garças: as partes do caso analisado à mão viram abas (Itens · Resumo · Pontos de atenção · Pedidos de cotação · Controle de respostas)**, abrindo em Itens, como os outros editais · a página tem a mesma forma para todo edital; a análise é a parte a mais · página do edital · 27/11/2026 · em teste
-- **Pontos de atenção na mesma peça da conferência: "⚠ Atenção / Prioridade", o assunto, por que importa e "O que fazer:"** · uma peça só para "o que o edital pede e como você está" · Pontos de atenção · 27/11/2026 · em teste
+- **Barra do Garças: as partes do caso analisado à mão viram abas (Itens · Resumo · Pontos de atenção · Pedidos de cotação · Controle de respostas)**, abrindo em Itens, como os outros editais · a página tem a mesma forma para todo edital; a análise é a parte a mais · página do edital · 27/11/2026 · **confirmada (DECISÃO de 28/11/2026)**
+- **Pontos de atenção na mesma peça da conferência: "⚠ Atenção / Prioridade", o assunto, por que importa e "O que fazer:"** · uma peça só para "o que o edital pede e como você está" · Pontos de atenção · 27/11/2026 · **complementada em 28/11/2026**: o ⚠ colorido fica só nos de prioridade (ver "v2 · DECISÃO de 28/11")
 - **Gaveta e janela sem animação, como no catálogo** · abrem e fecham na hora; menos coisa para dar errado · gaveta e janela · 27/11/2026 · em teste
 
 ## v2 · Telas 3 a 9 (27/11/2026, feitas de uma vez, PEDIDO de 27/11 "todas as telas")
 
 - **Meu Catálogo: quatro números no topo e um cartão por família, com a lista dos produtos** (disponibilidade, ficha, em quantos editais atende) · a família é a forma como o fornecedor pensa o catálogo · Meu Catálogo · 27/11/2026 · em teste
-- **"Ficha X% completa" pesa mais o campo que os editais mais pedem** (peso = 1 + itens que pedem o campo) e diz o que falta ("falta: núcleos") · faltar o que nenhum edital pede não deve baixar a ficha como faltar o processador · Meu Catálogo e família · 27/11/2026 · em teste
-- **Disponibilidade em cinza, sem cor** · não é resultado (regra 5); é etiqueta e filtro · catálogo · 27/11/2026 · em teste
+- **"Ficha X% completa" pesa mais o campo que os editais mais pedem** (peso = 1 + itens que pedem o campo) e diz o que falta ("falta: núcleos") · faltar o que nenhum edital pede não deve baixar a ficha como faltar o processador · Meu Catálogo e família · 27/11/2026 · **confirmada (DECISÃO de 28/11/2026)**
+- **Disponibilidade em cinza, sem cor** · não é resultado (regra 5); é etiqueta e filtro · catálogo · 27/11/2026 · **confirmada (DECISÃO de 28/11/2026)**
 - **Família: uma coluna por campo mínimo da família; campo vazio vira "completar", que pergunta só aquele dado** ("Quantos núcleos tem o processador do NB‑B?") · completar na hora, no lugar onde falta · família · 27/11/2026 · em teste
 - **Na tabela da família vai o modelo ("NB-A"); o nome inteiro e a ficha completa ficam na gaveta**, com os editais em que o produto atende · a tabela cabe ao lado do menu · família · 27/11/2026 · em teste
 - **Importar em 4 passos (Enviar · Conferir · Resumo · Confirmar), com o indicador de passos em cima** · o mapeamento de colunas é onde a importação costuma dar errado: merece um passo só dele · Importar · 27/11/2026 · em teste
@@ -60,9 +60,26 @@ Formato: **Decisão** · por quê · onde · data · status
 - **Planilha-modelo de verdade para baixar (CSV com ";")** · abre direto no Excel em português · Meu Catálogo e Importar · 27/11/2026 · em teste
 - **Primeiro acesso em 3 passos (Região · Catálogo · Alertas), as regiões em cartões, com a cidade no nome** ("Até 100 km de Cuiabá") · o fornecedor reconhece a própria cidade, não um raio abstrato · Primeiro acesso · 27/11/2026 · em teste
 - **Configurações numa página só, em três blocos (Região, Alertas por e-mail, Equipe), cada um com o seu "Salvar"** · poucas opções; abas esconderiam o que existe · Configurações · 27/11/2026 · em teste
-- **Situação da pessoa ("Ativo", "Convite pendente") em selo cinza** · não é resultado (regra 5); o catálogo usava verde e amarelo · Equipe · 27/11/2026 · em teste
-- **Os itens "Em breve" do menu passaram a abrir a prévia**, com a etiqueta da versão; a prévia fica apagada atrás de um cartão com "Quero ser avisado" · substitui a decisão "os itens Em breve não são links": a prévia mostra o que vem e o clique mede o interesse · menu e prévias · 27/11/2026 · em teste
+- **Situação da pessoa ("Ativo", "Convite pendente") em selo cinza** · não é resultado (regra 5); o catálogo usava verde e amarelo · Equipe · 27/11/2026 · **confirmada (DECISÃO de 28/11/2026)**
+- **Os itens "Em breve" do menu passaram a abrir a prévia**, com a etiqueta da versão; a prévia fica apagada atrás de um cartão com "Quero ser avisado" · substitui a decisão "os itens Em breve não são links": a prévia mostra o que vem e o clique mede o interesse · menu e prévias · 27/11/2026 · **confirmada (DECISÃO de 28/11/2026)**
 - **Página não encontrada com o estado vazio e "Voltar para Editais"** · a mesma imagem e o mesmo jeito do "Nenhum edital nesta aba" · 404 · 27/11/2026 · em teste
+
+## v2 · DECISÃO de 28/11 (revisão das telas 2 a 9)
+
+Regra por trás de quase todas: **cor de status só para o resultado da conferência (✓ ◐ ⚠ ✗)** e **destacar a exceção, não o padrão**.
+
+- **Pontos de atenção: ⚠ colorido só nos 3 de prioridade (primeiro na lista, com "Prioridade" escrito); os outros 10 com o mesmo ícone em cinza** · se as 13 linhas fossem laranja, nenhuma se destacaria · Pontos de atenção · 28/11/2026 · confirmada
+- **"Do seu ramo", "Talvez" e "Fora do ramo" em selo cinza** · é classificação dos distribuidores, não resultado; a ordem (do seu ramo primeiro) e o texto já dizem o que importa · Pedidos de cotação · 28/11/2026 · confirmada
+- **Tabela de itens do edital vira lista no celular (abaixo de 768 px): um cartão por item, com número e nome, o resultado (ícone + texto), o seu produto e a quantidade e o valor numa linha de metadados** · o link é muito aberto no celular e essa é a tela que prova o produto; as outras tabelas largas (família do catálogo, colunas da importação) continuam rolando para o lado · itens · 28/11/2026 · confirmada
+- **Perto dos números do Meu Catálogo, a frase "a ficha pesa mais os campos que os editais mais pedem"** (também na página da família) · sem ela, "2 de 3 campos = 40%" parece erro de conta · Meu Catálogo e família · 28/11/2026 · confirmada
+- **A pergunta do "Completar agora" diz onde a resposta fica: "fica salva na ficha do MN‑24"**, sempre com "(No protótipo, só até recarregar a página.)" perto · a resposta é a mesma informação da ficha do produto; nada diz "salvo" sem o rótulo de protótipo · gaveta do item · 28/11/2026 · confirmada
+- **O que se faz na tela vale até recarregar** ("completar", disponibilidade, importação, primeiro acesso, configurações) · cada demonstração começa limpa · todas as telas · 28/11/2026 · confirmada
+- **Equipe: "3 lugares no seu plano", sem "R$", sem nome do plano e sem forma de cobrança** · preço e planos ainda não validados · Configurações · 28/11/2026 · confirmada
+- **Papéis Administrador, Editor e Visualizador** (o molde chama de "Leitor") · são os nomes das Decisões do projeto · Equipe · 28/11/2026 · confirmada
+- **Prévia de Inteligência de Mercado com preços vencedores inventados, apagados, e "Valores ilustrativos" no cartão** · preço vencedor é dado público (a regra 9 protege o preço de distribuidor); a nota evita que pareça dado real · prévia · 28/11/2026 · confirmada
+- **Primeiro acesso sem item no menu** · no app de verdade aparece uma vez só; nas demonstrações abre-se /primeiro-acesso/ direto ou "Refazer o primeiro acesso" em Configurações · Primeiro acesso · 28/11/2026 · confirmada
+- **"Requisitos que eu atendo" fora das Configurações** · a garantia é de cada modelo (`produtos.garantias_meses`, na ficha); ANATEL é do modelo (V2) e amostra é aviso da V1.1 · Configurações · 28/11/2026 · confirmada
+- **Processador entre os campos mínimos dos computadores** (marca, modelo ou PN, processador, RAM e armazenamento) · está nas Decisões do projeto · catálogo · 28/11/2026 · confirmada
 
 ## Página do edital (16/11/2026, a partir da planilha de Barra do Garças)
 
