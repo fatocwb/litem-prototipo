@@ -1,0 +1,18 @@
+---
+// Tela 9 · Página não encontrada (/404), PEDIDO de 27/11 ("todas as telas").
+// Frase curta e o botão "Voltar para Editais". O Cloudflare mostra esta página quando o endereço não
+// existe (wrangler.jsonc › not_found_handling: "404-page"). No Laravel: resources/views/errors/404.blade.php.
+// Usa o estado vazio do catálogo (comum/Vazio.astro, molde-ui states-dashy-01), dentro de um cartão.
+import App from "@layouts/App.astro";
+import Vazio from "@components/comum/Vazio.astro";
+---
+
+<App titulo="Página não encontrada">
+	<main class="max-w-6xl px-6 py-12">
+		<section class="bg-white rounded-card shadow-card dark:bg-gray-800">
+			<Vazio titulo="Página não encontrada" texto="Este endereço não existe no LiTem. Se era um edital, ele pode ter saído da lista quando a proposta encerrou.">
+				<a href="/editais/" class="inline-flex px-4 py-2 text-sm text-gray-50 font-medium bg-primary-500 hover:bg-primary-600 rounded-btn transition duration-300">Voltar para Editais</a>
+			</Vazio>
+		</section>
+	</main>
+</App>
