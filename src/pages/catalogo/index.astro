@@ -1,0 +1,88 @@
+---
+// Tela 3 · Meu Catálogo (/catalogo/), PEDIDO de 27/11 ("todas as telas").
+// Produtos por família, "Ficha X% completa" (priorizando os campos mais pedidos nos editais),
+// disponibilidade e os botões "Importar planilha" e "Baixar planilha-modelo".
+//
+// A página faz o papel do controller: lê as tabelas, calcula a ficha (src/scripts/catalogo.ts) e entrega
+// os textos prontos. No Laravel: CatalogoController@index + resources/views/catalogo/index.blade.php.
+import App from "@layouts/App.astro";
+import TituloPagina from "@components/comum/TituloPagina.astro";
+import AvisoPrototipo from "@components/comum/AvisoPrototipo.astro";
+import Numeros from "@components/comum/Numeros.astro";
+import FamiliaResumo, { type Familia } from "@components/catalogo/FamiliaResumo.astro";
+import empresas from "@data/tabelas/empresas.json";
+import familias from "@data/tabelas/familias.json";
+import produtos from "@data/tabelas/produtos.json";
+import { ficha, editaisCompativeis, DISPONIBILIDADE } from "@scripts/catalogo";
+
+const empresa = empresas[0]; // no Laravel: auth()->user()->empresa
+const meus = produtos.filter((p) => p.empresa_id === empresa.id);
+const fichaDe = new Map(meus.map((p) => [p.id, ficha(p)]));
+const media = (ns: number[]) => Math.round(ns.reduce((s, n) => s + n, 0) / ns.length);
+const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+
+// ---------- Números ----------
+const incompletas = meus.filter((p) => fichaDe.get(p.id)!.porcentagem < 100).length;
+const numeros = [
+	{ valor: String(meus.length), rotulo: "Produtos" },
+	{ valor: String(familias.filter((f) => f.empresa_id === empresa.id).length), rotulo: "Famílias" },
+	{ valor: String(incompletas), rotulo: "Fichas incompletas" },
+	{ valor: `${media(meus.map((p) => fichaDe.get(p.id)!.porcentagem))}%`, rotulo: "Ficha média completa" },
+];
+
+// ---------- Famílias ----------
+const lista: Familia[] = familias
+	.filter((f) => f.empresa_id === empresa.id)
+	.map((f) => {
+		const ps = meus.filter((p) => p.familia_id === f.id);
+		const editais = new Set(ps.flatMap((p) => editaisCompativeis(p.id)));
+		const fichaFamilia = media(ps.map((p) => fichaDe.get(p.id)!.porcentagem));
+		return {
+			nome: f.nome,
+			href: `/catalogo/${f.slug}/`,
+			resumo: `${plural(ps.length, "produto", "produtos")} · ficha ${fichaFamilia}% completa · ✓ em ${plural(editais.size, "edital", "editais")}`,
+			produtos: ps.map((p) => {
+				const fi = fichaDe.get(p.id)!;
+				return {
+					nome: p.nome,
+					detalhe: `${p.modelo} · ${p.tipo_governo.toLowerCase()}`,
+					ficha: `${fi.porcentagem}%`,
+					falta: fi.faltam.length ? `falta: ${fi.faltam.map((c) => c.nome.toLowerCase()).join(", ")}` : null,
+					disponibilidade: DISPONIBILIDADE[p.disponibilidade],
+					editais: editaisCompativeis(p.id).length,
+				};
+			}),
+		};
+	});
+
+// Botões (padrão Artemis: botão médio py-2 px-4 text-sm font-medium)
+const BOTAO = "inline-flex items-center justify-center py-2 px-4 text-sm font-medium rounded-btn shadow-btn";
+const PRIMARIO = `${BOTAO} text-white bg-primary-500 hover:bg-primary-400`;
+const SECUNDARIO = `${BOTAO} text-gray-900 bg-white ring-1 ring-gray-300 ring-inset hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-700`;
+---
+
+<App titulo="Meu Catálogo" ativo="catalogo">
+	<main class="max-w-6xl px-6 pb-12">
+		<TituloPagina titulo="Meu Catálogo" subtitulo={`${empresa.nome} · um catálogo por CNPJ, organizado por famílias`}>
+			<div class="flex flex-wrap gap-3">
+				<a href="/modelo-catalogo.csv" download class={SECUNDARIO}>Baixar planilha-modelo</a>
+				<a href="/catalogo/importar/" class={PRIMARIO}>Importar planilha</a>
+			</div>
+		</TituloPagina>
+
+		<AvisoPrototipo>
+			<span class="font-medium">Protótipo:</span> catálogo de exemplo, com a marca fictícia TesteTech. É ele que confere os itens dos editais reais.
+		</AvisoPrototipo>
+
+		<div class="mt-8 space-y-8">
+			<Numeros itens={numeros} />
+
+			{lista.map((f) => <FamiliaResumo familia={f} />)}
+
+			<p class="text-xs text-gray-500 dark:text-gray-400">
+				A ficha pesa mais os campos que os editais mais pedem (no notebook: processador, memória e SSD). Campo vazio nunca reprova: o edital vai para "Revisão necessária" e você completa quando
+				quiser.
+			</p>
+		</div>
+	</main>
+</App>

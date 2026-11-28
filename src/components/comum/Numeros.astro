@@ -1,0 +1,31 @@
+---
+// Números de destaque em cartões (ex.: "13 Produtos", "4 Famílias").
+// Origem: molde-ui stats-artemis-06 (Molde UI › dashboard › stats › stats).
+// Adaptado:
+//   - sem os ícones coloridos de cada cartão (cor só para resultado);
+//   - 2 colunas no celular e 4 no computador (o original tem 2), sem o container e o py-8 próprios;
+//   - os números vêm por prop, com uma linha de detalhe opcional embaixo.
+// Para o Laravel: resources/views/components/numeros.blade.php (@props(['itens'])).
+interface Numero {
+	valor: string;
+	rotulo: string;
+	detalhe?: string | null;
+}
+interface Props {
+	itens: Numero[];
+}
+const { itens } = Astro.props;
+---
+
+<!-- molde-ui: stats-artemis-06 -->
+<div class="grid grid-cols-2 gap-4 lg:grid-cols-4 text-gray-900 dark:text-white">
+	{
+		itens.map((n) => (
+			<div class="p-6 text-center bg-white rounded-card shadow-card dark:bg-gray-800">
+				<p class="mb-1 text-3xl font-bold font-display tabular-nums">{n.valor}</p>
+				<p class="text-sm text-gray-600 font-medium dark:text-gray-300">{n.rotulo}</p>
+				{n.detalhe && <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{n.detalhe}</p>}
+			</div>
+		))
+	}
+</div>

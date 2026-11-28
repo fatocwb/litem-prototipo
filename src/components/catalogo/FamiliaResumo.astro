@@ -1,0 +1,80 @@
+---
+// Uma família do catálogo na página Meu Catálogo: título com os números e a lista dos produtos.
+// Origem:
+//   - topo do cartão: molde-ui heading-03 (Molde UI › dashboard › cards › heading), com um botão só
+//     ("Ver família", secundário) no lugar dos dois do original;
+//   - lista: colunas e classes do molde-ui tables-tailwind-02 (Flowind › dashboard › data › tables),
+//     o mesmo da tabela de itens do edital, sem ordenação e sem o botão "Edit".
+// Adaptado: sem o fundo cinza e o container do heading-03 (o cartão fica na página); "Ficha" e "Editais ✓"
+// alinhados à direita (regra de montagem 7); disponibilidade em cinza (não é resultado).
+// O componente só mostra: a página calcula a ficha e conta os editais.
+// Para o Laravel: resources/views/components/familia-resumo.blade.php (@props(['familia'])).
+export interface ProdutoResumo {
+	nome: string;
+	/** "NB-A · notebook" */
+	detalhe: string;
+	/** "84%" */
+	ficha: string;
+	/** "falta: Núcleos" (vazio se a ficha está completa) */
+	falta: string | null;
+	disponibilidade: string;
+	editais: number;
+}
+export interface Familia {
+	nome: string;
+	href: string;
+	/** "5 produtos · ficha 97% completa · ✓ em 7 editais" */
+	resumo: string;
+	produtos: ProdutoResumo[];
+}
+interface Props {
+	familia: Familia;
+}
+const { familia } = Astro.props;
+
+const TH = "px-3 py-3 text-left text-sm font-semibold text-gray-900 dark:text-white";
+const TD = "px-3 py-4 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400";
+---
+
+<!-- molde-ui: heading-03 + tables-tailwind-02 -->
+<section class="bg-white rounded-card shadow-card text-gray-800 dark:bg-gray-800 dark:text-gray-50">
+	<div class="flex flex-wrap items-center justify-between gap-4 px-6 pt-6">
+		<div>
+			<h2 class="text-lg text-gray-800 font-bold dark:text-gray-50 font-display">{familia.nome}</h2>
+			<p class="text-xs text-gray-500 font-medium dark:text-gray-400">{familia.resumo}</p>
+		</div>
+		<a href={familia.href} class="px-4 py-2 text-sm text-gray-500 font-medium bg-white border border-gray-300 hover:border-gray-400 hover:text-gray-700 rounded-btn shadow-btn dark:text-gray-300 dark:bg-gray-800 dark:border-gray-600 dark:hover:border-gray-500">
+			Ver família<span class="sr-only"> {familia.nome}</span>
+		</a>
+	</div>
+	<div class="mt-4 overflow-x-auto">
+		<table class="min-w-full divide-y divide-gray-300 dark:divide-gray-600">
+			<thead>
+				<tr>
+					<th scope="col" class={`${TH} pl-6`}>Produto</th>
+					<th scope="col" class={TH}>Disponibilidade</th>
+					<th scope="col" class={`${TH} text-right`}>Ficha</th>
+					<th scope="col" class={`${TH} pr-6 text-right`}>Editais ✓</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+				{
+					familia.produtos.map((p) => (
+						<tr>
+							<td class="py-4 pr-3 pl-6 text-sm">
+								<span class="block font-medium text-gray-900 dark:text-white">{p.nome}</span>
+								<span class="block text-xs text-gray-500 dark:text-gray-400">{p.detalhe}</span>
+							</td>
+							<td class={TD}>{p.disponibilidade}</td>
+							<td class={`${TD} text-right tabular-nums`}>
+								<span class="font-medium text-gray-900 dark:text-white">{p.ficha}</span>
+								{p.falta && <span class="block text-xs">{p.falta}</span>}
+							</td>
+							<td class={`${TD} pr-6 text-right tabular-nums`}>{p.editais}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</section>
