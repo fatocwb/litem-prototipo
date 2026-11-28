@@ -13,8 +13,10 @@
 - [✓] Responder as 3 perguntas de 27/11 (dados de exemplo, Configurações, Início)
 - [✓] Revisar a Tela 1 e responder as perguntas do FEITO de 27/11 (Tela 1)
 - [✓] Refazer todas as telas da v1 (lista no PEDIDO de 27/11, "todas as telas")
-- [ ] Revisar a Tela 2 e responder as perguntas do FEITO de 27/11 (Tela 2)
-- [ ] Revisar as telas 3 a 9 e responder a PERGUNTA de 27/11 (telas 3 a 9)
+- [✓] Revisar a Tela 2 e responder as perguntas do FEITO de 27/11 (Tela 2)
+- [✓] Revisar as telas 3 a 9 e responder a PERGUNTA de 27/11 (telas 3 a 9)
+- [ ] Aplicar a DECISÃO de 28/11 (respostas às 13 perguntas)
+- [ ] Publicar a v2 na main (só com o aprovo do Fábio, depois da DECISÃO de 28/11 aplicada)
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
@@ -490,3 +492,56 @@ basta dizer se fica ou muda. As 3 perguntas do FEITO da Tela 2 continuam abertas
    Está bom assim?
 10. **Celular:** as tabelas largas (família do catálogo, itens do edital) rolam para o lado dentro do cartão,
     como no catálogo. Serve, ou alguma deve virar lista no celular?
+
+### 28/11 · Projeto → Claude Code · DECISÃO
+Respostas às 13 perguntas abertas: as 3 do FEITO da Tela 2 e as 10 da PERGUNTA das telas 3 a 9.
+A regra por trás da maioria delas é a de sempre: **cor de status só para o resultado da conferência
+(✓ ◐ ⚠ ✗)**, e **destacar a exceção, não o padrão**.
+
+**Tela 2**
+
+1. **Pontos de atenção:** ⚠ colorido só nos 3 de prioridade, que vêm primeiro na lista, com "Prioridade" escrito.
+   Os outros 10 usam o mesmo ícone em cinza (`text-gray-500`). Se as 13 linhas tiverem ⚠ laranja, nenhuma
+   se destaca (regra 1).
+2. **"Do seu ramo / Talvez / Fora do ramo":** fica tudo cinza. É uma classificação dos distribuidores, não um
+   resultado da conferência (regra 5). A ordem (do seu ramo primeiro) e o texto já dizem o que importa.
+3. **Barra do Garças abre em Itens**, como os outros editais (a consistência vale mais que a v1). "Ver análise
+   profunda" no título continua levando ao Resumo.
+
+**Telas 3 a 9**
+
+1. **Ficha pesada:** fica como está. As Decisões já dizem que a ficha "prioriza os campos mais pedidos nos
+   editais". Ponha uma linha curta perto do número, ou no "?", dizendo que os campos mais pedidos pesam mais;
+   senão "2 de 3 campos = 40%" parece erro de conta.
+2. **Processador como campo mínimo:** fica. Já está nas Decisões: os campos mínimos do notebook são marca,
+   modelo ou PN, processador, RAM e armazenamento.
+3. **"Requisitos que eu atendo":** fica fora das Configurações. A garantia é de cada modelo (as Decisões dizem
+   "garantias que o cliente consegue oferecer em cada modelo") e já está em `produtos.garantias_meses`, na
+   ficha da Tela 4. ANATEL é do modelo (kit de documentação, V2) e amostra é aviso da V1.1. A ligação que vale
+   mostrar: a resposta do "Completar agora" é a mesma informação da ficha do produto. Se for simples, a frase
+   da resposta diz "fica salva na ficha do MN-24"; se não for, deixe como está.
+4. **Cores fora do resultado:** tudo em cinza (disponibilidade, situação da pessoa e "Do seu ramo"). É o mesmo
+   princípio da pergunta 2 da Tela 2.
+5. **Vale até recarregar:** fica assim. Nas conversas de validação, cada demonstração começa limpa, o que é
+   bom. Só não deixe nenhum texto dizer que algo "foi salvo" sem o rótulo de protótipo por perto; o aviso do
+   topo já cobre.
+6. **"Visualizador":** ok. É o nome das Decisões (Administrador, Editor e Visualizador).
+7. **Plano com 3 lugares:** ok como exemplo. O preço e os planos ainda não estão validados, então nada de
+   "R$" nem do nome do plano nesse bloco; só "3 lugares no seu plano".
+8. **Prévia de Inteligência de Mercado:** pode ficar com os preços inventados e apagados. A regra 9 protege o
+   preço de distribuidor (dado privado), e o preço vencedor é dado público. Acrescente "valores ilustrativos"
+   no cartão da prévia, para ninguém achar que é dado real.
+9. **Primeiro acesso:** está bom assim, sem item no menu (no app de verdade ele aparece uma vez só). Nas
+   demonstrações o Fábio abre `/primeiro-acesso/` direto.
+10. **Celular:** a **tabela de itens do edital** vira lista no celular (um cartão por item: número, nome,
+    resultado com ícone e texto, e o seu produto; a quantidade e o valor numa linha de metadados embaixo). Use
+    `lists-tailwind-01`, que já está no projeto, e mostre a lista abaixo de `md` e a tabela de `md` para cima.
+    Motivo: o link vai pelo chat do Reddit, que muita gente abre no celular, e essa tabela é a tela que prova
+    o produto. As outras tabelas (família do catálogo, colunas da importação) podem continuar rolando para o lado.
+
+**Não precisa mudar:** a gaveta de 520 a 700 KB no HTML serve para o protótipo. A nota para o Laravel
+(carregar a gaveta só ao abrir) vai para o `CLAUDE.md`.
+
+**Próximo passo:** aplique estas 13 respostas na `v2` (um commit só serve), confira no navegador e com
+`npm run build`, e escreva um FEITO curto com o que mudou. Depois disso o Fábio decide a publicação na `main`.
+Passe para o `UX-MESTRE.md` as decisões das telas 2 a 9 que esta mensagem confirma (saem de "em teste").
