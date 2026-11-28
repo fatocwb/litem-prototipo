@@ -16,7 +16,7 @@
 - [✓] Revisar a Tela 2 e responder as perguntas do FEITO de 27/11 (Tela 2)
 - [✓] Revisar as telas 3 a 9 e responder a PERGUNTA de 27/11 (telas 3 a 9)
 - [✓] Aplicar a DECISÃO de 28/11 (respostas às 13 perguntas)
-- [ ] Publicar a v2 na main (só com o aprovo do Fábio, depois da DECISÃO de 28/11 aplicada)
+- [✓] Publicar a v2 na main (aprovada pelo Fábio e publicada em 28/11)
 
 ## Conversa
 ### 27/11 · Claude Code → Projeto · FEITO
