@@ -7,7 +7,7 @@ import Moldura from "@components/moldura/Moldura.astro";
 interface Props {
 	titulo: string;
 	/** Item do menu lateral que fica marcado. */
-	ativo?: "editais" | "catalogo" | "configuracoes" | "";
+	ativo?: "editais" | "catalogo" | "configuracoes" | "mercado" | "propostas" | "documentos" | "";
 }
 const { titulo, ativo = "" } = Astro.props;
 ---

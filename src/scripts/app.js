@@ -378,5 +378,15 @@ Alpine.data("configuracoes", (inicial) => ({
 	},
 }));
 
+// ---------- Prévias "Em breve" (/mercado/, /propostas/, /propostas/montar/, /documentos/) ----------
+// "Quero ser avisado": lembra o clique neste navegador (no Laravel: grava na tabela "interesses").
+Alpine.data("querAviso", (funcao) => ({
+	ok: lerLocal(`litem:aviso:${funcao}`, false),
+	avisar() {
+		this.ok = true;
+		gravarLocal(`litem:aviso:${funcao}`, true);
+	},
+}));
+
 window.Alpine = Alpine;
 Alpine.start();

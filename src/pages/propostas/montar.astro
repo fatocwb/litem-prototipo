@@ -1,0 +1,18 @@
+---
+// Tela 8 · Prévia "Em breve": Montar proposta (/propostas/montar/), PEDIDO de 27/11 ("todas as telas").
+// Prévia apagada do que vem, etiqueta da versão e "Quero ser avisado" (os cliques medem o interesse).
+// Os textos e a prévia vêm da tabela funcoes_futuras. No Laravel: uma rota que mostra a view em-breve.
+import App from "@layouts/App.astro";
+import TituloDetalhe from "@components/comum/TituloDetalhe.astro";
+import EmBreve from "@components/comum/EmBreve.astro";
+import funcoesFuturas from "@data/tabelas/funcoes_futuras.json";
+
+const funcao = funcoesFuturas.find((f) => f.slug === "montar-proposta")!;
+---
+
+<App titulo={funcao.nome} ativo="propostas">
+	<main class="max-w-6xl px-6 pb-12">
+		<TituloDetalhe voltar={{ href: "/propostas/", nome: "Minhas Propostas" }} titulo={funcao.nome} subtitulo={`${funcao.versao} · Em breve`} dados={[]} />
+		<EmBreve funcao={funcao} />
+	</main>
+</App>
