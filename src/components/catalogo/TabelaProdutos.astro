@@ -1,0 +1,114 @@
+---
+// Tabela dos produtos de uma família, com os campos que os editais pedem.
+// Origem: molde-ui tables-tailwind-02 (Flowind › dashboard › data › tables), o mesmo da tabela de itens.
+// Adaptado:
+//   - dentro de um cartão, sem o título e o botão "Add user" (o título é o da página);
+//   - as colunas dos campos vêm por prop (cada família tem as suas: no notebook, processador, RAM, SSD...);
+//   - campo vazio que a família pede vira o botão "completar" (abre a pergunta da página); campo que
+//     não vale para aquele produto (tela de um mouse) fica "—";
+//   - "Disponibilidade" é uma caixa de seleção na própria linha (Em estoque · Sob encomenda);
+//   - na coluna Produto vai o modelo ("NB-A"), que é curto; ele é um botão que abre a ficha completa
+//     (gaveta da página), onde está o nome inteiro.
+// Interação (Alpine): usa abrir(id), completar(chave, pergunta, unidade), respostas[chave] e disp[id] do
+// x-data da página (familiaCatalogo, em src/scripts/app.js).
+// Para o Laravel: resources/views/components/tabela-produtos.blade.php (@props(['colunas', 'linhas'])).
+export interface CelulaProduto {
+	/** Texto pronto ("16 GB"); vazio quando falta */
+	valor: string | null;
+	/** Falta e a família pede: mostra "completar" com esta pergunta */
+	pergunta?: string | null;
+	unidade?: string | null;
+	/** Chave da resposta ("2:nucleos") */
+	chave?: string;
+}
+export interface LinhaProduto {
+	id: number;
+	/** "NB-A" (o que aparece na tabela; o nome completo fica na ficha) */
+	modelo: string;
+	nome: string;
+	/** "notebook · TesteTech" */
+	detalhe: string;
+	celulas: CelulaProduto[];
+	disponibilidade: string;
+	/** "84%" */
+	ficha: string;
+}
+interface Props {
+	colunas: string[];
+	linhas: LinhaProduto[];
+	opcoesDisponibilidade: { valor: string; nome: string }[];
+}
+const { colunas, linhas, opcoesDisponibilidade } = Astro.props;
+
+const TH = "px-3 py-3.5 text-left text-sm font-semibold whitespace-nowrap text-gray-900 dark:text-white";
+const TD = "px-3 py-4 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400";
+const SELECT =
+	"py-2 pl-3 pr-8 text-sm text-gray-900 bg-white border border-gray-200 rounded-input focus:outline-hidden focus:ring-2 focus:ring-primary-500/50 dark:text-white dark:bg-gray-900 dark:border-gray-700";
+---
+
+<!-- molde-ui: tables-tailwind-02 -->
+<section class="bg-white rounded-card shadow-card text-gray-900 dark:bg-gray-800 dark:text-white">
+	<div class="overflow-x-auto">
+		<table class="min-w-full divide-y divide-gray-300 dark:divide-gray-600">
+			<thead>
+				<tr>
+					<th scope="col" class={`${TH} pl-6`}>Produto</th>
+					{colunas.map((c) => <th scope="col" class={TH}>{c}</th>)}
+					<th scope="col" class={TH}>Disponibilidade</th>
+					<th scope="col" class={`${TH} pr-6 text-right`}>Ficha</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+				{
+					linhas.map((l) => (
+						<tr>
+							<td class="py-4 pr-3 pl-6 text-sm whitespace-nowrap">
+								<button type="button" class="text-left font-medium text-gray-900 hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-primary-500 dark:text-white dark:hover:text-primary-300" x-on:click={`abrir(${l.id})`} title={l.nome}>
+									{l.modelo}
+									<span class="sr-only"> ({l.nome}): ver a ficha</span>
+								</button>
+								<span class="block text-xs text-gray-500 dark:text-gray-400">{l.detalhe}</span>
+							</td>
+							{l.celulas.map((c) => (
+								<td class={TD}>
+									{c.valor ? (
+										<span class="text-gray-700 dark:text-gray-200">{c.valor}</span>
+									) : c.pergunta ? (
+										<>
+											<button
+												type="button"
+												class="text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300"
+												data-pergunta={c.pergunta}
+												data-unidade={c.unidade ?? ""}
+												x-show={`!respostas['${c.chave}']`}
+												x-on:click={`completar('${c.chave}', $el.dataset.pergunta, $el.dataset.unidade)`}
+											>
+												completar
+											</button>
+											<span class="text-gray-700 dark:text-gray-200" x-show={`respostas['${c.chave}']`} x-cloak x-text={`respostas['${c.chave}']`} />
+										</>
+									) : (
+										<span aria-hidden="true">—</span>
+									)}
+								</td>
+							))}
+							<td class={TD}>
+								<label class="sr-only" for={`disp-${l.id}`}>
+									Disponibilidade de {l.nome}
+								</label>
+								<select id={`disp-${l.id}`} class={SELECT} x-model={`disp[${l.id}]`}>
+									{opcoesDisponibilidade.map((o) => (
+										<option value={o.valor} selected={o.valor === l.disponibilidade}>
+											{o.nome}
+										</option>
+									))}
+								</select>
+							</td>
+							<td class={`${TD} pr-6 text-right tabular-nums font-medium text-gray-900 dark:text-white`}>{l.ficha}</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</section>

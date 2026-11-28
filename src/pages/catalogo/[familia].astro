@@ -1,0 +1,188 @@
+---
+// Tela 4 · Família do catálogo (/catalogo/[familia]/), PEDIDO de 27/11 ("todas as telas").
+// Os produtos da família com os campos (marca, modelo ou PN, processador, RAM, armazenamento, garantias
+// que consegue oferecer); campo vazio marcado "completar". O nome do produto abre a ficha completa.
+//
+// A página faz o papel do controller: escolhe os produtos da família, monta as colunas dos campos mínimos
+// e formata os valores. No Laravel: FamiliaController@show + resources/views/catalogo/familia.blade.php.
+import App from "@layouts/App.astro";
+import TituloDetalhe from "@components/comum/TituloDetalhe.astro";
+import AvisoPrototipo from "@components/comum/AvisoPrototipo.astro";
+import TabelaProdutos, { type LinhaProduto } from "@components/catalogo/TabelaProdutos.astro";
+import Gaveta from "@components/comum/Gaveta.astro";
+import ListaDados from "@components/comum/ListaDados.astro";
+import Modal from "@components/comum/Modal.astro";
+import empresas from "@data/tabelas/empresas.json";
+import familias from "@data/tabelas/familias.json";
+import produtos from "@data/tabelas/produtos.json";
+import editais from "@data/tabelas/editais.json";
+import { ficha, camposDoTipo, preenchido, editaisCompativeis, DISPONIBILIDADE } from "@scripts/catalogo";
+
+// Uma página por família (no Laravel: Route::get('/catalogo/{familia:slug}', ...))
+export function getStaticPaths() {
+	return familias.map((f) => ({ params: { familia: f.slug } }));
+}
+
+const empresa = empresas[0];
+const familia = familias.find((f) => f.slug === Astro.params.familia && f.empresa_id === empresa.id)!;
+const daFamilia = produtos.filter((p) => p.familia_id === familia.id);
+type Produto = (typeof daFamilia)[number];
+const editalPorId = new Map(editais.map((e) => [e.id, e]));
+
+// ---------- Formatação dos valores ----------
+const num = (v: number) => String(v).replace(".", ",");
+const lista = (xs: number[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ou ${xs.at(-1)}` : String(xs[0]));
+function formatar(p: Produto, coluna: string): string | null {
+	if (!preenchido(p, coluna)) return null;
+	const v = (p as Record<string, unknown>)[coluna];
+	switch (coluna) {
+		case "ram_gb":
+			return `${v} GB`;
+		case "ssd_gb":
+			return (v as number) >= 1000 ? `${num((v as number) / 1000)} TB` : `${v} GB`;
+		case "tela_pol":
+			return `${num(v as number)}"`;
+		case "taxa_hz":
+			return `${v} Hz`;
+		case "ppm":
+			return `${v} ppm`;
+		case "garantias_meses":
+			return `${lista(v as number[])} meses`;
+		default:
+			return String(v);
+	}
+}
+
+// ---------- Colunas: os campos mínimos dos tipos da família, na ordem da ficha ----------
+const ORDEM = ["processador", "ram_gb", "ssd_gb", "nucleos", "tela_pol", "taxa_hz", "ppm", "garantias_meses"];
+const CURTO: Record<string, string> = { processador: "Processador", ram_gb: "RAM", ssd_gb: "SSD", nucleos: "Núcleos", tela_pol: "Tela", taxa_hz: "Atualização", ppm: "Velocidade", garantias_meses: "Garantias" };
+const colunasDaFamilia = ORDEM.filter((c) => daFamilia.some((p) => camposDoTipo(p.tipo_governo).some((m) => m.coluna === c)));
+
+// Pergunta do "completar": "Quantos núcleos tem o NB-B?" (hífen que não quebra no modelo)
+const PERGUNTA: Record<string, string> = {
+	processador: "Qual é o processador do",
+	ram_gb: "Quanta memória RAM tem o",
+	ssd_gb: "Qual é o armazenamento (SSD) do",
+	nucleos: "Quantos núcleos tem o processador do",
+	tela_pol: "Qual é o tamanho da tela do",
+	taxa_hz: "Qual é a taxa de atualização do",
+	ppm: "Qual é a velocidade de impressão do",
+	garantias_meses: "Quais garantias você consegue oferecer para o",
+};
+const UNIDADE: Record<string, string> = { ram_gb: "GB", ssd_gb: "GB", tela_pol: "pol.", taxa_hz: "Hz", ppm: "ppm", garantias_meses: "meses" };
+
+const linhas: LinhaProduto[] = daFamilia.map((p) => {
+	const minimos = camposDoTipo(p.tipo_governo).map((m) => m.coluna);
+	return {
+		id: p.id,
+		modelo: p.part_number ?? p.modelo,
+		nome: p.nome,
+		detalhe: `${p.tipo_governo.toLowerCase()} · ${p.marca}`,
+		celulas: colunasDaFamilia.map((c) => {
+			const valor = formatar(p, c);
+			const pede = minimos.includes(c);
+			return valor || !pede
+				? { valor }
+				: { valor: null, pergunta: `${PERGUNTA[c]} ${p.modelo.replaceAll("-", "‑")}?`, unidade: UNIDADE[c] ?? null, chave: `${p.id}:${c}` };
+		}),
+		disponibilidade: p.disponibilidade,
+		ficha: `${ficha(p).porcentagem}%`,
+	};
+});
+const OPCOES = Object.entries(DISPONIBILIDADE).map(([valor, nome]) => ({ valor, nome }));
+
+// ---------- Gaveta: a ficha completa de cada produto ----------
+const fichas = daFamilia.map((p) => {
+	const fi = ficha(p);
+	const minimos = camposDoTipo(p.tipo_governo);
+	const compativeis = editaisCompativeis(p.id).map((id) => editalPorId.get(id)!);
+	return {
+		id: p.id,
+		nome: p.nome,
+		resumo: `Ficha ${fi.porcentagem}% completa${fi.faltam.length ? ` · falta: ${fi.faltam.map((c) => c.nome.toLowerCase()).join(", ")}` : ""}`,
+		campos: [
+			{ rotulo: "Marca", valor: p.marca },
+			{ rotulo: "Modelo", valor: p.modelo },
+			{ rotulo: "Part number", valor: p.part_number ?? "Não informado (marca fictícia)" },
+			{ rotulo: "Tipo no governo", valor: p.tipo_governo.charAt(0) + p.tipo_governo.slice(1).toLowerCase() },
+			{ rotulo: "Descrição", valor: p.descricao, largo: true },
+			...minimos.map((m) => ({
+				rotulo: m.nome,
+				valor: formatar(p, m.coluna) ?? "Falta completar",
+				detalhe: m.itens_que_pedem ? `pedido em ${m.itens_que_pedem} ${m.itens_que_pedem === 1 ? "item" : "itens"} dos editais` : null,
+			})),
+		],
+		editais: compativeis.map((e) => ({ href: `/editais/${e.id}/`, nome: e.objeto_resumo, local: `${e.municipio}/${e.uf}` })),
+	};
+});
+
+const BOTAO = "inline-flex items-center justify-center py-2 px-4 text-sm font-medium rounded-btn shadow-btn";
+const PRIMARIO = `${BOTAO} text-white bg-primary-500 hover:bg-primary-400`;
+const SECUNDARIO = `${BOTAO} text-gray-900 bg-white ring-1 ring-gray-300 ring-inset hover:bg-gray-50 dark:bg-gray-800 dark:text-white dark:ring-gray-600 dark:hover:bg-gray-700`;
+const CAMPO =
+	"block w-full py-2 px-3 text-sm text-gray-900 placeholder-gray-500 bg-white border border-gray-200 rounded-input focus:outline-hidden focus:ring-2 focus:ring-primary-500/50 dark:text-white dark:placeholder-gray-400 dark:bg-gray-900 dark:border-gray-700";
+const incompletas = daFamilia.filter((p) => ficha(p).porcentagem < 100).length;
+const subtitulo = `${daFamilia.length} produtos · ${incompletas === 0 ? "todas as fichas completas" : `${incompletas} ${incompletas === 1 ? "ficha incompleta" : "fichas incompletas"}`}`;
+---
+
+<App titulo={familia.nome} ativo="catalogo">
+	<main class="max-w-6xl px-6 pb-12" x-data={`familiaCatalogo(${JSON.stringify(Object.fromEntries(daFamilia.map((p) => [p.id, p.disponibilidade])))})`} x-on:keydown.escape.window="fecharTopo()">
+		<TituloDetalhe voltar={{ href: "/catalogo/", nome: "Meu Catálogo" }} titulo={familia.nome} subtitulo={subtitulo} dados={[]}>
+			<a href="/catalogo/importar/" class={PRIMARIO}>Importar planilha</a>
+		</TituloDetalhe>
+		<AvisoPrototipo>
+			<span class="font-medium">Protótipo:</span> catálogo de exemplo (marca fictícia TesteTech). O que você completar e a disponibilidade valem até recarregar a página.
+		</AvisoPrototipo>
+
+		<div class="mt-8 space-y-4">
+			<TabelaProdutos colunas={colunasDaFamilia.map((c) => CURTO[c])} linhas={linhas} opcoesDisponibilidade={OPCOES} />
+			<p class="text-xs text-gray-500 dark:text-gray-400">
+				Disponibilidade é só etiqueta e filtro: não muda o resultado da conferência. Garantia não é característica fixa: informe as garantias que você consegue contratar para cada modelo.
+			</p>
+		</div>
+
+		<!-- Ficha completa do produto -->
+		<Gaveta aberto="produto !== null" fechar="produto = null" rotulo="Ficha do produto">
+			{
+				fichas.map((f) => (
+					<div x-show={`produto === ${f.id}`} x-cloak>
+						<h2 class="text-lg font-semibold text-gray-900 dark:text-white font-display">{f.nome}</h2>
+						<p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{f.resumo}</p>
+						<div class="mt-6 -mx-6 sm:-mx-8">
+							<ListaDados titulo="Ficha" campos={f.campos} />
+						</div>
+						<h3 class="mt-6 text-sm font-semibold text-gray-900 dark:text-white font-display">Atende (✓) nestes editais</h3>
+						{f.editais.length ? (
+							<ul role="list" class="mt-2 divide-y divide-gray-100 dark:divide-gray-700">
+								{f.editais.map((e) => (
+									<li class="py-2">
+										<a href={e.href} class="text-sm font-medium text-primary-500 hover:text-primary-400 dark:text-primary-300">
+											{e.nome}
+										</a>
+										<span class="block text-xs text-gray-500 dark:text-gray-400">{e.local}</span>
+									</li>
+								))}
+							</ul>
+						) : (
+							<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Nenhum edital do protótipo, por enquanto.</p>
+						)}
+					</div>
+				))
+			}
+		</Gaveta>
+
+		<!-- "completar": a pergunta do campo que falta -->
+		<Modal id="completar" aberto="pergunta !== null" fechar="pergunta = null" tituloX="pergunta ? pergunta.texto : ''">
+			<form class="mt-2 flex items-center gap-2" x-on:submit.prevent="salvar()">
+				<label for="valor-campo" class="sr-only">Valor</label>
+				<input id="valor-campo" x-ref="valor" x-model="valor" type="text" class={CAMPO} placeholder="Ex.: 12" />
+				<span class="shrink-0 text-sm text-gray-500 dark:text-gray-400" x-text="pergunta ? pergunta.unidade : ''"></span>
+			</form>
+			<p class="mt-2 text-xs">A ficha fica mais completa e os editais que pedem esse campo são conferidos de novo.</p>
+			<Fragment slot="botoes">
+				<button type="button" class={`${PRIMARIO} w-full sm:col-start-2`} x-on:click="salvar()">Salvar</button>
+				<button type="button" class={`${SECUNDARIO} mt-3 w-full sm:col-start-1 sm:mt-0`} x-on:click="pergunta = null">Cancelar</button>
+			</Fragment>
+		</Modal>
+	</main>
+</App>

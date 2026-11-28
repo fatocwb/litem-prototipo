@@ -276,5 +276,35 @@ Alpine.data("controleRespostas", (categorias, chave) => ({
 	},
 }));
 
+// ---------- Página da família do catálogo (/catalogo/[familia]/) ----------
+// Gaveta com a ficha do produto, a pergunta do "completar" e a disponibilidade de cada linha.
+// No protótipo, o que se completa e a disponibilidade valem só até recarregar a página (no Laravel: salvar).
+Alpine.data("familiaCatalogo", (disponibilidades) => ({
+	produto: null, // id do produto aberto na gaveta
+	pergunta: null, // { chave, texto, unidade } do "completar"
+	valor: "",
+	respostas: {}, // "2:nucleos" → "12"
+	disp: disponibilidades, // id do produto → "em_estoque" / "sob_encomenda"
+
+	abrir(id) {
+		this.produto = id;
+	},
+	completar(chave, texto, unidade) {
+		this.pergunta = { chave, texto, unidade };
+		this.valor = "";
+		this.$nextTick(() => this.$refs.valor?.focus());
+	},
+	salvar() {
+		if (!this.valor.trim()) return;
+		const unidade = this.pergunta.unidade ? ` ${this.pergunta.unidade}` : "";
+		this.respostas[this.pergunta.chave] = `${this.valor.trim()}${unidade}`;
+		this.pergunta = null;
+	},
+	fecharTopo() {
+		if (this.pergunta) this.pergunta = null;
+		else this.produto = null;
+	},
+}));
+
 window.Alpine = Alpine;
 Alpine.start();

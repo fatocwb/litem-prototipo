@@ -19,9 +19,11 @@ interface Dado {
 interface Props {
 	voltar: { href: string; nome: string };
 	titulo: string;
+	/** Uma linha cinza embaixo do título (opcional) */
+	subtitulo?: string;
 	dados: Dado[];
 }
-const { voltar, titulo, dados } = Astro.props;
+const { voltar, titulo, subtitulo, dados } = Astro.props;
 
 // Ícones (heroicons mini, 20 px, os mesmos do original para local e data)
 const ICONES = {
@@ -45,6 +47,7 @@ const temAcoes = Astro.slots.has("default");
 			</a>
 		</nav>
 		<h1 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white font-display">{titulo}</h1>
+		{subtitulo && <p class="mt-1 text-sm text-gray-500 font-medium dark:text-gray-400">{subtitulo}</p>}
 		<div class="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
 			{
 				dados.map((d) => (
